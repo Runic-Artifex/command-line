@@ -31,9 +31,9 @@ test("the test-only guard file matches its list, which has every kind", () => {
 test("the generator rejects an invalid list", () => {
   const input = load(shipped).input;
   const withLists = lists => ({ ...input, ...lists });
-  expect(() => render(withLists({ msbuild: [{ old: "RunicA", new: "RaxA", kind: "metadata" }] }))).toThrow(/kind "metadata"/);
-  expect(() => render(withLists({ packages: [{ old: "Runic.A", new: "Runic.A" }] }))).toThrow(/renamed to itself/);
-  expect(() => render(withLists({ environment: [{ old: "RUNIC_A", new: "RAX_A" }, { old: "runic_a", new: "RAX_B" }] }))).toThrow(/listed twice/);
-  expect(() => render(withLists({ packages: [{ old: "Runic.A\" Condition=\"true", new: "RunicArtifex.A" }] }))).toThrow(/valid package ID/);
+  expect(() => render(withLists({ msbuild: [{ old: "RunicA", new: "RaxA", kind: "metadata" }] }))).toThrow(/kind "metadata"/);  // rax-rename: keep
+  expect(() => render(withLists({ packages: [{ old: "Runic.A", new: "Runic.A" }] }))).toThrow(/renamed to itself/);  // rax-rename: keep
+  expect(() => render(withLists({ environment: [{ old: "RUNIC_A", new: "RAX_A" }, { old: "runic_a", new: "RAX_B" }] }))).toThrow(/listed twice/);  // rax-rename: keep
+  expect(() => render(withLists({ packages: [{ old: "Runic.A\" Condition=\"true", new: "RunicArtifex.A" }] }))).toThrow(/valid package ID/);  // rax-rename: keep
   expect(() => render({ ...input, environment: undefined })).toThrow(/no "environment" list/);
 });
