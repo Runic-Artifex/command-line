@@ -91,7 +91,9 @@ export function loadCommandLineCorpus(root: string): Case[] {
   // so a new example needs no change here. A failure example's client supports the wire corpus's payload type; it
   // never decodes a payload.
   for (const fixture of manifest.fixtures.filter((f: any) => f.class === "valid")) {
-    const file = join("protocol", fixture.path);
+    // Case sets are named with "/" on every platform, as the status files and `c.set` name them; path.join would use a
+    // backslash on Windows.
+    const file = `protocol/${fixture.path}`;
     const text = readFileSync(join(spec, file), "utf8");
     const type = JSON.parse(text).payloadType ?? wireType;
     add(file, undefined, "read-example", "reader", { client: { supportedPayloadTypes: [type], ...contract(type) }, fixture, text });
@@ -99,7 +101,7 @@ export function loadCommandLineCorpus(root: string): Case[] {
 
   // The manifest's case counts are the corpus's own inventory; a file that disagrees is a corpus error.
   for (const fixture of manifest.fixtures.filter((f: any) => typeof f.caseCount === "number")) {
-    const stem = join("protocol", fixture.path).replace(/\.json$/, "");
+    const stem = `protocol/${fixture.path}`.replace(/\.json$/, "");
     const count = cases.filter((c) => c.set === stem).length;
     if (count !== fixture.caseCount) throw new Error(`protocol/manifest.json lists ${fixture.caseCount} cases for ${fixture.path}, the file has ${count}`);
   }
