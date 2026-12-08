@@ -66,10 +66,10 @@ class ReleaseSbom(unittest.TestCase):
                 digest = hashlib.sha256((Path(directory) / f'{name}.{VERSION}.nupkg').read_bytes()).hexdigest()
                 self.assertEqual(components[ref]['hashes'], [{'alg': 'SHA-256', 'content': digest}])
                 self.assertEqual(components[ref]['licenses'], [{'expression': 'MIT'}])
-                self.assertIn({'name': 'runic:source-commit', 'value': SHA}, components[ref]['properties'])
+                self.assertIn({'name': 'rax:source-commit', 'value': SHA}, components[ref]['properties'])
             # An exact pin on another package of the release links to it; other ranges stay requested ranges.
             self.assertEqual(edges[refs['RunicArtifex.CommandLine.Spectre']], [refs['RunicArtifex.CommandLine'], 'pkg:nuget/Spectre.Console#0.50.0'])
-            self.assertEqual(components['pkg:nuget/Spectre.Console#0.50.0']['properties'], [{'name': 'runic:requested-range', 'value': '0.50.0'}])
+            self.assertEqual(components['pkg:nuget/Spectre.Console#0.50.0']['properties'], [{'name': 'rax:requested-range', 'value': '0.50.0'}])
             self.assertEqual(edges[refs['RunicArtifex.CommandLine.Testing']], ['pkg:nuget/Bundled.Lib@2.0.0'])
             self.assertEqual(components['pkg:nuget/Bundled.Lib@2.0.0']['hashes'], [{'alg': 'SHA-512', 'content': bytes(range(64)).hex()}])
             self.assertFalse(any('Microsoft.NETCore.App' in ref for ref in components))
