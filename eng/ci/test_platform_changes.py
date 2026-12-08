@@ -140,9 +140,9 @@ class EventTests(unittest.TestCase):
         self.assertIn("name: ci-full-run", workflow)
         self.assertEqual(workflow.count("if: steps.paths.outputs.full == 'true' && github.event_name != 'pull_request'"), 2)
         self.assertEqual(workflow.count("if: needs.changes.outputs.macos == 'true'"), 2)
-        self.assertEqual(workflow.count("if: needs.changes.outputs.windows == 'true'"), 2)
-        self.assertIn("MACOS_JOBS: managed-macos native-aot-macos", workflow)
-        self.assertIn("WINDOWS_JOBS: managed-windows native-aot-windows", workflow)
+        self.assertEqual(workflow.count("if: needs.changes.outputs.windows == 'true'"), 3)
+        self.assertIn("MACOS_JOBS: managed-macos native-aot-macos\n", workflow)
+        self.assertIn("WINDOWS_JOBS: managed-windows native-aot-windows sdk-band-consumer-windows\n", workflow)
         # The always-run native-aot job keeps only Linux legs; the Windows legs are in native-aot-windows.
         legs = re.search(r"^  native-aot:\n(.*?)^  native-aot-windows:\n", workflow, re.M | re.S).group(1)
         self.assertNotIn("os: windows", legs)

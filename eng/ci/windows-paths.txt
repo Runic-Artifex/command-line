@@ -1,8 +1,9 @@
-# The paths whose change can make CI's Windows jobs, `managed-windows` and the win-x64 and win-arm64 legs of
-# `native-aot-windows`, behave differently from the same code on Linux (eng/ci/platform-changes.sh; CONTRIBUTING.md, "CI
-# triggers and platform jobs"). A pull request or a push to main that changes none of them skips them. The nightly run,
-# manual runs and a version or release commit (eng/ci/full-run-paths.txt) always run them. `wpf-example` always runs:
-# WPF exists only on Windows, so no Linux job covers it.
+# The paths whose change can make CI's Windows jobs, `managed-windows`, the win-x64 and win-arm64 legs of
+# `native-aot-windows` and `sdk-band-consumer-windows`, behave differently from the same code on Linux
+# (eng/ci/platform-changes.sh; CONTRIBUTING.md, "CI triggers and platform jobs"). A pull request or a push to main that
+# changes none of them skips them. The nightly run, manual runs and a version or release commit
+# (eng/ci/full-run-paths.txt) always run them. `wpf-example` always runs: WPF exists only on Windows, so no Linux job
+# covers it.
 #
 # List only what can behave differently on Windows: processes (CreateProcess, command-line quoting, job objects), Ctrl+C
 # and console APIs, file system paths (separators, drive letters, case), line endings, NativeAOT with MSVC's linker,
@@ -66,7 +67,7 @@ tests/dotnet/*.csproj
 tests/fixtures/command-line/CommandLine.Kernel/*
 
 # NativeAOT (native-aot-windows, win-x64 and win-arm64 with MSVC's linker): the platform's ILC target and native linker
-# compile the NativeAOT smoke and the package consumer fixture against the candidate packages. Platform-neutral code
-# fails the Linux legs the same way.
+# compile the NativeAOT smoke and the package consumer fixture against the candidate packages; sdk-band-consumer-windows
+# builds and runs that fixture on SDK 10.0.115. Platform-neutral code fails the Linux legs the same way.
 tests/native/*
 tests/fixtures/command-line/package-consumer/*

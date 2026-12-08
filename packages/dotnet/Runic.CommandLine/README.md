@@ -22,8 +22,13 @@ The embedded source generator needs the compiler of a .NET 10 SDK (any feature
 band from 10.0.100): `dotnet build`, Visual Studio with the SDK's compiler,
 Rider or the C# Dev Kit. A build whose compiler runs on .NET Framework, such as
 Visual Studio's own MSBuild compiler, cannot load the generator: it reports
-`CS8032`, and `Runic.CommandLine.Generated` is missing. Hand-built catalogs (see
-[lower-level registration](#lower-level-registration)) do not need the generator.
+`CS8032`, and `Runic.CommandLine.Generated` is missing. The generator is built
+against Roslyn 5.0, the compiler of the 10.0.1xx band; a C# compiler older than
+that fails the build with
+[`RCLI7004`](../../../docs/guides/command-line/diagnostics.md#rcli7004) instead
+of skipping it. Hand-built catalogs (see
+[lower-level registration](#lower-level-registration)) do not need the
+generator; such a project can set `RunicCommandLineSkipCompilerCheck` to `true`.
 
 ## A complete command-line application
 

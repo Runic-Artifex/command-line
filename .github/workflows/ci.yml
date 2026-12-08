@@ -334,6 +334,59 @@ jobs:
         shell: pwsh
         run: ./eng/ci/native-aot.ps1 -RuntimeIdentifier osx-arm64
 
+  # The oldest supported SDK band (D088.6): 10.0.1xx, whose compiler is Roslyn 5.0. The package consumer of the
+  # candidates builds and runs there with no CS8032 or CS9057, and an older compiler fails with RCLI7004
+  # (Invoke-SdkBandConsumer.ps1). SDK 10.0.115 is installed beside global.json's, which the repository's builds keep
+  # using; the consumer's own global.json selects 10.0.115. Windows runs it where the package consumer runs there.
+  sdk-band-consumer:
+    name: Packed consumer / SDK 10.0.115
+    needs: managed-and-pack
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@26b0ec14cb23fa6904739307f278c14f94c95bf1 # v5.4.0
+        with:
+          global-json-file: global.json
+          dotnet-version: 10.0.115
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: command-line-packages
+          path: artifacts/packages
+      - name: Build and run the package consumer on SDK 10.0.115
+        shell: pwsh
+        run: |
+          [xml] $versions = Get-Content eng/Versions.props
+          ./tests/fixtures/command-line/package-consumer/Runic.CommandLine.PackageConsumer/Invoke-SdkBandConsumer.ps1 `
+            -Sdk 10.0.115 -PackageVersion $versions.Project.PropertyGroup.RunicCommandLineVersion -PackageDirectory artifacts/packages
+
+  sdk-band-consumer-windows:
+    name: Packed consumer / SDK 10.0.115 / Windows
+    needs: [changes, managed-and-pack]
+    if: needs.changes.outputs.windows == 'true'
+    runs-on: windows-2025
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@26b0ec14cb23fa6904739307f278c14f94c95bf1 # v5.4.0
+        with:
+          global-json-file: global.json
+          dotnet-version: 10.0.115
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: command-line-packages
+          path: artifacts/packages
+      - name: Build and run the package consumer on SDK 10.0.115
+        shell: pwsh
+        run: |
+          [xml] $versions = Get-Content eng/Versions.props
+          ./tests/fixtures/command-line/package-consumer/Runic.CommandLine.PackageConsumer/Invoke-SdkBandConsumer.ps1 `
+            -Sdk 10.0.115 -PackageVersion $versions.Project.PropertyGroup.RunicCommandLineVersion -PackageDirectory artifacts/packages
+
   wpf-example:
     runs-on: windows-2025
     timeout-minutes: 20
@@ -367,7 +420,7 @@ jobs:
   verify:
     name: verify
     if: always()
-    needs: [changes, workflows, managed-and-pack, managed-windows, managed-macos, native-aot, native-aot-windows, native-aot-macos, wpf-example]
+    needs: [changes, workflows, managed-and-pack, managed-windows, managed-macos, native-aot, native-aot-windows, native-aot-macos, sdk-band-consumer, sdk-band-consumer-windows, wpf-example]
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:
@@ -377,7 +430,7 @@ jobs:
           MACOS: ${{ needs.changes.outputs.macos }}
           MACOS_JOBS: managed-macos native-aot-macos
           WINDOWS: ${{ needs.changes.outputs.windows }}
-          WINDOWS_JOBS: managed-windows native-aot-windows
+          WINDOWS_JOBS: managed-windows native-aot-windows sdk-band-consumer-windows
         run: |
           incomplete=false
           while IFS='=' read -r job result; do

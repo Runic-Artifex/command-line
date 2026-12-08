@@ -81,6 +81,17 @@ execution loop of its own.
 - `tests/fixtures/command-line/package-consumer` is a template consumer that `Invoke-PackageConsumer.ps1` restores
   from the candidate packages in a fresh package cache, then runs managed and as NativeAOT. It proves the published
   package surface from the outside, including its own process entry point and exit codes, so it stays a plain program.
+  `Invoke-SdkBandConsumer.ps1` builds and runs the same consumer managed on the oldest supported SDK band (D088.6),
+  10.0.1xx, whose compiler is Roslyn 5.0: the generator loads there (no `CS8032` or `CS9057`), and an older compiler
+  fails with `RCLI7004`. CI's `Packed consumer / SDK 10.0.115` jobs run it on SDK 10.0.115, installed beside
+  `global.json`'s. Locally, pack (`./eng/pack.sh "$(./eng/package-version.sh)" artifacts/packages`), then pass an SDK
+  of that band and its `dotnet`: the development shell's nixpkgs has one (`nix build --no-link --print-out-paths
+  --impure --expr '(import (builtins.getFlake (toString ./.)).inputs.nixpkgs {}).dotnetCorePackages.sdk_10_0_1xx-bin'`
+  prints its store path), or `dotnet-install.sh --version 10.0.115 --install-dir <temporary directory>`; for example
+  `pwsh -NoProfile -File tests/fixtures/command-line/package-consumer/Runic.CommandLine.PackageConsumer/Invoke-SdkBandConsumer.ps1
+  -PackageVersion "$(./eng/package-version.sh)" -PackageDirectory artifacts/packages -Sdk <version> -DotNet <sdk>/bin/dotnet`.
+  The repository's own build keeps `global.json`'s SDK; `GeneratorTests.ReferencesLowestSupportedCompiler` keeps the
+  generator on Roslyn 5.0, and `CompilerCheckTests` keeps `RCLI7004`'s floor at the generator's Roslyn.
 - `tests/fixtures/command-line/CommandLine.Kernel` is a sample command-line application that composes the kernel by
   hand; its `Main` is the application, not a test runner. The solution build compiles it.
 - The example suites `examples/command-line/Tests` and `examples/command-line/wpf/Tests` show application authors
@@ -92,9 +103,10 @@ execution loop of its own.
 CI runs on pull requests, on pushes to `main`, nightly (03:47 UTC) and when dispatched. A pull request branch runs only
 through its pull request, not a second time as a branch push, and a newer push to it cancels the running CI.
 
-Linux runs every managed suite, the examples and the NativeAOT legs on every change. The macOS jobs (`managed-macos`,
-`native-aot-macos`) and the Windows jobs (`managed-windows`, the win-x64 and win-arm64 legs of `native-aot-windows`)
-only add what can behave differently on that platform, so they run only where a change can make a difference there.
+Linux runs every managed suite, the examples, the NativeAOT legs and the package consumer on SDK 10.0.115
+(`sdk-band-consumer`) on every change. The macOS jobs (`managed-macos`, `native-aot-macos`) and the Windows jobs
+(`managed-windows`, the win-x64 and win-arm64 legs of `native-aot-windows`, `sdk-band-consumer-windows`) only add what
+can behave differently on that platform, so they run only where a change can make a difference there.
 macOS runners are the scarcest (at most 5 macOS jobs at once across runic-sdk, Translations and Command Line).
 
 - **Pull requests and ordinary pushes to `main`:** each platform's jobs run when the change touches a path in its list,

@@ -13,7 +13,7 @@ tag of the package you use, so the page always matches your version.
 | `RCLI2002`–`RCLI2006` | Binding and validation | Usage diagnostics (exit code 2) |
 | `RCLI4000`, `RCLI4001`, `RCLI5000` | Execution | Cancellation, unanswerable prompts and host faults |
 | `RCLI6001`–`RCLI6011` | `Runic.CommandLine.Processes` | Process faults returned to the command |
-| `RCLI7001`–`RCLI7003` | Build targets of `Runic.CommandLine` | Build errors (old-name guards) |
+| `RCLI7001`–`RCLI7004` | Build targets of `Runic.CommandLine` | Build errors (old-name guards, compiler version) |
 | `RCLI9001`–`RCLI9047` | Source generator | Compiler errors and warnings |
 
 Parse and binding diagnostics are written for the people who run your
@@ -608,11 +608,12 @@ or pass an output handler to process the output as it arrives.
 
 `Runic.CommandLine` ships `buildTransitive/Runic.CommandLine.targets`, which every
 project that references a Runic Command Line package imports. Since 0.15 it
-holds the old-name guards of the Runic Artifex rename (D079.11): build errors
-for names that the rename replaced, each reported once with the new name,
-through 1.0.x. Their list is `Runic.CommandLine.RenamedNames.targets`, generated
-from `eng/rename/old-names.json`. 0.15 lists no name, so nothing reports these
-codes yet.
+holds the old-name guards of the Runic Artifex rename (D079.11), `RCLI7001` to
+`RCLI7003`: build errors for names that the rename replaced, each reported once
+with the new name, through 1.0.x. Their list is
+`Runic.CommandLine.RenamedNames.targets`, generated from
+`eng/rename/old-names.json`. 0.15 lists no name, so nothing reports these codes
+yet. Since 0.16 it also checks the compiler's version (`RCLI7004`).
 
 ### RCLI7001
 
@@ -635,6 +636,25 @@ it as the message says.
 An environment variable that the build reads was renamed, and the old name is
 set. The old name no longer applies; set the variable by its new name and
 remove the old one from the environment.
+
+### RCLI7004
+
+The C# compiler is too old for the source generator. The generator embedded in
+`Runic.CommandLine` is built against Roslyn 5.0, the compiler of the .NET SDK
+10.0.1xx band, so every .NET 10 SDK loads it. An older compiler would skip it
+with `CS9057`, and `Runic.CommandLine.Generated` (`GeneratedCommandCatalog`)
+would be missing, so since 0.16 the build stops with this error instead. The
+message names the compiler's version (`CompilerApiVersion`, for example
+`roslyn4.14`). Only a C# project that receives the generator is checked: one
+that references `Runic.CommandLine` directly, not only through another Runic
+Command Line package.
+
+**Fix:** build with the compiler of a .NET 10 SDK: `dotnet build`, or Visual
+Studio, Rider or the C# Dev Kit with the SDK's compiler. A project without
+`[Command]` methods, such as one with a
+[hand-built catalog](../../../packages/dotnet/Runic.CommandLine/README.md#lower-level-registration),
+does not need the generator and can set `RunicCommandLineSkipCompilerCheck` to
+`true`.
 
 ## Source generator
 
