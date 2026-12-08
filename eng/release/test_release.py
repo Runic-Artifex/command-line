@@ -123,6 +123,11 @@ class CandidatePackages(unittest.TestCase):
             with self.assertRaisesRegex(release.ReleaseError, 'differ from the candidate'):
                 release.verify(directory, manifest, SHA, '1.2.3-preview.1+build.4', '42')
 
+    def test_accepts_the_repository_url_from_before_the_rename(self):
+        with tempfile.TemporaryDirectory() as directory:
+            self.pack(directory, url='https://github.com/Runic-Artifex/runic-cli-sdk.git')
+            self.assertEqual(release.prepare(directory, '1.2.3-preview.1', SHA, '42')['repository'], 'Runic-Artifex/command-line')
+
     def test_accepts_a_plain_version(self):
         # Releases are plain 0.y.z until 1.0 (and x.y.z after it); a preview of the same version is another set.
         with tempfile.TemporaryDirectory() as directory:
@@ -358,7 +363,7 @@ class PublishWorkflow(unittest.TestCase):
 
     def test_train_gate_checks_exactly_these_candidates_before_publishing(self):
         train, publish = job(self.text, 'train'), job(self.text, 'publish')
-        gate = re.search(r'uses: Runic-Artifex/runic-sdk/\.github/workflows/train-compat\.yml@([0-9a-f]{40}) # ', train)
+        gate = re.search(r'uses: Runic-Artifex/sdk/\.github/workflows/train-compat\.yml@([0-9a-f]{40}) # ', train)
         self.assertTrue(gate)
         self.assertIn('    needs: candidate\n', train)
         self.assertIn('    permissions:\n      contents: read\n      actions: read\n', train)
@@ -377,7 +382,7 @@ class PublishWorkflow(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             for name in ['B.1.2.3.nupkg', 'A.1.2.3.nupkg']:
                 (Path(directory) / name).write_text(name)
-            asset = Path(directory) / 'runic-cli-sdk-1.2.3.cdx.json'
+            asset = Path(directory) / 'command-line-1.2.3.cdx.json'
             asset.write_text('{}')
             uploaded = []
             original, release.create_release = release.create_release, lambda version, commit, files: uploaded.extend(files) or 'ok'

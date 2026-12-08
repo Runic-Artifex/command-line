@@ -53,11 +53,11 @@ class ReleaseSbom(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             release_packages(directory)
             path = release.describe(directory, VERSION + '+build.4', SHA, Path(directory) / 'out', EPOCH)
-            self.assertEqual(path.name, f'runic-cli-sdk-{VERSION}.cdx.json')
+            self.assertEqual(path.name, f'command-line-{VERSION}.cdx.json')
             bom = json.loads(path.read_text(encoding='utf-8'))
             self.assertEqual((bom['bomFormat'], bom['specVersion'], bom['version']), ('CycloneDX', '1.6', 1))
             self.assertEqual(bom['metadata']['timestamp'], '2026-09-21T14:13:20Z')
-            self.assertEqual(bom['metadata']['component']['purl'], f'pkg:github/runic-artifex/runic-cli-sdk@v{VERSION}')
+            self.assertEqual(bom['metadata']['component']['purl'], f'pkg:github/runic-artifex/command-line@v{VERSION}')
             components = {item['bom-ref']: item for item in bom['components']}
             edges = {item['ref']: item['dependsOn'] for item in bom['dependencies']}
             refs = {name: f'pkg:nuget/{name}@{VERSION}' for name in release.PACKAGES}
