@@ -90,19 +90,19 @@
         "resolved": "0.11.6",
         "contentHash": "f33RkDtZO8VlGXCtmQIviOtxgnUdym9xx/b1p9h91CRGOsJFxCFOFK1FDbVt1OCf1aWwYejUFa2MOQyFWTFjbA=="
       },
-      "runic.commandline": {
+      "runicartifex.commandline": {
         "type": "Project"
       },
-      "runic.commandline.processes": {
+      "runicartifex.commandline.processes": {
         "type": "Project",
         "dependencies": {
-          "Runic.CommandLine": "[0.15.0, )"
+          "RunicArtifex.CommandLine": "[0.15.0, )"
         }
       },
-      "runic.commandline.testing": {
+      "runicartifex.commandline.testing": {
         "type": "Project",
         "dependencies": {
-          "Runic.CommandLine": "[0.15.0, )"
+          "RunicArtifex.CommandLine": "[0.15.0, )"
         }
       }
     }
