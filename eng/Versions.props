@@ -3,6 +3,10 @@
     <RaxCommandLineVersion>0.15.0</RaxCommandLineVersion>
     <!-- Last published release; package validation compares candidates with it. -->
     <RaxCommandLinePackageValidationBaselineVersion>0.14.0</RaxCommandLinePackageValidationBaselineVersion>
+    <!-- The Runic Artifex rename (0.16.0, D079) gives every package a new ID that has no release yet, so there is no
+         baseline to restore; the rename was validated against v0.15.0 renamed and packed locally instead (rename plan
+         §7.3). The release after 0.16.0 removes this switch with the baseline update (eng/release/README.md). -->
+    <RaxCommandLinePackageValidationBaselineMissing>true</RaxCommandLinePackageValidationBaselineMissing>
     <Version Condition="'$(Version)' == ''">$(RaxCommandLineVersion)</Version>
     <PackageVersion Condition="'$(PackageVersion)' == ''">$(RaxCommandLineVersion)</PackageVersion>
   </PropertyGroup>
