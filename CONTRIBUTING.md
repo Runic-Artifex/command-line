@@ -60,7 +60,7 @@ The managed suites under `tests/dotnet` (Contracts, Hosting, Processes, TextCata
 ### Framework text
 
 Every key in `CommandTextKeys.All` needs English and German text in the `rax-command-line` catalog sources,
-`packages/dotnet/RunicArtifex.CommandLine/translations/en.rmf2` and `de.rmf2`, and a row in
+`packages/dotnet/RunicArtifex.CommandLine/translations/en.ramf2` and `de.ramf2`, and a row in
 `docs/guides/command-line/text-keys.md`. The TextCatalog suite fails otherwise, and when a message's inputs are not
 its key's arguments or its English differs from the framework's. A change that adds a key or changes its arguments or
 English text updates all three in the same pull request; see

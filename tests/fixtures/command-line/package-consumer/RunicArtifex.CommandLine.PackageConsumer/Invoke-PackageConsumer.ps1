@@ -64,7 +64,7 @@ foreach ($package in @('RunicArtifex.CommandLine', 'RunicArtifex.CommandLine.Pro
 $archive = [System.IO.Compression.ZipFile]::OpenRead((Join-Path $feed "RunicArtifex.CommandLine.$PackageVersion.nupkg"))
 try {
     $entries = @($archive.Entries | ForEach-Object { $_.FullName })
-    foreach ($name in @('translations/runic.json', 'translations/en.rmf2', 'translations/de.rmf2', 'translations/text-keys.json',
+    foreach ($name in @('translations/rax.json', 'translations/en.ramf2', 'translations/de.ramf2', 'translations/text-keys.json',
             'buildTransitive/RunicArtifex.CommandLine.targets', 'buildTransitive/RunicArtifex.CommandLine.RenamedNames.targets', 'buildTransitive/RunicArtifex.CommandLine.props')) {
         if ($entries -notcontains $name) { throw "Candidate package RunicArtifex.CommandLine has no $name." }
     }

@@ -1078,8 +1078,8 @@ prompts, the framework faults including those of `RunicArtifex.CommandLine.Proce
 (`faults.RAXCLI6001` to `faults.RAXCLI6011`, listed by `ProcessTextKeys`), help-link
 lines, and the notes that replace redacted messages. That text, the `rax-command-line`
 catalog, is maintained in this repository next to `CommandTextKeys` and ships
-in this package as data: `translations/` holds `runic.json`, `en.rmf2`,
-`de.rmf2` and `text-keys.json`, which lists each key with its argument names.
+in this package as data: `translations/` holds `rax.json`, `en.ramf2`,
+`de.ramf2` and `text-keys.json`, which lists each key with its argument names.
 The adapter compiles the catalog from the RunicArtifex.CommandLine package it depends
 on; see the [built-in catalog](https://github.com/Runic-Artifex/command-line/blob/main/docs/guides/command-line/text-keys.md#built-in-catalog).
 This package does not reference Runic Translations, and nothing under

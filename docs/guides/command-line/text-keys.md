@@ -76,14 +76,14 @@ list; see [Built-in catalog](#built-in-catalog).
 
 The English and German text of every key is the `rax-command-line` catalog
 in [`packages/dotnet/RunicArtifex.CommandLine/translations`](../../../packages/dotnet/RunicArtifex.CommandLine/translations):
-`runic.json`, `en.rmf2` and `de.rmf2`.
+`rax.json`, `en.ramf2` and `de.ramf2`.
 
 - Each message is named after its key with the hyphens removed and the next
   letter capitalized (`help.show-help` becomes `help.showHelp`, written as
   `showHelp` in the `help` group), and each input is named after the key's
   argument (`{$parameter}`). A message may leave out an argument it does not
   show.
-- `en.rmf2` is exactly the English that RunicArtifex.CommandLine writes without a
+- `en.ramf2` is exactly the English that RunicArtifex.CommandLine writes without a
   resolver.
 - The catalog also holds the text of the `RunicArtifex.CommandLine.Processes` faults,
   `faults.RAXCLI6001` to `faults.RAXCLI6011`. The keys are part of
@@ -117,8 +117,8 @@ arguments or English text, in the same change:
 
 1. adds or updates its row in the table below, with the release that
    introduces the key under "Since";
-2. adds or updates its message in `en.rmf2` with the framework's English and in
-   `de.rmf2` with the German, in the key's group, declaring each argument the
+2. adds or updates its message in `en.ramf2` with the framework's English and in
+   `de.ramf2` with the German, in the key's group, declaring each argument the
    text shows as `.input {$name :string}`;
 3. runs `dotnet run --project tests/dotnet/RunicArtifex.CommandLine.TextCatalog.Tests -c Release`.
 
