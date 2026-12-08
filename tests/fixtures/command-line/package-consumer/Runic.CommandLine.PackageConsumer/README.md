@@ -46,6 +46,18 @@ service, help and empty-input UI-selection paths in the command-tree example. Th
 checks that the tutorials need no repository-only generator/build imports.
 The application UI branch is a console fixture; it does not open a desktop window.
 
+To build and run the same consumer on the oldest supported SDK band (10.0.1xx,
+Roslyn 5.0; D088.6), run `pwsh -NoProfile -File Invoke-SdkBandConsumer.ps1
+-PackageVersion <version> -PackageDirectory <candidate-nuget-directory>`
+(optionally `-Sdk <version>`, default 10.0.115, and `-DotNet <dotnet executable>`
+when that SDK is installed beside another `dotnet`). A `global.json` in its
+temporary directory selects exactly that SDK. It checks the compiler
+(`roslyn5.0` for 10.0.1xx), builds with warnings as errors and no `CS8032` or
+`CS9057`, runs the consumer, and requires `RCLI7004` from a build that reports a
+`roslyn4.14` compiler, and none with `RunicCommandLineSkipCompilerCheck=true`.
+It is managed only: no NativeAOT publish or tutorials. CI runs it in the
+`Packed consumer / SDK 10.0.115` jobs; see CONTRIBUTING.md for a local SDK.
+
 For focused managed verification of declared failure data and protocol
 compatibility, run `pwsh -NoProfile -File Invoke-DeclaredFailureConsumer.ps1
 -PackageVersion <distinct-candidate-version> -PackageDirectory <candidate-feed>`.
