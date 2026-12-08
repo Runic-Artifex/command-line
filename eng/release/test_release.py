@@ -315,7 +315,7 @@ class PublishWorkflow(unittest.TestCase):
         self.assertNotIn('release.py release ', candidate)
         self.assertIn('publish-nuget.py artifacts/packages https://api.nuget.org/v3/index.json --dry-run', candidate)
         self.assertIn('release.py release-check', candidate)
-        self.assertIn('if: ${{ !inputs.dry-run }}', publish)
+        self.assertIn("    if: ${{ !cancelled() && !inputs.dry-run && needs.candidate.result == 'success' && ", publish)
         self.assertIn('environment: preview', publish)
         self.assertIn('id-token: write', publish)
         self.assertNotIn('--dry-run', publish)
@@ -363,7 +363,9 @@ class PublishWorkflow(unittest.TestCase):
         self.assertIn('    needs: candidate\n', train)
         self.assertIn('    permissions:\n      contents: read\n      actions: read\n', train)
         self.assertNotIn('write', train)
-        self.assertNotIn('if:', train)  # the dry run runs the gate too
+        # Every run has the gate, the dry run too; only train-gate false (the rename releases, D079.12) skips it.
+        self.assertIn('    if: ${{ inputs.train-gate }}\n', train)
+        self.assertRegex(self.text, r'train-gate:\n(?:        .*\n)*        type: boolean\n        default: true\n')
         self.assertIn('      row: T\n', train)
         self.assertIn('      cli: run:${{ needs.candidate.outputs.ci-run-id }}\n', train)
         # Row T names commits, never "the newest run" (rax-sdk eng/train/README.md, "Run selection by commit"):
@@ -372,6 +374,9 @@ class PublishWorkflow(unittest.TestCase):
         self.assertIn(f'      sdk: run@{gate.group(1)}\n', train)
         self.assertIn(f'      gate-ref: {gate.group(1)}\n', train)
         self.assertIn('    needs: [candidate, train]\n', publish)
+        # A skipped gate lets the publish go on; a failed or cancelled one (or a failed candidate) blocks it.
+        self.assertIn("!cancelled() && !inputs.dry-run && needs.candidate.result == 'success' && "
+                      "(needs.train.result == 'success' || needs.train.result == 'skipped') }}\n", publish)
 
     def test_release_uploads_the_sbom_with_the_packages(self):
         with tempfile.TemporaryDirectory() as directory:

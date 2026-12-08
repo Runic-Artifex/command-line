@@ -68,6 +68,14 @@ through: the gate at the pin declares that name, which becomes `RAX_TRAIN_TOKEN`
 with the first renamed pin. Move the pin to a newer rax-sdk commit when the gate
 changes.
 
+The **train-gate** input (default on) runs this gate. Clear it only for the
+rename releases (0.16.0 and its patches, D079.12): they are ordinary releases
+against published packages, not a train, and the gate at the pin predates the
+RunicArtifex IDs, so it cannot take their candidates
+(`gh workflow run publish-preview.yml -R Runic-Artifex/command-line --ref main
+-f version=<version> -f train-gate=false`). The `publish` job then runs without
+it; a gate that ran and failed, or was cancelled, still blocks it.
+
 A dry run ends after `candidate` and `train`, without OIDC, an attestation, a
 NuGet push, a tag or a release. Otherwise the `publish` job, which needs both, the only one in the `preview` environment
 and the only one with `id-token: write`, `attestations: write` and
