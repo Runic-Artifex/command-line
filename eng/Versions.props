@@ -1,6 +1,6 @@
 <Project>
   <PropertyGroup>
-    <RaxCommandLineVersion>0.15.0</RaxCommandLineVersion>
+    <RaxCommandLineVersion>0.16.0</RaxCommandLineVersion>
     <!-- Last published release; package validation compares candidates with it. -->
     <RaxCommandLinePackageValidationBaselineVersion>0.14.0</RaxCommandLinePackageValidationBaselineVersion>
     <!-- The Runic Artifex rename (0.16.0, D079) gives every package a new ID that has no release yet, so there is no

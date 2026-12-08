@@ -131,13 +131,15 @@ vulnerabilities as described in [SECURITY.md](SECURITY.md).
 
 The four NuGet package identities release together, independently from the
 Runic SDK. See [the release guide](eng/release/README.md). The latest published
-release is `0.14.0`, part of the 0.23 release train with Runic Translations
-0.15.0 and Runic SDK 0.23.0; see its [upgrade notes](eng/release/notes/0.14.0.md).
-The next release is `0.15.0` (its [upgrade notes](eng/release/notes/0.15.0.md)),
-part of the 0.24 release train with Runic Translations 0.16.0 and Runic SDK 0.24.0.
+release is `0.15.0`, part of the 0.24 release train with Runic Translations
+0.16.0 and Runic SDK 0.24.0, and the last under the former package IDs; see its
+[upgrade notes](eng/release/notes/0.15.0.md).
+The next release is `0.16.0` (its [upgrade notes](eng/release/notes/0.16.0.md)),
+the Runic Artifex rename: the first release under the `RunicArtifex.CommandLine*`
+package IDs, with no other API change. It is an ordinary release, not part of a
+train; Runic Translations 0.17.0 and Runic SDK 0.25.0 follow it.
 The `1.0.0-rc.N` release candidates follow once a pull request schedules them;
-they take only fixes, and 1.0.0 follows the last one. The packages keep their
-`Runic.*` identities. Until 1.0 releases use plain
+they take only fixes, and 1.0.0 follows the last one. Until 1.0 releases use plain
 `0.y.z` versions, where a new minor may break and a patch only fixes or adds, and
 are still marked as prereleases on GitHub, as the release candidates are.
 The first standalone release was `0.6.0-preview.2`; consumers on earlier SDK
