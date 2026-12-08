@@ -15,7 +15,6 @@
     <Project Path="tests/dotnet/RunicArtifex.CommandLine.Hosting.Tests/RunicArtifex.CommandLine.Hosting.Tests.csproj" />
     <Project Path="tests/dotnet/RunicArtifex.CommandLine.Processes.Tests/RunicArtifex.CommandLine.Processes.Tests.csproj" />
     <Project Path="tests/dotnet/RunicArtifex.CommandLine.Tests/RunicArtifex.CommandLine.Tests.csproj" />
-    <Project Path="tests/dotnet/RunicArtifex.CommandLine.TextCatalog.Tests/RunicArtifex.CommandLine.TextCatalog.Tests.csproj" />
     <Project Path="tests/native/RunicArtifex.CommandLine.AotSmoke/RunicArtifex.CommandLine.AotSmoke.csproj" />
     <Project Path="examples/command-line/Tests/HelloCli.ExampleTests.csproj" />
     <Project Path="examples/command-line/wpf/Tests/ReportApp.Tests.csproj" />

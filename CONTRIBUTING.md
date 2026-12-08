@@ -34,7 +34,7 @@ The managed suites under `tests/dotnet` (Contracts, Hosting, Processes, TextCata
   all selected cases pass, 2 when one fails and 8 when none ran.
 - **`dotnet test`.** `global.json` opts in to the Microsoft.Testing.Platform mode of `dotnet test` (`"test": { "runner":
   "Microsoft.Testing.Platform" }`), so `dotnet test -c Release` in the repository root builds the solution and runs the
-  five managed suites; the probe programs and the example suites are not test applications and are skipped. Select one
+  managed suites in the solution; the probe programs and the example suites are not test applications and are skipped. Select one
   suite with `--project <suite>`. In this mode the test application options follow directly, without `--`, for
   example `dotnet test --project tests/dotnet/RunicArtifex.CommandLine.Tests -c Release --treenode-filter
   "/*/*/*/*[CaseId=grammar.option.long-flag]"`. Without `--results-directory` the reports go to `TestResults` in the
@@ -64,7 +64,10 @@ Every key in `CommandTextKeys.All` needs English and German text in the `rax-com
 `docs/guides/command-line/text-keys.md`. The TextCatalog suite fails otherwise, and when a message's inputs are not
 its key's arguments or its English differs from the framework's. A change that adds a key or changes its arguments or
 English text updates all three in the same pull request; see
-[Adding or changing a key](docs/guides/command-line/text-keys.md#adding-or-changing-a-key). The same holds for a new
+[Adding or changing a key](docs/guides/command-line/text-keys.md#adding-or-changing-a-key). In 0.16 the TextCatalog
+suite is out of the solution and `eng/test.sh` until it moves to Translations 0.17 (rename plan §6.4, step C2): it
+compiles the catalog, which 0.16 ships in the renamed format, with the released Runic.Translations.Build, which does
+not compile it as a project's own catalog; until then, check a key change by hand. The same holds for a new
 `ProcessFaultCodes` code of RunicArtifex.CommandLine.Processes: its one English message goes into `ProcessFaultMessages`, its
 `faults.{code}` key into `CommandTextKeys.All` and `ProcessTextKeys`, and its text into the same catalog.
 
