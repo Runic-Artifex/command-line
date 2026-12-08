@@ -9,11 +9,14 @@ const root = resolve(import.meta.dir, "../..");
 const shipped = join(root, "eng/rename/old-names.json");
 const testOnly = join(root, "tests/dotnet/RunicArtifex.CommandLine.Tests/OldNameGuards/old-names.json");
 
-test("the shipped guard file matches eng/rename/old-names.json, whose lists are empty", () => {
+test("the shipped guard file matches eng/rename/old-names.json, which lists the four old package IDs", () => {
   expect(generate(shipped, { check: true })).toEqual([]);
   const { input, outputs } = load(shipped);
   expect(outputs).toEqual([join(root, "packages/dotnet/RunicArtifex.CommandLine/buildTransitive/RunicArtifex.CommandLine.RenamedNames.targets")]);
-  expect([input.packages, input.msbuild, input.environment]).toEqual([[], [], []]);
+  // 0.16 renamed the packages; no build property, item or environment variable was public at 0.15.
+  expect(input.packages.map(p => `${p.old} -> ${p.new}`).sort()).toEqual(
+    ["", ".Processes", ".Spectre", ".Testing"].map(s => `Runic.CommandLine${s} -> RunicArtifex.CommandLine${s}`));  // rax-rename: keep
+  expect([input.msbuild, input.environment]).toEqual([[], []]);
   expect(input.family.diagnostics).toEqual({ packages: "RAXCLI7001", msbuild: "RAXCLI7002", environment: "RAXCLI7003" });
   expect(readFileSync(join(root, "packages/dotnet/RunicArtifex.CommandLine/buildTransitive/RunicArtifex.CommandLine.targets"), "utf8"))
     .toContain(`<Import Project="$(MSBuildThisFileDirectory)RunicArtifex.CommandLine.RenamedNames.targets" Condition="'$(_RaxCommandLineRenamedNamesImported)' != 'true'" />`);

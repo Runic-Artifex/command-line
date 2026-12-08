@@ -612,8 +612,10 @@ holds the old-name guards of the Runic Artifex rename (D079.11), `RAXCLI7001` to
 `RAXCLI7003`: build errors for names that the rename replaced, each reported once
 with the new name, through 1.0.x. Their list is
 `RunicArtifex.CommandLine.RenamedNames.targets`, generated from
-`eng/rename/old-names.json`. 0.15 lists no name, so nothing reports these codes
-yet. Since 0.16 it also checks the compiler's version (`RAXCLI7004`).
+`eng/rename/old-names.json`. 0.15 listed no name; 0.16 lists the four package IDs
+of Runic Command Line 0.15 (`RAXCLI7001`), and no build property, item or
+environment variable, since none was public. Since 0.16 it also checks the
+compiler's version (`RAXCLI7004`).
 
 ### RAXCLI7001
 

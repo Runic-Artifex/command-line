@@ -18,7 +18,24 @@
       "packages/dotnet/RunicArtifex.CommandLine/buildTransitive/RunicArtifex.CommandLine.RenamedNames.targets"
     ]
   },
-  "packages": [],
+  "packages": [
+    {
+      "old": "Runic.CommandLine.Processes",
+      "new": "RunicArtifex.CommandLine.Processes"
+    },
+    {
+      "old": "Runic.CommandLine.Spectre",
+      "new": "RunicArtifex.CommandLine.Spectre"
+    },
+    {
+      "old": "Runic.CommandLine.Testing",
+      "new": "RunicArtifex.CommandLine.Testing"
+    },
+    {
+      "old": "Runic.CommandLine",
+      "new": "RunicArtifex.CommandLine"
+    }
+  ],
   "msbuild": [],
   "environment": []
 }

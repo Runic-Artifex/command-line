@@ -9,7 +9,13 @@
   <PropertyGroup>
     <_RaxCommandLineRenamedNamesImported>true</_RaxCommandLineRenamedNamesImported>
   </PropertyGroup>
-  <!-- Old package IDs: none. -->
+  <!-- Old package IDs. -->
+  <ItemGroup>
+    <_RaxCommandLineRenamedPackage Include="runic.commandline.processes" Name="Runic.CommandLine.Processes" NewName="RunicArtifex.CommandLine.Processes" />
+    <_RaxCommandLineRenamedPackage Include="runic.commandline.spectre" Name="Runic.CommandLine.Spectre" NewName="RunicArtifex.CommandLine.Spectre" />
+    <_RaxCommandLineRenamedPackage Include="runic.commandline.testing" Name="Runic.CommandLine.Testing" NewName="RunicArtifex.CommandLine.Testing" />
+    <_RaxCommandLineRenamedPackage Include="runic.commandline" Name="Runic.CommandLine" NewName="RunicArtifex.CommandLine" />
+  </ItemGroup>
   <!-- Old public MSBuild properties and items: none. -->
   <!-- Old environment variables: none. -->
 
