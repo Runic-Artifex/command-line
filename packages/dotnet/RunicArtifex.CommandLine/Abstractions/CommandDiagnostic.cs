@@ -220,8 +220,8 @@ public sealed record CommandDiagnostic
 
     private static void ValidateCode(string code)
     {
-        const int prefixLength = 4;
-        const int codeLength = 8;
+        const int prefixLength = 6;
+        const int codeLength = 10;
 
         if (code is null ||
             code.Length != codeLength ||
