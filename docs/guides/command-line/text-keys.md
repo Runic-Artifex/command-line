@@ -108,7 +108,9 @@ in [`packages/dotnet/RunicArtifex.CommandLine/translations`](../../../packages/d
   message declares or uses an input that is not one of its key's arguments, a
   message has no key, `en` differs from the framework's English (including the
   process fault messages), or German output still shows an English framework
-  sentence.
+  sentence. In 0.16 the suite is out of the solution and `eng/test.sh` until it
+  moves to Translations 0.17: it compiles the catalog, which 0.16 ships in the
+  renamed format, with the released Runic.Translations.Build.
 
 ### Adding or changing a key
 
