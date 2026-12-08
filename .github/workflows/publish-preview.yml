@@ -117,8 +117,9 @@ jobs:
       sdk: run@af93d1d5d364c49fcb4ad45a6711539f296f189b
       gate-ref: af93d1d5d364c49fcb4ad45a6711539f296f189b
     secrets:
-      # Only if GitHub refuses this job's token for the other repositories' artifacts (D061.12).
-      RAX_TRAIN_TOKEN: ${{ secrets.RAX_TRAIN_TOKEN }}
+      # Only if GitHub refuses this job's token for the other repositories' artifacts (D061.12). The gate at the pin
+      # declares the secret under its name from before the rename; it moves to RAX_ with the first renamed pin.
+      RUNIC_TRAIN_TOKEN: ${{ secrets.RUNIC_TRAIN_TOKEN }} # rax-rename: keep
 
   publish:
     needs: [candidate, train]

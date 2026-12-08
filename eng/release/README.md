@@ -63,8 +63,10 @@ range. The reusable workflow is first-party and has no tag at that commit, so it
 `uses:` line ends in a comment that names the commit instead of `# vX.Y.Z`; CI's
 pin check allows that for `Runic-Artifex/*/.github/workflows/*` only. If GitHub
 refuses the job's token for the other repositories' artifacts, the gate exits 3,
-and the optional `RAX_TRAIN_TOKEN` secret (read-only `actions: read`) is passed
-through. Move the pin to a newer rax-sdk commit when the gate changes.
+and the optional `RUNIC_TRAIN_TOKEN` secret (read-only `actions: read`) is passed <!-- rax-rename: keep -->
+through: the gate at the pin declares that name, which becomes `RAX_TRAIN_TOKEN`
+with the first renamed pin. Move the pin to a newer rax-sdk commit when the gate
+changes.
 
 A dry run ends after `candidate` and `train`, without OIDC, an attestation, a
 NuGet push, a tag or a release. Otherwise the `publish` job, which needs both, the only one in the `preview` environment
