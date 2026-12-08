@@ -1,6 +1,6 @@
 # Framework text keys
 
-`Runic.CommandLine` shows English framework text unless an
+`RunicArtifex.CommandLine` shows English framework text unless an
 `ICommandTextResolver` translates it. The resolver receives a key, the
 invocation culture and an ordered list of safe string arguments, and returns
 null for a key it does not translate. This page lists every framework key; the
@@ -21,17 +21,17 @@ list; see [Built-in catalog](#built-in-catalog).
   diagnostics use their own kinds and arguments.
 - A fault whose diagnostic is not translated, or that has no diagnostic, uses
   `faults.{code}` with no arguments (`CommandTextKeys.Fault(code)`). The table
-  lists the faults the framework raises itself, including the `RCLI6001`–`RCLI6011`
-  faults of `Runic.CommandLine.Processes`; any application code can be
+  lists the faults the framework raises itself, including the `RAXCLI6001`–`RAXCLI6011`
+  faults of `RunicArtifex.CommandLine.Processes`; any application code can be
   translated this way too. Each framework fault code has exactly one English
   message, because a translation replaces the message by code; its details,
-  such as `stream` and `reason` of `RCLI6011`, tell the cases apart.
-- `RCLI4001`, a prompt that cannot ask, is the exception: its fault always
+  such as `stream` and `reason` of `RAXCLI6011`, tell the cases apart.
+- `RAXCLI4001`, a prompt that cannot ask, is the exception: its fault always
   shows the text of its `diagnostics.prompt-*` diagnostic, so override those
-  keys. Before 0.14.0 there was a `faults.RCLI4001` key, which replaced the
+  keys. Before 0.14.0 there was a `faults.RAXCLI4001` key, which replaced the
   English prompt text when the application's resolver had a message for it.
 - A command line without a command, where the catalog has no default command,
-  is an `unknown-command` diagnostic (`RCLI1002`) whose key is
+  is an `unknown-command` diagnostic (`RAXCLI1002`) whose key is
   `diagnostics.missing-command` (before 0.12.0: `diagnostics.unknown-command`
   without its argument).
 - Human output writes a help link after its diagnostic or fault as the
@@ -47,7 +47,7 @@ list; see [Built-in catalog](#built-in-catalog).
   extended help of commands and groups uses their `LongDescriptionKey`. Those
   keys belong to the application.
 - `CommandPrompts` resolves its own text (hints, Yes and No, errors and the
-  `RCLI4001` diagnostics) through these keys. Prompt questions and choice labels
+  `RAXCLI4001` diagnostics) through these keys. Prompt questions and choice labels
   are application text: resolve them with
   `new CommandTextContext(context.Culture, context.TextResolver)`.
 - Arguments arrive in the order listed. The names describe each position; an
@@ -74,8 +74,8 @@ list; see [Built-in catalog](#built-in-catalog).
 
 ## Built-in catalog
 
-The English and German text of every key is the `runic-command-line` catalog
-in [`packages/dotnet/Runic.CommandLine/translations`](../../../packages/dotnet/Runic.CommandLine/translations):
+The English and German text of every key is the `rax-command-line` catalog
+in [`packages/dotnet/RunicArtifex.CommandLine/translations`](../../../packages/dotnet/RunicArtifex.CommandLine/translations):
 `runic.json`, `en.rmf2` and `de.rmf2`.
 
 - Each message is named after its key with the hyphens removed and the next
@@ -83,27 +83,27 @@ in [`packages/dotnet/Runic.CommandLine/translations`](../../../packages/dotnet/R
   `showHelp` in the `help` group), and each input is named after the key's
   argument (`{$parameter}`). A message may leave out an argument it does not
   show.
-- `en.rmf2` is exactly the English that Runic.CommandLine writes without a
+- `en.rmf2` is exactly the English that RunicArtifex.CommandLine writes without a
   resolver.
-- The catalog also holds the text of the `Runic.CommandLine.Processes` faults,
-  `faults.RCLI6001` to `faults.RCLI6011`. The keys are part of
+- The catalog also holds the text of the `RunicArtifex.CommandLine.Processes` faults,
+  `faults.RAXCLI6001` to `faults.RAXCLI6011`. The keys are part of
   `CommandTextKeys.All`, and `ProcessTextKeys` in that package names them with
   constants and its own `All`. One catalog for every Command Line package keeps
   one catalog id, registration and override file for an application, and lets
   `Runic.Translations.CommandLine` translate process faults without referencing
-  Runic.CommandLine.Processes. The two packages are released together in the
+  RunicArtifex.CommandLine.Processes. The two packages are released together in the
   same version, so the text cannot drift from the package that raises it.
 - German uses the formal *Sie*, *Verzeichnis* for directories, and ASCII quotes
   (`'...'`, `"..."`), which every terminal shows and copies.
-- The `Runic.CommandLine` package carries these files as plain data under
+- The `RunicArtifex.CommandLine` package carries these files as plain data under
   `translations/`, together with `translations/text-keys.json`, which the build
   writes from `CommandTextKeys.All`: each key, its argument names in order, and
   its message name. Nothing under
-  `translations/` flows into a consuming project, and Runic.CommandLine does
+  `translations/` flows into a consuming project, and RunicArtifex.CommandLine does
   not reference Runic Translations. `Runic.Translations.CommandLine` compiles
-  the catalog from the Runic.CommandLine package it depends on, so its text
+  the catalog from the RunicArtifex.CommandLine package it depends on, so its text
   always belongs to that Command Line release.
-- `tests/dotnet/Runic.CommandLine.TextCatalog.Tests` compiles the catalog with
+- `tests/dotnet/RunicArtifex.CommandLine.TextCatalog.Tests` compiles the catalog with
   Runic.Translations.Build and fails when a key has no `en` or `de` message, a
   message declares or uses an input that is not one of its key's arguments, a
   message has no key, `en` differs from the framework's English (including the
@@ -120,9 +120,9 @@ arguments or English text, in the same change:
 2. adds or updates its message in `en.rmf2` with the framework's English and in
    `de.rmf2` with the German, in the key's group, declaring each argument the
    text shows as `.input {$name :string}`;
-3. runs `dotnet run --project tests/dotnet/Runic.CommandLine.TextCatalog.Tests -c Release`.
+3. runs `dotnet run --project tests/dotnet/RunicArtifex.CommandLine.TextCatalog.Tests -c Release`.
 
-A new fault code of `Runic.CommandLine.Processes` also adds its one English
+A new fault code of `RunicArtifex.CommandLine.Processes` also adds its one English
 message to `ProcessFaultMessages` and its key to `ProcessTextKeys`; the suite
 fails when a `ProcessFaultCodes` code lacks either.
 
@@ -175,20 +175,20 @@ it then fails with `RTR0103`.
 | `prompts.required` | | An answer is required. | 0.7.0-preview.1 |
 | `prompts.cancelled` | | Cancelled | 0.7.0-preview.1 |
 | `prompts.done` | | Done | 0.7.0-preview.1 |
-| `faults.RCLI4000` | | The command was cancelled. | 0.6.0-preview.4 |
-| `faults.RCLI5000` | | The command could not be completed. | 0.6.0-preview.4 |
-| `faults.RCLI6001` | | The process request is not permitted by the configured policy. | 0.12.0 |
-| `faults.RCLI6002` | | The process request is not permitted by the configured policy. | 0.12.0 |
-| `faults.RCLI6003` | | The executable policy returned an invalid decision. | 0.12.0 |
-| `faults.RCLI6004` | | The executable policy could not evaluate the request. | 0.12.0 |
-| `faults.RCLI6005` | | The process could not be started. | 0.12.0 |
-| `faults.RCLI6006` | | The process lifecycle could not be observed safely. | 0.12.0 |
-| `faults.RCLI6007` | | Windows batch files run through cmd.exe and require AllowWindowsBatchFiles. | 0.12.0 |
-| `faults.RCLI6008` | | The batch file path or an argument contains characters that cmd.exe would interpret. | 0.12.0 |
-| `faults.RCLI6009` | | The output handler failed. | 0.12.0 |
-| `faults.RCLI6010` | | The process did not exit before its timeout. | 0.12.0 |
-| `faults.RCLI6011` | | The captured output is incomplete: it exceeded its capture limit, or a descendant process held the output pipe open. | 0.12.0 |
-| `hints.RCLI5000` | | Set RUNIC_COMMANDLINE_DEBUG=1 to write the exception to stderr. | 0.6.0-preview.4 |
+| `faults.RAXCLI4000` | | The command was cancelled. | 0.6.0-preview.4 |
+| `faults.RAXCLI5000` | | The command could not be completed. | 0.6.0-preview.4 |
+| `faults.RAXCLI6001` | | The process request is not permitted by the configured policy. | 0.12.0 |
+| `faults.RAXCLI6002` | | The process request is not permitted by the configured policy. | 0.12.0 |
+| `faults.RAXCLI6003` | | The executable policy returned an invalid decision. | 0.12.0 |
+| `faults.RAXCLI6004` | | The executable policy could not evaluate the request. | 0.12.0 |
+| `faults.RAXCLI6005` | | The process could not be started. | 0.12.0 |
+| `faults.RAXCLI6006` | | The process lifecycle could not be observed safely. | 0.12.0 |
+| `faults.RAXCLI6007` | | Windows batch files run through cmd.exe and require AllowWindowsBatchFiles. | 0.12.0 |
+| `faults.RAXCLI6008` | | The batch file path or an argument contains characters that cmd.exe would interpret. | 0.12.0 |
+| `faults.RAXCLI6009` | | The output handler failed. | 0.12.0 |
+| `faults.RAXCLI6010` | | The process did not exit before its timeout. | 0.12.0 |
+| `faults.RAXCLI6011` | | The captured output is incomplete: it exceeded its capture limit, or a descendant process held the output pipe open. | 0.12.0 |
+| `hints.RAXCLI5000` | | Set RAX_COMMANDLINE_DEBUG=1 to write the exception to stderr. | 0.6.0-preview.4 |
 | `hints.usage` | `command` | Run "{command}" for more information. | 0.10.0 |
 | `hints.help-link` | `code`, `link` | Help for {code}: {link} | 0.12.0 |
 | `redaction.diagnostic-content` | | The diagnostic content was redacted. | 0.12.0 |
@@ -247,4 +247,4 @@ can find what to use instead.
 
 `CommandTextContext.ValidateDescriptionKeys(catalog)` reports application
 `DescriptionKey` and `LongDescriptionKey` values a resolver does not resolve
-(`RCLI0023`).
+(`RAXCLI0023`).

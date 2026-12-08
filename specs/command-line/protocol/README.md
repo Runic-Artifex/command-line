@@ -1,8 +1,8 @@
-# `runic.commandline/1` machine response protocol
+# `rax.commandline/1` machine response protocol
 
-This directory is the language-neutral, offline contract for Runic.CommandLine
+This directory is the language-neutral, offline contract for RunicArtifex.CommandLine
 command-line machine output. `--format json` (the output selector) or the captured
-`RUNIC_COMMANDLINE_OUTPUT=json` value selects this protocol, as does an
+`RAX_COMMANDLINE_OUTPUT=json` value selects this protocol, as does an
 application's JSON output alias such as `--json`. An alias that an application
 declares with the payload shape to keep an existing
 contract writes the bare payload or failure-data document instead, which is
@@ -10,7 +10,7 @@ outside this protocol: stdout holds only that document and LF, and stderr holds
 the human diagnostics followed by the application's failure text or, without
 it, the fault line. The selector and the environment value still select this
 protocol. The namespace of
-the implementation remains `Runic.CommandLine.*`; neither a parser
+the implementation remains `RunicArtifex.CommandLine.*`; neither a parser
 package nor a hosting framework is part of the wire contract.
 
 The words **MUST**, **MUST NOT**, **SHOULD**, and **MAY** are normative.
@@ -33,7 +33,7 @@ terminal LF, and JSON nesting MUST be at most 32 levels: the root object is
 level 1 and each object or array inside a container is one level deeper, so a
 frame may hold an array at level 32 but not one at level 33. A reader rejects an
 oversized response while continuing to drain the process pipe. NDJSON and
-streaming are not `runic.commandline/1`.
+streaming are not `rax.commandline/1`.
 
 ## Envelope
 
@@ -43,7 +43,7 @@ output; consumers MUST NOT depend on property order.
 
 | Key | JSON type | Rule |
 |---|---|---|
-| `protocol` | string | Exactly `runic.commandline/1`. |
+| `protocol` | string | Exactly `rax.commandline/1`. |
 | `requestId` | string | Valid opaque request identifier, as defined below. |
 | `command` | string | Non-null canonical command path separated by one ASCII space. |
 | `success` | Boolean | True only for the success outcome category. |
@@ -100,8 +100,8 @@ escaped source characters.
   MUST report an unsupported or mismatched identifier as a protocol failure,
   not as a command fault.
 - Fault and diagnostic codes are 1 to 64 ASCII bytes matching
-  `[A-Z][A-Z0-9_.-]*`. Codes owned by this library use `RCLI####`, except
-  the application range `RCLI8000` through `RCLI8999`, which the library never
+  `[A-Z][A-Z0-9_.-]*`. Codes owned by this library use `RAXCLI####`, except
+  the application range `RAXCLI8000` through `RAXCLI8999`, which the library never
   emits (see [Diagnostic object](#diagnostic-object)).
 
 ### Reserved command values
@@ -115,7 +115,7 @@ Responses that do not come from a command use reserved `command` values:
   framework, whatever path the help describes.
 
 No application command, subcommand or alias may be named `root`, `help` or
-`version` (catalog validation `RCLI0002`, generator `RCLI9001`), so a client can
+`version` (catalog validation `RAXCLI0002`, generator `RAXCLI9001`), so a client can
 tell these responses from command responses by `command` alone. `output` is
 reserved as well.
 
@@ -123,9 +123,9 @@ reserved as well.
 
 Two payload types belong to the framework rather than to an application:
 
-- `runic.text/1`: a JSON string. Help and version responses are successes
+- `rax.text/1`: a JSON string. Help and version responses are successes
   with this type, and the help or version text as the payload.
-- `runic.unit/1`: the empty object `{}`, the payload of a command that returns
+- `rax.unit/1`: the empty object `{}`, the payload of a command that returns
   no value.
 
 An application SHOULD NOT declare either identity for payloads of its own.
@@ -139,7 +139,7 @@ application boundary.
 A fault contains every key below in this output order:
 
 ```json
-{"code":"RCLI3001","message":"The command could not complete.","details":{},"retryable":false}
+{"code":"RAXCLI3001","message":"The command could not complete.","details":{},"retryable":false}
 ```
 
 - `code` is a stable code satisfying the identifier rule.
@@ -200,14 +200,14 @@ operation succeeded; applications interpret their documented recovery contract.
 A diagnostic contains every key below in this output order:
 
 ```json
-{"code":"RCLI2001","kind":"invalid-format","commandPath":["export"],"messageKey":"diagnostics.invalid-format","message":"The value is invalid.","phase":"binding","severity":"error","tokenIndex":2,"arguments":["format"]}
+{"code":"RAXCLI2001","kind":"invalid-format","commandPath":["export"],"messageKey":"diagnostics.invalid-format","message":"The value is invalid.","phase":"binding","severity":"error","tokenIndex":2,"arguments":["format"]}
 ```
 
-- `code` is exactly `RCLI` followed by four ASCII digits other than
-  `0000`. `RCLI8000` through `RCLI8999` are reserved for applications: this
+- `code` is exactly `RAXCLI` followed by four ASCII digits other than
+  `0000`. `RAXCLI8000` through `RAXCLI8999` are reserved for applications: this
   library and its generators never emit them, so an application can define
   its own diagnostics there without colliding with library codes. Every other
-  `RCLI` code belongs to the library. Within the application range, each
+  `RAXCLI` code belongs to the library. Within the application range, each
   application documents its own codes; a client distinguishes applications by
   `command` and `payloadType`, not by code.
 - `kind` is a stable symbolic identity of at most 128 UTF-8 bytes matching
@@ -244,8 +244,8 @@ are consumer-safe surfaces. They MUST NOT contain secrets, original values of
 sensitive options, stack traces, exception type names, environment-variable
 values, absolute internal paths, line breaks, terminal controls, or Unicode
 control characters (see below). Unexpected exceptions are logged only to an authorized
-diagnostic sink and map to the sanitized `RCLI5000` host fault. The developer
-opt-in `RUNIC_COMMANDLINE_DEBUG=1`, which every implementation recognizes, MAY
+diagnostic sink and map to the sanitized `RAXCLI5000` host fault. The developer
+opt-in `RAX_COMMANDLINE_DEBUG=1`, which every implementation recognizes, MAY
 make stderr such a sink; an implementation may add an opt-in of its platform,
 such as the .NET host's `DOTNET_ENVIRONMENT=Development`. stdout, the frame and
 its fault remain unchanged.
@@ -309,10 +309,10 @@ empty or every character has the `White_Space` property.
 **Faults**, in this order:
 
 1. A code that does not satisfy the identifier rule replaces the whole fault
-   with `RCLI5000`, the message `The command failed unexpectedly.`, no details,
+   with `RAXCLI5000`, the message `The command failed unexpectedly.`, no details,
    `retryable` false and no help link. The steps below do not apply.
-2. A well-formed code is kept, whether it is a library `RCLI` code, an
-   application-range `RCLI8xxx` code, or an application's own prefix such as
+2. A well-formed code is kept, whether it is a library `RAXCLI` code, an
+   application-range `RAXCLI8xxx` code, or an application's own prefix such as
    `RAS1001`. The message is sanitized. If the original message has technical
    content, or the sanitized message is only whitespace, the message becomes
    the fault redaction note (see
@@ -335,7 +335,7 @@ empty or every character has the `White_Space` property.
   redaction note if it is only whitespace, and each argument is sanitized.
 - The other members are identifiers and are written as given.
 
-**Replacement texts.** The code `RCLI5000`, its message `The command failed
+**Replacement texts.** The code `RAXCLI5000`, its message `The command failed
 unexpectedly.` and the detail value `[redacted]` are fixed. The three redaction
 notes are presentation text: the fault note `The command failed; details were
 redacted.`, the diagnostic content note `The diagnostic content was redacted.`
@@ -432,7 +432,7 @@ otherwise. Members are checked in this order:
 
 | # | Check | Reason |
 |---|---|---|
-| 10 | `protocol` is a string, equal to `runic.commandline/1`. | `unsupported-protocol` if not equal |
+| 10 | `protocol` is a string, equal to `rax.commandline/1`. | `unsupported-protocol` if not equal |
 | 11 | `requestId` is present and a string. | `invalid-request-id` if not a string |
 | 12 | `command` is a string. | |
 | 13 | `requestId` follows [Identifier validation](#identifier-validation). | `invalid-request-id` |
@@ -494,7 +494,7 @@ not supported.
 
 ## Examples, writer cases and escaping profiles
 
-The codes `RCLI2001`, `RCLI3000` and `RCLI3001` in the examples and corpora are
+The codes `RAXCLI2001`, `RAXCLI3000` and `RAXCLI3001` in the examples and corpora are
 illustrative. Runic Command Line does not emit them, and an implementation
 should not define them as library codes.
 

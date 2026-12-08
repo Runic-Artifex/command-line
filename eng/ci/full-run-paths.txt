@@ -7,7 +7,7 @@
 # post-release pull request.
 eng/Versions.props
 
-# A train's release pull request moves the train gate's pin in Publish preview (eng/release/README.md; runic-sdk
+# A train's release pull request moves the train gate's pin in Publish preview (eng/release/README.md; rax-sdk
 # eng/train/README.md, "Choreography", step 2). eng/release/notes/<version>.md is not listed: ordinary pull requests
 # write their entries into it.
 .github/workflows/publish-preview.yml

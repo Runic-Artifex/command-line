@@ -1,4 +1,4 @@
-namespace Runic.CommandLine.Examples.ReportApp;
+namespace RunicArtifex.CommandLine.Examples.ReportApp;
 
 /// <summary>
 /// The single place that decides how the application's services are built. The WPF process and the

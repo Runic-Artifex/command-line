@@ -31,34 +31,34 @@ eng/build/*
 # Processes and signals: starting, waiting for and stopping child processes and process trees (process groups and
 # posix_spawn on Unix), executable lookup and the environment's case rules, signal and Ctrl handling, prompts on a
 # terminal, the console's width, encoding and redirection, and the Spectre console back end.
-packages/dotnet/Runic.CommandLine.Processes/*
+packages/dotnet/RunicArtifex.CommandLine.Processes/*
 # Windows-only native code cannot behave differently on macOS.
-!packages/dotnet/Runic.CommandLine.Processes/Internal/Windows*
-packages/dotnet/Runic.CommandLine/Application/CommandApp.cs
-packages/dotnet/Runic.CommandLine/Application/SignalRegistrations.cs
-packages/dotnet/Runic.CommandLine/Application/SystemCommandConsole.cs
-packages/dotnet/Runic.CommandLine/Application/PromptEngine.cs
-packages/dotnet/Runic.CommandLine/Application/CommandPresentation.cs
-packages/dotnet/Runic.CommandLine.Spectre/SpectreCommandConsole.cs
+!packages/dotnet/RunicArtifex.CommandLine.Processes/Internal/Windows*
+packages/dotnet/RunicArtifex.CommandLine/Application/CommandApp.cs
+packages/dotnet/RunicArtifex.CommandLine/Application/SignalRegistrations.cs
+packages/dotnet/RunicArtifex.CommandLine/Application/SystemCommandConsole.cs
+packages/dotnet/RunicArtifex.CommandLine/Application/PromptEngine.cs
+packages/dotnet/RunicArtifex.CommandLine/Application/CommandPresentation.cs
+packages/dotnet/RunicArtifex.CommandLine.Spectre/SpectreCommandConsole.cs
 
 # File system paths: response files (@file; case-insensitive on Windows) and file and directory arguments
 # (Path.GetFullPath, existence checks).
-packages/dotnet/Runic.CommandLine/Parsing/CommandResponseFiles.cs
-packages/dotnet/Runic.CommandLine/Execution/CommandInputValidation.cs
+packages/dotnet/RunicArtifex.CommandLine/Parsing/CommandResponseFiles.cs
+packages/dotnet/RunicArtifex.CommandLine/Execution/CommandInputValidation.cs
 
 # The tests of that behaviour and the child process they start: the Processes suite, signals, the prompt on a
 # pseudo-terminal and in a child process, response files, shell completion run in real shells; the test projects'
 # settings.
-tests/dotnet/Runic.CommandLine.Processes.Tests/*
-tests/dotnet/Runic.CommandLine.Tests/SignalTests.cs
-tests/dotnet/Runic.CommandLine.Tests/PromptTerminalTests.cs
-tests/dotnet/Runic.CommandLine.Tests/PromptProcessTests.cs
-tests/dotnet/Runic.CommandLine.Tests/ResponseFileTests.cs
-tests/dotnet/Runic.CommandLine.Tests/CompletionHelpTests.cs
-tests/dotnet/Runic.CommandLine.Tests/CompletionShellInsertionTests.cs
+tests/dotnet/RunicArtifex.CommandLine.Processes.Tests/*
+tests/dotnet/RunicArtifex.CommandLine.Tests/SignalTests.cs
+tests/dotnet/RunicArtifex.CommandLine.Tests/PromptTerminalTests.cs
+tests/dotnet/RunicArtifex.CommandLine.Tests/PromptProcessTests.cs
+tests/dotnet/RunicArtifex.CommandLine.Tests/ResponseFileTests.cs
+tests/dotnet/RunicArtifex.CommandLine.Tests/CompletionHelpTests.cs
+tests/dotnet/RunicArtifex.CommandLine.Tests/CompletionShellInsertionTests.cs
 tests/dotnet/*.csproj
 # The conformance adapter (eng/conformance, R7 G14) runs the platform-neutral spec corpus on Linux only.
-!tests/dotnet/Runic.CommandLine.Conformance/*
+!tests/dotnet/RunicArtifex.CommandLine.Conformance/*
 tests/fixtures/command-line/CommandLine.Kernel/*
 
 # NativeAOT (native-aot-macos, osx-arm64): the platform's ILC target and native linker compile the NativeAOT smoke and

@@ -19,7 +19,7 @@ python3 examples/command-line/localized/verify.py --configuration Release
 ```
 
 The greetings are `Hello Ada` and `Hallo Ada`. The final CLI invocation exits
-with usage code `2`, uses German presentation text and retains `RCLI1001`,
+with usage code `2`, uses German presentation text and retains `RAXCLI1001`,
 `diagnostics.unknown-option`, the canonical `greet` path and `--unknown` argument.
 The verification script asserts these contracts in both languages, plus JSON
 protocol/payload identity and one-frame output.
@@ -34,7 +34,7 @@ The `Runic.Translations.CommandLine` package replaces the mapping: its
 `TranslationCommandTextResolver` finds each key in your catalog by name, binds
 the ordered arguments to named inputs and falls back to built-in English and
 German framework text. Until that package is published, the
-[runic-translations-sdk example](https://github.com/Runic-Artifex/runic-translations-sdk/tree/main/examples/command-line/localized)
+[runic-translations-sdk example](https://github.com/Runic-Artifex/translations/tree/main/examples/command-line/localized)
 shows it without any mapping, and this example will switch to it after the
 release. The [framework text key table](../../../docs/guides/command-line/text-keys.md)
 lists every key and its argument order.

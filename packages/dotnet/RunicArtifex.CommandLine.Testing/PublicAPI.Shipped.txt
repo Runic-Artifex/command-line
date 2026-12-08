@@ -1,0 +1,62 @@
+#nullable enable
+override RunicArtifex.CommandLine.Testing.CommandAppTestResult.Equals(object? obj) -> bool
+override RunicArtifex.CommandLine.Testing.CommandAppTestResult.GetHashCode() -> int
+override RunicArtifex.CommandLine.Testing.CommandAppTestResult.ToString() -> string!
+RunicArtifex.CommandLine.Testing.CommandAppTester
+RunicArtifex.CommandLine.Testing.CommandAppTester.CommandAppTester(System.Func<RunicArtifex.CommandLine.Testing.TestCommandConsole!, RunicArtifex.CommandLine.CommandApp!>! createApp) -> void
+RunicArtifex.CommandLine.Testing.CommandAppTester.RunAsync(string![]! args, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<RunicArtifex.CommandLine.Testing.CommandAppTestResult!>!
+RunicArtifex.CommandLine.Testing.CommandAppTestResult
+RunicArtifex.CommandLine.Testing.CommandAppTestResult.<Clone>$() -> RunicArtifex.CommandLine.Testing.CommandAppTestResult!
+RunicArtifex.CommandLine.Testing.CommandAppTestResult.CommandAppTestResult(int ExitCode, string! StandardOutput, string! StandardError) -> void
+RunicArtifex.CommandLine.Testing.CommandAppTestResult.Deconstruct(out int ExitCode, out string! StandardOutput, out string! StandardError) -> void
+RunicArtifex.CommandLine.Testing.CommandAppTestResult.Equals(RunicArtifex.CommandLine.Testing.CommandAppTestResult? other) -> bool
+RunicArtifex.CommandLine.Testing.CommandAppTestResult.ExitCode.get -> int
+RunicArtifex.CommandLine.Testing.CommandAppTestResult.ExitCode.init -> void
+RunicArtifex.CommandLine.Testing.CommandAppTestResult.StandardError.get -> string!
+RunicArtifex.CommandLine.Testing.CommandAppTestResult.StandardError.init -> void
+RunicArtifex.CommandLine.Testing.CommandAppTestResult.StandardOutput.get -> string!
+RunicArtifex.CommandLine.Testing.CommandAppTestResult.StandardOutput.init -> void
+RunicArtifex.CommandLine.Testing.CommandTestEnvelope
+RunicArtifex.CommandLine.Testing.CommandTestEnvironment
+RunicArtifex.CommandLine.Testing.CommandTestInvocation
+RunicArtifex.CommandLine.Testing.TestCommandConsole
+RunicArtifex.CommandLine.Testing.TestCommandConsole.IsErrorRedirected.get -> bool
+RunicArtifex.CommandLine.Testing.TestCommandConsole.IsErrorRedirected.init -> void
+RunicArtifex.CommandLine.Testing.TestCommandConsole.IsInputRedirected.get -> bool
+RunicArtifex.CommandLine.Testing.TestCommandConsole.IsInputRedirected.init -> void
+RunicArtifex.CommandLine.Testing.TestCommandConsole.IsInteractive.get -> bool
+RunicArtifex.CommandLine.Testing.TestCommandConsole.IsInteractive.init -> void
+RunicArtifex.CommandLine.Testing.TestCommandConsole.IsOutputRedirected.get -> bool
+RunicArtifex.CommandLine.Testing.TestCommandConsole.IsOutputRedirected.init -> void
+RunicArtifex.CommandLine.Testing.TestCommandConsole.QueueInput(string? line) -> void
+RunicArtifex.CommandLine.Testing.TestCommandConsole.ReadLineAsync(System.Threading.CancellationToken cancellationToken) -> System.Threading.Tasks.ValueTask<string?>
+RunicArtifex.CommandLine.Testing.TestCommandConsole.StandardError.get -> string!
+RunicArtifex.CommandLine.Testing.TestCommandConsole.StandardOutput.get -> string!
+RunicArtifex.CommandLine.Testing.TestCommandConsole.TestCommandConsole() -> void
+RunicArtifex.CommandLine.Testing.TestCommandConsole.WriteErrorAsync(System.ReadOnlyMemory<char> value, System.Threading.CancellationToken cancellationToken) -> System.Threading.Tasks.ValueTask
+RunicArtifex.CommandLine.Testing.TestCommandConsole.WriteOutAsync(System.ReadOnlyMemory<char> value, System.Threading.CancellationToken cancellationToken) -> System.Threading.Tasks.ValueTask
+RunicArtifex.CommandLine.Testing.TestCommandConsole.WriteOutBytesAsync(System.ReadOnlyMemory<byte> value, System.Threading.CancellationToken cancellationToken) -> System.Threading.Tasks.ValueTask
+static RunicArtifex.CommandLine.Testing.CommandAppTestResult.operator !=(RunicArtifex.CommandLine.Testing.CommandAppTestResult? left, RunicArtifex.CommandLine.Testing.CommandAppTestResult? right) -> bool
+static RunicArtifex.CommandLine.Testing.CommandAppTestResult.operator ==(RunicArtifex.CommandLine.Testing.CommandAppTestResult? left, RunicArtifex.CommandLine.Testing.CommandAppTestResult? right) -> bool
+static RunicArtifex.CommandLine.Testing.CommandTestEnvelope.Parse(string! json) -> System.Text.Json.JsonDocument!
+static RunicArtifex.CommandLine.Testing.CommandTestInvocation.Parse(RunicArtifex.CommandLine.CommandCatalog! catalog, params string![]! args) -> RunicArtifex.CommandLine.ParsedInvocation!
+static RunicArtifex.CommandLine.Testing.CommandTestInvocation.Parse(RunicArtifex.CommandLine.CommandCatalog! catalog, RunicArtifex.CommandLine.ParseSettings! settings, params string![]! args) -> RunicArtifex.CommandLine.ParsedInvocation!
+RunicArtifex.CommandLine.Testing.CommandAppTester.CreateConsole.get -> System.Func<RunicArtifex.CommandLine.Testing.TestCommandConsole!>!
+RunicArtifex.CommandLine.Testing.CommandAppTester.CreateConsole.init -> void
+RunicArtifex.CommandLine.Testing.TestCommandConsole.Height.get -> int
+RunicArtifex.CommandLine.Testing.TestCommandConsole.Height.init -> void
+RunicArtifex.CommandLine.Testing.TestCommandConsole.PendingInputCount.get -> int
+RunicArtifex.CommandLine.Testing.TestCommandConsole.PendingKeyCount.get -> int
+RunicArtifex.CommandLine.Testing.TestCommandConsole.QueueKey(System.ConsoleKey key) -> void
+RunicArtifex.CommandLine.Testing.TestCommandConsole.QueueKey(System.ConsoleKeyInfo key) -> void
+RunicArtifex.CommandLine.Testing.TestCommandConsole.QueueText(string! text) -> void
+RunicArtifex.CommandLine.Testing.TestCommandConsole.ReadKeyAsync(System.Threading.CancellationToken cancellationToken) -> System.Threading.Tasks.ValueTask<System.ConsoleKeyInfo>
+RunicArtifex.CommandLine.Testing.TestCommandConsole.SupportsAnsi.get -> bool
+RunicArtifex.CommandLine.Testing.TestCommandConsole.SupportsAnsi.init -> void
+RunicArtifex.CommandLine.Testing.TestCommandConsole.SupportsUnicode.get -> bool
+RunicArtifex.CommandLine.Testing.TestCommandConsole.SupportsUnicode.init -> void
+RunicArtifex.CommandLine.Testing.TestCommandConsole.Width.get -> int
+RunicArtifex.CommandLine.Testing.TestCommandConsole.Width.init -> void
+RunicArtifex.CommandLine.Testing.CommandAppTester.Run(string![]! args, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> RunicArtifex.CommandLine.Testing.CommandAppTestResult!
+static RunicArtifex.CommandLine.Testing.CommandTestEnvironment.Capture(System.Collections.Generic.IReadOnlyDictionary<string!, string?>? variables = null) -> RunicArtifex.CommandLine.ParseSettings!
+static RunicArtifex.CommandLine.Testing.CommandTestEnvelope.Read<T>(string! json, string! expectedPayloadType, System.Text.Json.Serialization.Metadata.JsonTypeInfo<T>! typeInfo) -> RunicArtifex.CommandLine.CommandResponse<T>!

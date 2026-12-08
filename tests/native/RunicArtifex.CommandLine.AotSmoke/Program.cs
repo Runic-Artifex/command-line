@@ -1,0 +1,165 @@
+using System;
+using System.Collections.Generic;
+using System.Globalization;
+using System.Text;
+using System.Text.Json;
+using System.Text.Json.Serialization;
+using System.Threading;
+using System.Threading.Tasks;
+using RunicArtifex.CommandLine;
+using RunicArtifex.CommandLine.Generated;
+using RunicArtifex.CommandLine.Hosting;
+using RunicArtifex.CommandLine.Spectre;
+using global::Spectre.Console;
+
+namespace RunicArtifex.CommandLine.AotSmoke;
+
+internal static class Program
+{
+    private static async Task<int> Main(string[] args)
+    {
+        if (ProcessSmoke.IsChild(args)) return await ProcessSmoke.RunChildAsync(args).ConfigureAwait(false);
+        // The selector is declared on the catalog; --output stays a hidden alias.
+        CommandCatalog catalog = GeneratedCommandCatalog.Create(builder => builder.OutputSelector("--rax-output", "--output"));
+        ParseOutcome parse = PortableCommandSyntaxAdapter.Instance.Parse(
+            catalog,
+            ["--amount", "2.5", "--tag", "one", "two", "--tag", "three", "--rax-output=json", "world", "--", "--app-flag", "-3"],
+            ParseSettings.Default);
+        if (parse.Invocation is null) return 10;
+
+        var console = new BufferCommandConsole();
+        CommandExecutionResult execution = await new CommandExecutor(EmptyScopeFactory.Instance).ExecuteAsync(
+            new CommandExecutionRequest(parse.Invocation, console, CultureInfo.InvariantCulture, "aot-smoke-1"),
+            new CommandOutputDispatcher()).ConfigureAwait(false);
+        if (!execution.Succeeded || execution.ExitCode != CommandExitCodes.Success || !ValidateEnvelope(console.StandardOutput)) return 20;
+
+        var human = new BufferCommandConsole();
+        var presenter = new RunicArtifex.CommandLine.Spectre.SpectreCommandConsole(human, width: 40, color: false);
+        await presenter.WriteAsync(new global::Spectre.Console.Table().AddColumn("Status").AddRow("Ready")).ConfigureAwait(false);
+        if (!human.StandardOutput.Contains("Ready", StringComparison.Ordinal)) return 30;
+        int prompts = await PromptSmoke.RunAsync().ConfigureAwait(false);
+        if (prompts != 0) return prompts;
+        await presenter.WithProgressAsync("Checking", static (_, _) => Task.CompletedTask).ConfigureAwait(false);
+        var runnerOutput = new BufferCommandConsole();
+        if (await new CommandApp(catalog) { Console = runnerOutput, HandleTerminationSignals = false, ParseSettings = ParseSettings.Default }.RunAsync(["ping", "--output=json"]).ConfigureAwait(false) != 0) return 40;
+        using (JsonDocument ping = JsonDocument.Parse(runnerOutput.StandardOutput))
+            if (ping.RootElement.GetProperty("payload").GetString() != "pong") return 50;
+        var payloadOutput = new BufferCommandConsole();
+        if (await new CommandApp(GeneratedCommandCatalog.Create(builder => builder.JsonOutputAlias("--json", JsonOutputShape.Payload)))
+            { Console = payloadOutput, HandleTerminationSignals = false, ParseSettings = ParseSettings.Default }.RunAsync(["ping", "--json"]).ConfigureAwait(false) != 0 ||
+            payloadOutput.StandardOutput != "\"pong\"\n") return 51;
+        if (!RunsContinuationOnCallingThread(catalog)) return 52;
+        var hosted = new CommandLineHostingAdapter(catalog, new CommandExecutor(EmptyScopeFactory.Instance))
+        {
+            Presentation = new() { Name = "smoke", HelpPresenter = new SpectreHelpPresenter() },
+        };
+        var hostedHelp = new BufferCommandConsole();
+        if (await hosted.PresentAsync(hosted.Classify(new(["help", "ping"])), new SpectreCommandConsole(hostedHelp),
+            CultureInfo.InvariantCulture, "hosted-help").ConfigureAwait(false) != 0 || !hostedHelp.StandardOutput.Contains("ping", StringComparison.Ordinal)) return 60;
+        var hostedOutput = new BufferCommandConsole();
+        if (!(await hosted.ExecuteAsync(new(hosted.Classify(new(["ping", "--output=json"])), hostedOutput,
+            CultureInfo.InvariantCulture, "hosted-ping", new CommandOutputDispatcher())).ConfigureAwait(false)).Succeeded) return 70;
+        using (JsonDocument ping = JsonDocument.Parse(hostedOutput.StandardOutput))
+            if (ping.RootElement.GetProperty("payload").GetString() != "pong") return 80;
+        int processes = await ProcessSmoke.RunAsync().ConfigureAwait(false);
+        if (processes != 0) return processes;
+        Console.Out.Write(console.StandardOutput);
+        return 0;
+    }
+
+    [Command("ping")]
+    internal static string Ping() => "pong";
+
+    private static int s_continuationThread = -1;
+
+    // Main is asynchronous here, so CommandApp.Run gets a thread of its own to hand the continuation back to.
+    private static bool RunsContinuationOnCallingThread(CommandCatalog catalog)
+    {
+        int exitCode = -1;
+        int callingThread = -1;
+        var thread = new Thread(() =>
+        {
+            callingThread = Environment.CurrentManagedThreadId;
+            exitCode = new CommandApp(catalog) { Console = new BufferCommandConsole(), HandleTerminationSignals = false, ParseSettings = ParseSettings.Default }.Run(["handoff"]);
+        });
+        thread.Start();
+        return thread.Join(TimeSpan.FromSeconds(30)) && exitCode == 7 && s_continuationThread == callingThread;
+    }
+
+    [Command("handoff")]
+    internal static async Task Handoff(CommandExecutionContext context)
+    {
+        await Task.Yield();
+        context.ContinueOnCallingThread(static () =>
+        {
+            s_continuationThread = Environment.CurrentManagedThreadId;
+            return 7;
+        });
+    }
+
+    [Command("smoke")]
+    [DefaultCommand]
+    [CommandResult("rax.commandline.smoke/1", typeof(SmokeJsonContext))]
+    internal static SmokeResult Smoke(
+        [Option("--amount", Required = true)] decimal amount,
+        [Option("--tag", AllowMultipleValues = true)] IReadOnlyList<string> tags,
+        [Argument] string name,
+        [Argument("app-args", AllowMultipleValues = true)] IReadOnlyList<string> appArgs,
+        CancellationToken cancellationToken,
+        [Option("--count", "-c")] int count = 2,
+        [Option("--note")] string? note = null,
+        [Option("--ratio")] double ratio = double.NaN,
+        [Option("--label")] string label = null!)
+    {
+        cancellationToken.ThrowIfCancellationRequested();
+        _ = note;
+        _ = ratio;
+        _ = label;
+        return new SmokeResult($"{name}:{count}:{amount.ToString(CultureInfo.InvariantCulture)}:{tags.Count}:{string.Join('|', appArgs)}");
+    }
+
+    private static bool ValidateEnvelope(string json)
+    {
+        using JsonDocument document = JsonDocument.Parse(json);
+        return document.RootElement.GetProperty("protocol").GetString() == CommandProtocol.Identity &&
+            document.RootElement.GetProperty("payloadType").GetString() == "rax.commandline.smoke/1" &&
+            document.RootElement.GetProperty("payload").GetProperty("message").GetString() == "world:2:2.5:3:--app-flag|-3";
+    }
+}
+
+internal sealed record SmokeResult(string Message);
+
+[JsonSourceGenerationOptions(PropertyNamingPolicy = JsonKnownNamingPolicy.CamelCase)]
+[JsonSerializable(typeof(SmokeResult))]
+internal sealed partial class SmokeJsonContext : JsonSerializerContext;
+
+internal sealed class BufferCommandConsole : ICommandConsole
+{
+    private readonly StringBuilder _standardOutput = new();
+    public string StandardOutput => _standardOutput.ToString();
+    public bool IsInteractive => false;
+    public bool IsInputRedirected => true;
+    public bool IsOutputRedirected => true;
+    public bool IsErrorRedirected => true;
+    public ValueTask<string?> ReadLineAsync(CancellationToken cancellationToken) => ValueTask.FromResult<string?>(null);
+    public ValueTask WriteOutAsync(ReadOnlyMemory<char> value, CancellationToken cancellationToken) { _standardOutput.Append(value.Span); return ValueTask.CompletedTask; }
+    public ValueTask WriteOutBytesAsync(ReadOnlyMemory<byte> value, CancellationToken cancellationToken) { _standardOutput.Append(Encoding.UTF8.GetString(value.Span)); return ValueTask.CompletedTask; }
+    public ValueTask WriteErrorAsync(ReadOnlyMemory<char> value, CancellationToken cancellationToken) => ValueTask.CompletedTask;
+}
+
+internal sealed class EmptyScopeFactory : ICommandExecutionScopeFactory
+{
+    public static EmptyScopeFactory Instance { get; } = new();
+    public ICommandExecutionScope CreateScope() => EmptyScope.Instance;
+    private sealed class EmptyScope : ICommandExecutionScope
+    {
+        public static EmptyScope Instance { get; } = new();
+        public IServiceProvider Services { get; } = new EmptyServices();
+        public ValueTask DisposeAsync() => ValueTask.CompletedTask;
+    }
+
+    private sealed class EmptyServices : IServiceProvider
+    {
+        public object? GetService(Type serviceType) => null;
+    }
+}

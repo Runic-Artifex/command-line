@@ -1,5 +1,5 @@
-using Runic.CommandLine;
-using Runic.CommandLine.Generated;
+using RunicArtifex.CommandLine;
+using RunicArtifex.CommandLine.Generated;
 
 return await new CommandApp(GeneratedCommandCatalog.Create()) { Name = "hello" }.RunAsync(args);
 

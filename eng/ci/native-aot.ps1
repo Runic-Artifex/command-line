@@ -11,8 +11,8 @@ $ErrorActionPreference = 'Stop'
 Set-StrictMode -Version Latest
 
 $root = [System.IO.Path]::GetFullPath((Join-Path $PSScriptRoot '../..'))
-& (Join-Path $root 'tests/native/Runic.CommandLine.AotSmoke/Invoke-AotSmoke.ps1') -Configuration Release -RuntimeIdentifier $RuntimeIdentifier
+& (Join-Path $root 'tests/native/RunicArtifex.CommandLine.AotSmoke/Invoke-AotSmoke.ps1') -Configuration Release -RuntimeIdentifier $RuntimeIdentifier
 [xml] $versions = Get-Content (Join-Path $root 'eng/Versions.props')
-$version = [string] $versions.Project.PropertyGroup.RunicCommandLineVersion
-& (Join-Path $root 'tests/fixtures/command-line/package-consumer/Runic.CommandLine.PackageConsumer/Invoke-PackageConsumer.ps1') `
+$version = [string] $versions.Project.PropertyGroup.RaxCommandLineVersion
+& (Join-Path $root 'tests/fixtures/command-line/package-consumer/RunicArtifex.CommandLine.PackageConsumer/Invoke-PackageConsumer.ps1') `
     -Configuration Release -RuntimeIdentifier $RuntimeIdentifier -PackageVersion $version -PackageDirectory (Join-Path $root 'artifacts/packages')

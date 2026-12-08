@@ -15,7 +15,7 @@ def run(culture, arguments, expected=0):
     result = subprocess.run(
         ["dotnet", "run", "--project", str(project), "--configuration", options.configuration,
          "--no-build", "--", *arguments],
-        env={**os.environ, "RCLI_EXAMPLE_CULTURE": culture, "RUNIC_COMMANDLINE_OUTPUT": "human"},
+        env={**os.environ, "RCLI_EXAMPLE_CULTURE": culture, "RAX_COMMANDLINE_OUTPUT": "human"},
         capture_output=True, text=True, timeout=30, check=False)
     assert result.returncode == expected, (culture, arguments, result.returncode, result.stderr)
     return result
@@ -35,13 +35,13 @@ for culture, usage, description, greeting, error in [
         assert output.stderr == "", output.stderr
         assert output.stdout.count("\n") == 1, output.stdout
         frame = json.loads(output.stdout)
-        assert frame["protocol"] == "runic.commandline/1" and frame["command"] == "greet"
+        assert frame["protocol"] == "rax.commandline/1" and frame["command"] == "greet"
         assert frame["exitCode"] == expected_code
         if expected_code == 0:
-            assert frame["payloadType"] == "runic.text/1" and frame["payload"] == greeting
+            assert frame["payloadType"] == "rax.text/1" and frame["payload"] == greeting
         else:
-            assert frame["fault"]["code"] == "RCLI1001" and frame["fault"]["message"] == error
+            assert frame["fault"]["code"] == "RAXCLI1001" and frame["fault"]["message"] == error
             diagnostic = frame["diagnostics"][0]
-            assert diagnostic["code"] == "RCLI1001" and diagnostic["messageKey"] == "diagnostics.unknown-option"
+            assert diagnostic["code"] == "RAXCLI1001" and diagnostic["messageKey"] == "diagnostics.unknown-option"
             assert diagnostic["arguments"] == ["--unknown"] and diagnostic["commandPath"] == ["greet"]
     print(f"PASS localized example {culture}: help, greeting, JSON identities and diagnostic")

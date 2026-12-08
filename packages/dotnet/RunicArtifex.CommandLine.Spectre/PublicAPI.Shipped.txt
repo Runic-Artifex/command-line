@@ -1,0 +1,19 @@
+#nullable enable
+RunicArtifex.CommandLine.Spectre.SpectreCommandConsole
+RunicArtifex.CommandLine.Spectre.SpectreCommandConsole.IsErrorRedirected.get -> bool
+RunicArtifex.CommandLine.Spectre.SpectreCommandConsole.IsInputRedirected.get -> bool
+RunicArtifex.CommandLine.Spectre.SpectreCommandConsole.IsInteractive.get -> bool
+RunicArtifex.CommandLine.Spectre.SpectreCommandConsole.IsOutputRedirected.get -> bool
+RunicArtifex.CommandLine.Spectre.SpectreCommandConsole.ReadLineAsync(System.Threading.CancellationToken cancellationToken) -> System.Threading.Tasks.ValueTask<string?>
+RunicArtifex.CommandLine.Spectre.SpectreCommandConsole.SpectreCommandConsole(RunicArtifex.CommandLine.ICommandConsole? inner = null, int? width = null, bool? color = null, bool? unicode = null) -> void
+RunicArtifex.CommandLine.Spectre.SpectreCommandConsole.WithProgressAsync(string! description, System.Func<System.IProgress<double>!, System.Threading.CancellationToken, System.Threading.Tasks.Task!>! operation, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task!
+RunicArtifex.CommandLine.Spectre.SpectreCommandConsole.WriteAsync(Spectre.Console.Rendering.IRenderable! value, bool standardError = false, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask
+RunicArtifex.CommandLine.Spectre.SpectreCommandConsole.WriteErrorAsync(System.ReadOnlyMemory<char> value, System.Threading.CancellationToken cancellationToken) -> System.Threading.Tasks.ValueTask
+RunicArtifex.CommandLine.Spectre.SpectreCommandConsole.WriteOutAsync(System.ReadOnlyMemory<char> value, System.Threading.CancellationToken cancellationToken) -> System.Threading.Tasks.ValueTask
+RunicArtifex.CommandLine.Spectre.SpectreCommandConsole.WriteOutBytesAsync(System.ReadOnlyMemory<byte> value, System.Threading.CancellationToken cancellationToken) -> System.Threading.Tasks.ValueTask
+RunicArtifex.CommandLine.Spectre.SpectreHelpPresenter
+RunicArtifex.CommandLine.Spectre.SpectreHelpPresenter.SpectreHelpPresenter() -> void
+RunicArtifex.CommandLine.Spectre.SpectreCommandConsole.ReadKeyAsync(System.Threading.CancellationToken cancellationToken) -> System.Threading.Tasks.ValueTask<System.ConsoleKeyInfo>
+RunicArtifex.CommandLine.Spectre.SpectreCommandConsole.SupportsAnsi.get -> bool
+RunicArtifex.CommandLine.Spectre.SpectreCommandConsole.SupportsUnicode.get -> bool
+RunicArtifex.CommandLine.Spectre.SpectreHelpPresenter.WriteAsync(RunicArtifex.CommandLine.CommandCatalog! catalog, string! applicationName, RunicArtifex.CommandLine.CommandPath! path, RunicArtifex.CommandLine.CommandTextContext! textContext, RunicArtifex.CommandLine.ICommandConsole! console, System.Threading.CancellationToken cancellationToken) -> System.Threading.Tasks.ValueTask

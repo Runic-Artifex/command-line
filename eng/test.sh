@@ -10,19 +10,19 @@ case "${1-}" in
   --managed-only) managed_only=true ;;
   *) echo "Usage: eng/test.sh [--managed-only]" >&2; exit 64 ;;
 esac
-solution=Runic.CommandLine.slnx
+solution=RunicArtifex.CommandLine.slnx
 dotnet restore "$solution"
-dotnet build "$solution" -c Release --no-restore -p:RunicCommandLineBuildMode=Verification
+dotnet build "$solution" -c Release --no-restore -p:RaxCommandLineBuildMode=Verification
 # TUnit test applications on Microsoft.Testing.Platform. Each writes a TRX report and Cobertura coverage to
 # artifacts/test-results/<suite>, which CI uploads; see CONTRIBUTING.md. A failing suite does not stop the
 # others, so one run reports every failure.
 failed_suites=""
 for project in \
-  tests/dotnet/Runic.CommandLine.Contracts.Tests/Runic.CommandLine.Contracts.Tests.csproj \
-  tests/dotnet/Runic.CommandLine.Hosting.Tests/Runic.CommandLine.Hosting.Tests.csproj \
-  tests/dotnet/Runic.CommandLine.Processes.Tests/Runic.CommandLine.Processes.Tests.csproj \
-  tests/dotnet/Runic.CommandLine.TextCatalog.Tests/Runic.CommandLine.TextCatalog.Tests.csproj \
-  tests/dotnet/Runic.CommandLine.Tests/Runic.CommandLine.Tests.csproj; do
+  tests/dotnet/RunicArtifex.CommandLine.Contracts.Tests/RunicArtifex.CommandLine.Contracts.Tests.csproj \
+  tests/dotnet/RunicArtifex.CommandLine.Hosting.Tests/RunicArtifex.CommandLine.Hosting.Tests.csproj \
+  tests/dotnet/RunicArtifex.CommandLine.Processes.Tests/RunicArtifex.CommandLine.Processes.Tests.csproj \
+  tests/dotnet/RunicArtifex.CommandLine.TextCatalog.Tests/RunicArtifex.CommandLine.TextCatalog.Tests.csproj \
+  tests/dotnet/RunicArtifex.CommandLine.Tests/RunicArtifex.CommandLine.Tests.csproj; do
   suite="$(basename "$project" .csproj)"
   results="$root/artifacts/test-results/$suite"
   rm -rf "$results"
@@ -32,7 +32,7 @@ for project in \
 done
 if [[ -n "$failed_suites" ]]; then echo "Failed suites:$failed_suites" >&2; exit 1; fi
 if [[ "$managed_only" == true ]]; then exit 0; fi
-# The example suites show Runic.CommandLine.Testing without a test framework.
+# The example suites show RunicArtifex.CommandLine.Testing without a test framework.
 for project in \
   examples/command-line/Tests/HelloCli.ExampleTests.csproj \
   examples/command-line/wpf/Tests/ReportApp.Tests.csproj; do

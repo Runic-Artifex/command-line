@@ -1,19 +1,19 @@
 <Project>
-  <PropertyGroup Condition="'$(RunicPolicyShippingProject)' == 'true'">
-    <EnableTrimAnalyzer Condition="'$(EnableTrimAnalyzer)' == '' and ('$(RunicVerificationBuild)' == 'true' or '$(PublishTrimmed)' == 'true' or '$(PublishAot)' == 'true')">true</EnableTrimAnalyzer>
+  <PropertyGroup Condition="'$(RaxPolicyShippingProject)' == 'true'">
+    <EnableTrimAnalyzer Condition="'$(EnableTrimAnalyzer)' == '' and ('$(RaxVerificationBuild)' == 'true' or '$(PublishTrimmed)' == 'true' or '$(PublishAot)' == 'true')">true</EnableTrimAnalyzer>
     <EnableTrimAnalyzer Condition="'$(EnableTrimAnalyzer)' == ''">false</EnableTrimAnalyzer>
-    <EnableAotAnalyzer Condition="'$(EnableAotAnalyzer)' == '' and ('$(RunicVerificationBuild)' == 'true' or '$(PublishAot)' == 'true')">true</EnableAotAnalyzer>
+    <EnableAotAnalyzer Condition="'$(EnableAotAnalyzer)' == '' and ('$(RaxVerificationBuild)' == 'true' or '$(PublishAot)' == 'true')">true</EnableAotAnalyzer>
     <EnableAotAnalyzer Condition="'$(EnableAotAnalyzer)' == ''">false</EnableAotAnalyzer>
     <IsTrimmable>true</IsTrimmable>
     <IsAotCompatible>true</IsAotCompatible>
     <EnablePackageValidation>true</EnablePackageValidation>
-    <PackageValidationBaselineVersion Condition="'$(PackageValidationBaselineVersion)' == ''">$(RunicPackageValidationBaselineVersion)</PackageValidationBaselineVersion>
+    <PackageValidationBaselineVersion Condition="'$(PackageValidationBaselineVersion)' == ''">$(RaxPackageValidationBaselineVersion)</PackageValidationBaselineVersion>
   </PropertyGroup>
   <!-- The analyzer package adds PublicAPI.Shipped.txt and PublicAPI.Unshipped.txt as analyzer inputs; they are never packed. -->
-  <ItemGroup Condition="'$(RunicPolicyShippingProject)' == 'true'">
+  <ItemGroup Condition="'$(RaxPolicyShippingProject)' == 'true'">
     <PackageReference Include="Microsoft.CodeAnalysis.PublicApiAnalyzers" PrivateAssets="all" />
   </ItemGroup>
-  <Target Name="ValidateRunicBuildMode" BeforeTargets="PrepareForBuild">
-    <Error Condition="'$(RunicBuildMode)' != 'Development' and '$(RunicBuildMode)' != 'Verification'" Text="$(RunicBuildModeProperty) must be either Development or Verification." />
+  <Target Name="ValidateRaxBuildMode" BeforeTargets="PrepareForBuild">
+    <Error Condition="'$(RaxBuildMode)' != 'Development' and '$(RaxBuildMode)' != 'Verification'" Text="$(RaxBuildModeProperty) must be either Development or Verification." />
   </Target>
 </Project>

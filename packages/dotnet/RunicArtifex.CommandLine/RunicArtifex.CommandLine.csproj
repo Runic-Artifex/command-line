@@ -1,0 +1,84 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <Import Project="../../../eng/build/command-line.props" />
+  <PropertyGroup>
+    <TargetFramework>$(RaxCommandLineDefaultTargetFramework)</TargetFramework>
+    <RaxCommandLineShippingProject>true</RaxCommandLineShippingProject>
+    <AssemblyName>RunicArtifex.CommandLine</AssemblyName>
+    <RootNamespace>RunicArtifex.CommandLine</RootNamespace>
+    <PackageId>RunicArtifex.CommandLine</PackageId>
+    <Description>Parser-neutral command catalog, execution, host integration, and output kernel for .NET applications.</Description>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <IsPackable>true</IsPackable>
+    <!-- CommandFailureData's encoder overrides TextEncoder's pointer-based members. -->
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <!-- Catalog validation issues link to their catalog entry at the release tag; see eng/build/release-links.targets. -->
+    <RaxGenerateReleaseLinks>true</RaxGenerateReleaseLinks>
+    <!-- buildTransitive/RunicArtifex.CommandLine.props gives the targets' errors their help links at the release tag. -->
+    <RaxPackDiagnosticsHelpLinks>true</RaxPackDiagnosticsHelpLinks>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="../RunicArtifex.CommandLine.Generators/RunicArtifex.CommandLine.Generators.csproj"
+                      PrivateAssets="all"
+                      ReferenceOutputAssembly="false" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="README.md" Pack="true" PackagePath="" />
+    <!-- The old-name guards (D079.11); RunicArtifex.CommandLine.RenamedNames.targets is generated from eng/rename/old-names.json. -->
+    <None Update="buildTransitive/RunicArtifex.CommandLine.targets" Pack="true" PackagePath="buildTransitive/RunicArtifex.CommandLine.targets" />
+    <None Update="buildTransitive/RunicArtifex.CommandLine.RenamedNames.targets" Pack="true" PackagePath="buildTransitive/RunicArtifex.CommandLine.RenamedNames.targets" />
+    <None Include="../RunicArtifex.CommandLine.Generators/bin/$(Configuration)/$(RaxCommandLineGeneratorTargetFramework)/RunicArtifex.CommandLine.Generators.dll"
+          Pack="true"
+          PackagePath="analyzers/dotnet/cs" />
+  </ItemGroup>
+
+  <!-- Framework text catalog. translations/ holds the sources of the rax-command-line catalog (en, de), which the
+       RunicArtifex.Translations.CommandLine adapter compiles from this package, and text-keys.json, written from
+       CommandTextKeys.All after each build. The package carries them as plain data under translations/: no contentFiles
+       and no build logic for them, so nothing flows into a consuming project, and this package does not reference
+       RunicArtifex.Translations.
+       tests/dotnet/RunicArtifex.CommandLine.TextCatalog.Tests checks that every key has en and de text. -->
+  <ItemGroup>
+    <None Update="translations/rax.json;translations/*.ramf2" Pack="true" PackagePath="translations/%(Filename)%(Extension)" />
+    <!-- A key the built-in catalog deliberately leaves to the framework's own text would be listed here as a
+         RaxTextKeyWithoutCatalogMessage item, and text-keys.json would give it "message": null. Since 0.14.0 every key
+         has a catalog message (RAXCLI4001 shows its diagnostics.prompt-* text and has no faults.RAXCLI4001 key). -->
+    <ProjectReference Include="../../../eng/tools/text-keys/TextKeysWriter.csproj"
+                      PrivateAssets="all"
+                      ReferenceOutputAssembly="false"
+                      GlobalPropertiesToRemove="RuntimeIdentifier;SelfContained;PublishAot;PublishTrimmed;IlcTreatWarningsAsErrors" />
+  </ItemGroup>
+  <PropertyGroup>
+    <TargetsForTfmSpecificContentInPackage>$(TargetsForTfmSpecificContentInPackage);_RaxPackTextKeys</TargetsForTfmSpecificContentInPackage>
+  </PropertyGroup>
+
+  <Target Name="_RaxTextKeysPaths">
+    <PropertyGroup>
+      <RaxTextKeysFile>$([System.IO.Path]::GetFullPath('$(MSBuildProjectDirectory)/$(IntermediateOutputPath)text-keys.json'))</RaxTextKeysFile>
+      <_RaxTextKeysWriter>$(RaxCommandLineRoot)eng/tools/text-keys/bin/$(Configuration)/$(RaxTargetFramework)/RunicArtifex.CommandLine.TextKeysWriter.dll</_RaxTextKeysWriter>
+    </PropertyGroup>
+  </Target>
+
+  <Target Name="_RaxWriteTextKeys"
+          AfterTargets="CopyFilesToOutputDirectory"
+          DependsOnTargets="_RaxTextKeysPaths"
+          Condition="'$(DesignTimeBuild)' != 'true'">
+    <!-- Not incremental: a pack passes PackageVersion without recompiling, and the file records it. It takes ~0.1 s. -->
+    <Exec Command="&quot;$([MSBuild]::ValueOrDefault('$(DOTNET_HOST_PATH)', 'dotnet'))&quot; &quot;$(_RaxTextKeysWriter)&quot; &quot;@(IntermediateAssembly->'%(FullPath)')&quot; &quot;$(RaxTextKeysFile)&quot; &quot;$(PackageVersion)&quot; @(RaxTextKeyWithoutCatalogMessage->'&quot;%(Identity)&quot;', ' ')" />
+    <ItemGroup>
+      <FileWrites Include="$(RaxTextKeysFile)" />
+    </ItemGroup>
+  </Target>
+
+  <!-- The path of the generated text-keys.json, for the catalog coverage test. -->
+  <Target Name="GetRaxTextKeysFile" DependsOnTargets="_RaxTextKeysPaths" Returns="$(RaxTextKeysFile)" />
+
+  <Target Name="_RaxPackTextKeys" DependsOnTargets="_RaxTextKeysPaths">
+    <Error Condition="!Exists('$(RaxTextKeysFile)')" Text="$(RaxTextKeysFile) is missing; build RunicArtifex.CommandLine before packing it." />
+    <ItemGroup>
+      <TfmSpecificPackageFile Include="$(RaxTextKeysFile)" PackagePath="translations/text-keys.json" />
+    </ItemGroup>
+  </Target>
+  <Import Project="../../../eng/build/command-line.targets" />
+</Project>

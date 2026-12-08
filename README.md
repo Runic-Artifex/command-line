@@ -16,7 +16,7 @@ checkout or project references are needed.
 ```sh
 dotnet new console --framework net10.0 --name HelloCli
 cd HelloCli
-dotnet add package Runic.CommandLine --version 0.14.0
+dotnet add package RunicArtifex.CommandLine --version 0.14.0
 ```
 
 From 0.8.0, versions are plain `0.y.z` until 1.0 and install
@@ -27,14 +27,14 @@ To try the unreleased candidate from `main` (the version in
 [`eng/Versions.props`](eng/Versions.props)), download the `command-line-packages`
 artifact from a successful CI run, extract it to an absolute directory and add
 the package from there instead:
-`dotnet add package Runic.CommandLine --version <candidate> --source /absolute/path/to/candidate-feed`.
+`dotnet add package RunicArtifex.CommandLine --version <candidate> --source /absolute/path/to/candidate-feed`.
 CI checks this tutorial against the candidate packages.
 
 Replace `Program.cs` with:
 
 ```csharp
-using Runic.CommandLine;
-using Runic.CommandLine.Generated;
+using RunicArtifex.CommandLine;
+using RunicArtifex.CommandLine.Generated;
 
 return await new CommandApp(GeneratedCommandCatalog.Create()) { Name = "hello" }.RunAsync(args);
 
@@ -55,7 +55,7 @@ dotnet run -- Ada --count 2 --format=json
 dotnet run -- --help
 ```
 
-Human output is two `Hello, Ada!` lines. JSON output is one `runic.commandline/1`
+Human output is two `Hello, Ada!` lines. JSON output is one `rax.commandline/1`
 envelope with `success: true` and a string `payload` containing those lines.
 Release `0.8.0` spells the output selector `--format`; the earlier `0.7.0-preview.2`
 spelled it `--output` (see the [release notes](eng/release/notes/0.8.0.md)).
@@ -65,20 +65,20 @@ JSON output is UTF-8. Windows PowerShell 5.1 decodes a native program's output
 with the console's OEM code page unless the caller sets
 `[Console]::OutputEncoding`, so `Räume` arrives as `RÃ¤ume`; a tool that such
 callers run sets `JsonOutput = new CommandJsonOutputOptions { Escaping = CommandJsonEscaping.Ascii }`
-on its `CommandApp` to write pure ASCII. The [package README](packages/dotnet/Runic.CommandLine/README.md#one-json-document-for-every-outcome)
+on its `CommandApp` to write pure ASCII. The [package README](packages/dotnet/RunicArtifex.CommandLine/README.md#one-json-document-for-every-outcome)
 also covers a JSON document for every outcome and an empty standard error.
 
 For another published release, choose a version listed on
-[NuGet](https://www.nuget.org/packages/Runic.CommandLine) and consult that
+[NuGet](https://www.nuget.org/packages/RunicArtifex.CommandLine) and consult that
 package's README for its supported API. Optional packages must use the same
 Command Line version.
 
 | Package | Purpose |
 | --- | --- |
-| `Runic.CommandLine` | Contracts, catalog, parsing, execution, hosting, output, and embedded source generator. |
-| `Runic.CommandLine.Processes` | Bounded local process execution. |
-| `Runic.CommandLine.Spectre` | Spectre.Console presentation adapter. |
-| `Runic.CommandLine.Testing` | Deterministic in-memory test helpers. |
+| `RunicArtifex.CommandLine` | Contracts, catalog, parsing, execution, hosting, output, and embedded source generator. |
+| `RunicArtifex.CommandLine.Processes` | Bounded local process execution. |
+| `RunicArtifex.CommandLine.Spectre` | Spectre.Console presentation adapter. |
+| `RunicArtifex.CommandLine.Testing` | Deterministic in-memory test helpers. |
 
 Start with [the examples](examples/command-line/README.md) and the
 [protocol and grammar specifications](specs/command-line/README.md). Each
@@ -114,7 +114,7 @@ release) and `PublicAPI.Unshipped.txt` (changes since then), checked by
 undeclared API change: add new members to `PublicAPI.Unshipped.txt` (the IDE code
 fix for RS0016 does this) and mark removals with `*REMOVED*`. Packing also runs
 package validation against the release in
-`RunicCommandLinePackageValidationBaselineVersion` (`eng/Versions.props`). After a
+`RaxCommandLinePackageValidationBaselineVersion` (`eng/Versions.props`). After a
 release, move the unshipped entries into the shipped files and advance the baseline.
 
 Changes reach `main` through pull requests. The `verify` job in
@@ -123,7 +123,7 @@ job passed, or a macOS job was skipped because the pull request changes none of 
 paths; it is the check to require before merging. CI also lints workflows
 with actionlint and requires remote actions pinned to a full commit SHA followed by
 a `# vX.Y.Z` comment; update both together from the tag's commit. A first-party
-reusable workflow (runic-sdk's train gate) is pinned to a full commit SHA with a
+reusable workflow (rax-sdk's train gate) is pinned to a full commit SHA with a
 comment that names that commit. Report
 vulnerabilities as described in [SECURITY.md](SECURITY.md).
 
@@ -145,7 +145,7 @@ previews may retain their pinned versions until they adopt a newer release.
 
 ## History
 
-This repository was extracted from `Runic-Artifex/runic-sdk` at source commit
+This repository was extracted from `Runic-Artifex/sdk` at source commit
 `e6de9ca3c6073aae33dc5fadbe6ebd5ec3de58df`. Its history contains only Command
 Line product paths, including legacy `WebUIToolkit.CommandLine*` and
-`RunicCommandLine*` namespaces. No SDK release tags were carried forward.
+`RaxCommandLine*` namespaces. No SDK release tags were carried forward.

@@ -1,0 +1,33 @@
+<Solution>
+  <Folder Name="/packages/">
+    <Project Path="packages/dotnet/RunicArtifex.CommandLine/RunicArtifex.CommandLine.csproj" />
+    <Project Path="packages/dotnet/RunicArtifex.CommandLine.Generators/RunicArtifex.CommandLine.Generators.csproj" />
+    <Project Path="packages/dotnet/RunicArtifex.CommandLine.Processes/RunicArtifex.CommandLine.Processes.csproj" />
+    <Project Path="packages/dotnet/RunicArtifex.CommandLine.Spectre/RunicArtifex.CommandLine.Spectre.csproj" />
+    <Project Path="packages/dotnet/RunicArtifex.CommandLine.Testing/RunicArtifex.CommandLine.Testing.csproj" />
+  </Folder>
+  <Folder Name="/eng/">
+    <Project Path="eng/tools/text-keys/TextKeysWriter.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/dotnet/RunicArtifex.CommandLine.Conformance/RunicArtifex.CommandLine.Conformance.csproj" />
+    <Project Path="tests/dotnet/RunicArtifex.CommandLine.Contracts.Tests/RunicArtifex.CommandLine.Contracts.Tests.csproj" />
+    <Project Path="tests/dotnet/RunicArtifex.CommandLine.Hosting.Tests/RunicArtifex.CommandLine.Hosting.Tests.csproj" />
+    <Project Path="tests/dotnet/RunicArtifex.CommandLine.Processes.Tests/RunicArtifex.CommandLine.Processes.Tests.csproj" />
+    <Project Path="tests/dotnet/RunicArtifex.CommandLine.Tests/RunicArtifex.CommandLine.Tests.csproj" />
+    <Project Path="tests/dotnet/RunicArtifex.CommandLine.TextCatalog.Tests/RunicArtifex.CommandLine.TextCatalog.Tests.csproj" />
+    <Project Path="tests/native/RunicArtifex.CommandLine.AotSmoke/RunicArtifex.CommandLine.AotSmoke.csproj" />
+    <Project Path="examples/command-line/Tests/HelloCli.ExampleTests.csproj" />
+    <Project Path="examples/command-line/wpf/Tests/ReportApp.Tests.csproj" />
+  </Folder>
+  <Folder Name="/examples/">
+    <Project Path="examples/command-line/HelloCli.csproj" />
+    <Project Path="examples/command-line/hello-world/HelloWorld.csproj" />
+    <Project Path="examples/command-line/localized/LocalizedCli.csproj" />
+    <Project Path="examples/command-line/ProcessInput/ProcessInput.csproj" />
+    <Project Path="examples/command-line/wpf/ReportApp.Core/ReportApp.Core.csproj" />
+    <Project Path="examples/command-line/wpf/ReportApp.Commands/ReportApp.Commands.csproj" />
+    <Project Path="examples/command-line/wpf/ReportApp.Cli/ReportApp.Cli.csproj" />
+    <Project Path="tests/fixtures/command-line/CommandLine.Kernel/CommandLine.Kernel.csproj" />
+  </Folder>
+</Solution>

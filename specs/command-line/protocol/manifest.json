@@ -1,8 +1,8 @@
 {
   "formatVersion": 1,
-  "protocol": "runic.commandline/1",
-  "outputEnvironmentVariable": "RUNIC_COMMANDLINE_OUTPUT",
-  "implementationNamespace": "Runic.CommandLine",
+  "protocol": "rax.commandline/1",
+  "outputEnvironmentVariable": "RAX_COMMANDLINE_OUTPUT",
+  "implementationNamespace": "RunicArtifex.CommandLine",
   "encoding": "utf-8",
   "framing": "one-json-object-one-lf",
   "limits": {

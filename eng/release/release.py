@@ -29,11 +29,11 @@ import sbom  # noqa: E402
 REPOSITORY = 'Runic-Artifex/command-line'
 # The packages' RepositoryUrl (Directory.Build.props) keeps the name from before the repository rename until the
 # rename commits (rename plan §6.5, R1); a package may name either.
-PACKAGE_REPOSITORIES = (REPOSITORY, 'Runic-Artifex/runic-cli-sdk')
+PACKAGE_REPOSITORIES = (REPOSITORY, 'Runic-Artifex/command-line')
 CI_WORKFLOW = '.github/workflows/ci.yml'
 ARTIFACT = 'command-line-packages'
-PACKAGES = ['Runic.CommandLine', 'Runic.CommandLine.Processes', 'Runic.CommandLine.Spectre', 'Runic.CommandLine.Testing']
-SCHEMA = 'runic.command-line.preview/1'
+PACKAGES = ['RunicArtifex.CommandLine', 'RunicArtifex.CommandLine.Processes', 'RunicArtifex.CommandLine.Spectre', 'RunicArtifex.CommandLine.Testing']
+SCHEMA = 'rax.command-line.preview/1'
 
 
 class ReleaseError(Exception):

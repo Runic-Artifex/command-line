@@ -5,9 +5,9 @@ install the core package, write one command method, then run human or JSON outpu
 The candidate on `main`, the version in
 [`eng/Versions.props`](../../eng/Versions.props) (next release `0.15.0`), is
 distinct from the latest published `0.14.0`; these sources are checked
-against the candidate, not assumed to work against earlier package APIs. Use matching versions of `Runic.CommandLine`
-and optional `Runic.CommandLine.Spectre`.
-The [package-consumer check](../../tests/fixtures/command-line/package-consumer/Runic.CommandLine.PackageConsumer/README.md)
+against the candidate, not assumed to work against earlier package APIs. Use matching versions of `RunicArtifex.CommandLine`
+and optional `RunicArtifex.CommandLine.Spectre`.
+The [package-consumer check](../../tests/fixtures/command-line/package-consumer/RunicArtifex.CommandLine.PackageConsumer/README.md)
 compiles these tutorial sources against packed NuGet artifacts outside the checkout.
 
 For the checkout commands below, use this repository's pinned .NET environment

@@ -1,5 +1,5 @@
-using Runic.CommandLine.Examples.ReportApp;
-using Runic.CommandLine.Testing;
+using RunicArtifex.CommandLine.Examples.ReportApp;
+using RunicArtifex.CommandLine.Testing;
 
 // The handlers run against the same IReportService the window uses; no process or window is started.
 var app = new CommandAppTester(console => ReportCommandApp.Create(ReportComposition.CreateReportService(), console));

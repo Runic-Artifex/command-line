@@ -2,7 +2,7 @@ using System.Collections.Immutable;
 using System.Globalization;
 using System.Text;
 
-namespace Runic.CommandLine.Examples.ReportApp;
+namespace RunicArtifex.CommandLine.Examples.ReportApp;
 
 /// <summary>One inventory row shown in the window and listed by the command line.</summary>
 public sealed record InventoryItem(string Name, int Quantity);

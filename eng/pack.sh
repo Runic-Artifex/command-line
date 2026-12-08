@@ -4,7 +4,7 @@ if [[ $# -ne 2 ]]; then echo "Usage: $0 <version> <output-directory>" >&2; exit 
 root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 version=$("$root/eng/package-version.sh" "$1")
 package_version=${version%%+*}
-packages=(Runic.CommandLine Runic.CommandLine.Processes Runic.CommandLine.Spectre Runic.CommandLine.Testing)
+packages=(RunicArtifex.CommandLine RunicArtifex.CommandLine.Processes RunicArtifex.CommandLine.Spectre RunicArtifex.CommandLine.Testing)
 name="$(basename "$2")"
 if [[ "$name" == "." || "$name" == ".." || "$name" == "/" ]]; then
   echo "The output must name a dedicated directory such as artifacts/packages, not '$2'; pack replaces it as a whole." >&2
@@ -26,7 +26,7 @@ staging="$(mktemp -d "$parent/.$name-staging-XXXXXX")"
 trap 'rm -rf -- "$staging"' EXIT
 commit="$(git -C "$root" rev-parse HEAD)"
 for project in "${packages[@]}"; do
-  dotnet pack "$root/packages/dotnet/$project/$project.csproj" -c Release -p:PackageVersion="$version" -p:RepositoryCommit="$commit" -p:RunicCommandLineBuildMode=Verification --output "$staging"
+  dotnet pack "$root/packages/dotnet/$project/$project.csproj" -c Release -p:PackageVersion="$version" -p:RepositoryCommit="$commit" -p:RaxCommandLineBuildMode=Verification --output "$staging"
 done
 for package in "${packages[@]}"; do test -f "$staging/$package.$package_version.nupkg"; done
 if [[ -e "$output" ]]; then

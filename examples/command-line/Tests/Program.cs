@@ -1,5 +1,5 @@
-using Runic.CommandLine.Testing;
-using Runic.CommandLine.Examples;
+using RunicArtifex.CommandLine.Testing;
+using RunicArtifex.CommandLine.Examples;
 
 var app = new CommandAppTester(ExampleApplication.Create);
 var greeting = await app.RunAsync(["greet", "Ada", "--count", "2"]);

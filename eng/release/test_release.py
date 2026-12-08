@@ -38,7 +38,7 @@ class CiRunSelection(unittest.TestCase):
             with self.subTest(event=event):
                 self.assertEqual(release.select_ci_run([run(1), run(4, event=event)], release.REPOSITORY, SHA, {4})['id'], 4)
         for other in [{'head_sha': 'b' * 40}, {'event': 'pull_request'}, {'head_branch': 'feature'},
-                      {'path': '.github/workflows/publish-preview.yml'}, {'head_repository': {'full_name': 'fork/runic-cli-sdk'}}]:
+                      {'path': '.github/workflows/publish-preview.yml'}, {'head_repository': {'full_name': 'fork/command-line'}}]:
             with self.assertRaisesRegex(release.ReleaseError, 'No run of .github/workflows/ci.yml on main'):
                 release.select_ci_run([run(9, **other)], release.REPOSITORY, SHA, {9})
 
@@ -118,14 +118,14 @@ class CandidatePackages(unittest.TestCase):
                 release.verify(directory, manifest, SHA, '1.2.3-preview.2', '42')
             with self.assertRaisesRegex(release.ReleaseError, 'CI run'):
                 release.verify(directory, manifest, SHA, '1.2.3-preview.1+build.4', '43')
-            with zipfile.ZipFile(Path(directory) / 'Runic.CommandLine.1.2.3-preview.1.nupkg', 'a') as package:
+            with zipfile.ZipFile(Path(directory) / 'RunicArtifex.CommandLine.1.2.3-preview.1.nupkg', 'a') as package:
                 package.writestr('extra.txt', 'changed')
             with self.assertRaisesRegex(release.ReleaseError, 'differ from the candidate'):
                 release.verify(directory, manifest, SHA, '1.2.3-preview.1+build.4', '42')
 
     def test_accepts_the_repository_url_from_before_the_rename(self):
         with tempfile.TemporaryDirectory() as directory:
-            self.pack(directory, url='https://github.com/Runic-Artifex/runic-cli-sdk.git')
+            self.pack(directory, url='https://github.com/Runic-Artifex/command-line.git')
             self.assertEqual(release.prepare(directory, '1.2.3-preview.1', SHA, '42')['repository'], 'Runic-Artifex/command-line')
 
     def test_accepts_a_plain_version(self):
@@ -265,8 +265,8 @@ class VersionRules(unittest.TestCase):
 
     def test_from_1_0_the_validation_baseline_is_a_stable_release(self):
         props = (ROOT / 'eng/Versions.props').read_text(encoding='utf-8')
-        version = re.search(r'<RunicCommandLineVersion>([^<]+)<', props).group(1)
-        baseline = re.search(r'<RunicCommandLinePackageValidationBaselineVersion>([^<]+)<', props).group(1)
+        version = re.search(r'<RaxCommandLineVersion>([^<]+)<', props).group(1)
+        baseline = re.search(r'<RaxCommandLinePackageValidationBaselineVersion>([^<]+)<', props).group(1)
         # Through 1.0.0-rc.N the baseline stays at the last 0.y.z release; after 1.0.0 it is 1.0.0 (eng/release/README.md).
         if not version.startswith('0.'):
             self.assertNotIn('-', baseline, f'Package validation baseline {baseline} is a prerelease')
@@ -371,8 +371,8 @@ class PublishWorkflow(unittest.TestCase):
         self.assertNotIn('if:', train)  # the dry run runs the gate too
         self.assertIn('      row: T\n', train)
         self.assertIn('      cli: run:${{ needs.candidate.outputs.ci-run-id }}\n', train)
-        # Row T names commits, never "the newest run" (runic-sdk eng/train/README.md, "Run selection by commit"):
-        # the train's Translations commit, and the gate's own runic-sdk commit.
+        # Row T names commits, never "the newest run" (rax-sdk eng/train/README.md, "Run selection by commit"):
+        # the train's Translations commit, and the gate's own rax-sdk commit.
         self.assertRegex(train, r'\n      translations: run@[0-9a-f]{40}\n')
         self.assertIn(f'      sdk: run@{gate.group(1)}\n', train)
         self.assertIn(f'      gate-ref: {gate.group(1)}\n', train)

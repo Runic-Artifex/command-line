@@ -1,7 +1,7 @@
-using Runic.CommandLine.Generated;
-using Runic.CommandLine.Spectre;
+using RunicArtifex.CommandLine.Generated;
+using RunicArtifex.CommandLine.Spectre;
 
-namespace Runic.CommandLine.Examples;
+namespace RunicArtifex.CommandLine.Examples;
 
 /// <summary>The growing example shares its real application setup with invocation tests and the hosted runner.</summary>
 public static class ExampleApplication

@@ -6,7 +6,7 @@ Build and verify through the pinned environment described in [README.md](README.
 
 ## Tests
 
-The managed suites under `tests/dotnet` (Contracts, Hosting, Processes, TextCatalog and the main `Runic.CommandLine.Tests`) use
+The managed suites under `tests/dotnet` (Contracts, Hosting, Processes, TextCatalog and the main `RunicArtifex.CommandLine.Tests`) use
 [TUnit](https://tunit.dev) on Microsoft.Testing.Platform (MTP). They are executables run with
 `dotnet run --project <suite> --configuration Release`. A new suite of independent cases follows the same pattern:
 
@@ -36,7 +36,7 @@ The managed suites under `tests/dotnet` (Contracts, Hosting, Processes, TextCata
   "Microsoft.Testing.Platform" }`), so `dotnet test -c Release` in the repository root builds the solution and runs the
   five managed suites; the probe programs and the example suites are not test applications and are skipped. Select one
   suite with `--project <suite>`. In this mode the test application options follow directly, without `--`, for
-  example `dotnet test --project tests/dotnet/Runic.CommandLine.Tests -c Release --treenode-filter
+  example `dotnet test --project tests/dotnet/RunicArtifex.CommandLine.Tests -c Release --treenode-filter
   "/*/*/*/*[CaseId=grammar.option.long-flag]"`. Without `--results-directory` the reports go to `TestResults` in the
   repository root, which Git ignores. `eng/test.sh` and CI keep `dotnet run --project`, which also runs the examples.
 - **Reports.** `eng/test.sh` passes `--report-trx --coverage --coverage-output-format cobertura` and writes `<suite>.trx`
@@ -59,13 +59,13 @@ The managed suites under `tests/dotnet` (Contracts, Hosting, Processes, TextCata
 
 ### Framework text
 
-Every key in `CommandTextKeys.All` needs English and German text in the `runic-command-line` catalog sources,
-`packages/dotnet/Runic.CommandLine/translations/en.rmf2` and `de.rmf2`, and a row in
+Every key in `CommandTextKeys.All` needs English and German text in the `rax-command-line` catalog sources,
+`packages/dotnet/RunicArtifex.CommandLine/translations/en.rmf2` and `de.rmf2`, and a row in
 `docs/guides/command-line/text-keys.md`. The TextCatalog suite fails otherwise, and when a message's inputs are not
 its key's arguments or its English differs from the framework's. A change that adds a key or changes its arguments or
 English text updates all three in the same pull request; see
 [Adding or changing a key](docs/guides/command-line/text-keys.md#adding-or-changing-a-key). The same holds for a new
-`ProcessFaultCodes` code of Runic.CommandLine.Processes: its one English message goes into `ProcessFaultMessages`, its
+`ProcessFaultCodes` code of RunicArtifex.CommandLine.Processes: its one English message goes into `ProcessFaultMessages`, its
 `faults.{code}` key into `CommandTextKeys.All` and `ProcessTextKeys`, and its text into the same catalog.
 
 ### Probe programs
@@ -73,7 +73,7 @@ English text updates all three in the same pull request; see
 These executables keep their own `Main`, because the program itself is what they check. None has a case list or an
 execution loop of its own.
 
-- `tests/native/Runic.CommandLine.AotSmoke` is one parser-to-handler-to-JSON, Spectre and Hosting scenario that
+- `tests/native/RunicArtifex.CommandLine.AotSmoke` is one parser-to-handler-to-JSON, Spectre and Hosting scenario that
   `Invoke-AotSmoke.ps1` runs managed and then as a host-runtime NativeAOT publication on every supported RID in CI.
   It proves that a trimmed, AOT-compiled application of the owned projects works; adding the test framework would put
   TUnit's own AOT closure into the program under test. Its numbered exit codes locate a failing step. Move it to a TUnit
@@ -83,19 +83,19 @@ execution loop of its own.
   package surface from the outside, including its own process entry point and exit codes, so it stays a plain program.
   `Invoke-SdkBandConsumer.ps1` builds and runs the same consumer managed on the oldest supported SDK band (D088.6),
   10.0.1xx, whose compiler is Roslyn 5.0: the generator loads there (no `CS8032` or `CS9057`), and an older compiler
-  fails with `RCLI7004`. CI's `Packed consumer / SDK 10.0.115` jobs run it on SDK 10.0.115, installed beside
+  fails with `RAXCLI7004`. CI's `Packed consumer / SDK 10.0.115` jobs run it on SDK 10.0.115, installed beside
   `global.json`'s. Locally, pack (`./eng/pack.sh "$(./eng/package-version.sh)" artifacts/packages`), then pass an SDK
   of that band and its `dotnet`: the development shell's nixpkgs has one (`nix build --no-link --print-out-paths
   --impure --expr '(import (builtins.getFlake (toString ./.)).inputs.nixpkgs {}).dotnetCorePackages.sdk_10_0_1xx-bin'`
   prints its store path), or `dotnet-install.sh --version 10.0.115 --install-dir <temporary directory>`; for example
-  `pwsh -NoProfile -File tests/fixtures/command-line/package-consumer/Runic.CommandLine.PackageConsumer/Invoke-SdkBandConsumer.ps1
+  `pwsh -NoProfile -File tests/fixtures/command-line/package-consumer/RunicArtifex.CommandLine.PackageConsumer/Invoke-SdkBandConsumer.ps1
   -PackageVersion "$(./eng/package-version.sh)" -PackageDirectory artifacts/packages -Sdk <version> -DotNet <sdk>/bin/dotnet`.
   The repository's own build keeps `global.json`'s SDK; `GeneratorTests.ReferencesLowestSupportedCompiler` keeps the
-  generator on Roslyn 5.0, and `CompilerCheckTests` keeps `RCLI7004`'s floor at the generator's Roslyn.
+  generator on Roslyn 5.0, and `CompilerCheckTests` keeps `RAXCLI7004`'s floor at the generator's Roslyn.
 - `tests/fixtures/command-line/CommandLine.Kernel` is a sample command-line application that composes the kernel by
   hand; its `Main` is the application, not a test runner. The solution build compiles it.
 - The example suites `examples/command-line/Tests` and `examples/command-line/wpf/Tests` show application authors
-  `CommandAppTester` from `Runic.CommandLine.Testing` without a test framework. `eng/test.sh` runs them as plain
+  `CommandAppTester` from `RunicArtifex.CommandLine.Testing` without a test framework. `eng/test.sh` runs them as plain
   executables.
 
 ## CI triggers and platform jobs
@@ -107,12 +107,12 @@ Linux runs every managed suite, the examples, the NativeAOT legs and the package
 (`sdk-band-consumer`) on every change. The macOS jobs (`managed-macos`, `native-aot-macos`) and the Windows jobs
 (`managed-windows`, the win-x64 and win-arm64 legs of `native-aot-windows`, `sdk-band-consumer-windows`) only add what
 can behave differently on that platform, so they run only where a change can make a difference there.
-macOS runners are the scarcest (at most 5 macOS jobs at once across runic-sdk, Translations and Command Line).
+macOS runners are the scarcest (at most 5 macOS jobs at once across rax-sdk, Translations and Command Line).
 
 - **Pull requests and ordinary pushes to `main`:** each platform's jobs run when the change touches a path in its list,
   [`eng/ci/macos-paths.txt`](eng/ci/macos-paths.txt) or [`eng/ci/windows-paths.txt`](eng/ci/windows-paths.txt). Each
   entry says why it is there:
-  - both platforms: Runic.CommandLine.Processes (child processes and process trees, executable lookup), signal and
+  - both platforms: RunicArtifex.CommandLine.Processes (child processes and process trees, executable lookup), signal and
     Ctrl handling, the terminal, prompts and the console (`CommandApp`, `SystemCommandConsole`, `PromptEngine`,
     `CommandPresentation`, the Spectre console), file system paths (response files, file and directory arguments),
     the tests of that behaviour and their child-process fixture, the NativeAOT smoke and package consumer, the job
@@ -142,9 +142,9 @@ that platform's list.
 **Full runs.** A run that runs the macOS and the Windows jobs runs every job, since they are the only jobs a run skips.
 Outside pull requests such a run uploads the `ci-full-run` artifact. Publish preview (`eng/release/release.py find-ci`)
 takes a release's packages only from a green full run on `main` of the dispatched commit: its push run when it is a
-version or release commit, or a nightly or dispatched run of it. The runic-sdk train (gate and train feed, runic-sdk
+version or release commit, or a nightly or dispatched run of it. The rax-sdk train (gate and train feed, rax-sdk
 `eng/train/README.md`, "Run selection by commit") takes only a green full run at or after its pinned commit. Neither
 dispatches CI itself. When a commit has only an ordinary push run, both fail and name the command that starts a full
-run: `gh workflow run ci.yml -R Runic-Artifex/runic-cli-sdk --ref main` (while `main` is still at that commit). The
+run: `gh workflow run ci.yml -R Runic-Artifex/command-line --ref main` (while `main` is still at that commit). The
 Translations train feed takes the packages of any green push run: `managed-and-pack` packs them on Linux in every
 run, and the platform jobs upload only test results, so no consumer reads an artifact that an ordinary push run lacks.

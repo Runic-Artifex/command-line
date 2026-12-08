@@ -1,5 +1,5 @@
 <Project>
-  <Import Project="eng/Versions.props" Condition="'$(RunicCommandLineVersion)' == ''" />
+  <Import Project="eng/Versions.props" Condition="'$(RaxCommandLineVersion)' == ''" />
   <PropertyGroup>
     <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
     <CentralPackageTransitivePinningEnabled>true</CentralPackageTransitivePinningEnabled>
@@ -8,7 +8,7 @@
   <ItemGroup>
     <PackageVersion Include="Runic.Translations" Version="0.14.0" />
     <PackageVersion Include="Runic.Translations.Build" Version="0.14.0" />
-    <!-- Spectre.Console types are public API of Runic.CommandLine.Spectre, and Spectre.Console is pre-1.0, so the
+    <!-- Spectre.Console types are public API of RunicArtifex.CommandLine.Spectre, and Spectre.Console is pre-1.0, so the
          range stops before its next minor. Move it in a Command Line minor after testing; see eng/release/README.md. -->
     <PackageVersion Include="Spectre.Console" Version="[0.57.2, 0.58)" />
     <!-- The generator compiles against the Roslyn of the lowest supported .NET 10 SDK band (10.0.1xx ships 5.0.0);

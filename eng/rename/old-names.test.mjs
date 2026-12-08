@@ -1,5 +1,5 @@
 // The old-name guards (D079.11): the guard files match their inputs, and the generator rejects invalid lists.
-// tests/dotnet/Runic.CommandLine.Tests/OldNameGuardsTests.cs runs the generated files in MSBuild.
+// tests/dotnet/RunicArtifex.CommandLine.Tests/OldNameGuardsTests.cs runs the generated files in MSBuild.
 import { expect, test } from "bun:test";
 import { readFileSync } from "node:fs";
 import { join, resolve } from "node:path";
@@ -7,16 +7,16 @@ import { generate, load, render } from "./old-names.mjs";
 
 const root = resolve(import.meta.dir, "../..");
 const shipped = join(root, "eng/rename/old-names.json");
-const testOnly = join(root, "tests/dotnet/Runic.CommandLine.Tests/OldNameGuards/old-names.json");
+const testOnly = join(root, "tests/dotnet/RunicArtifex.CommandLine.Tests/OldNameGuards/old-names.json");
 
 test("the shipped guard file matches eng/rename/old-names.json, whose lists are empty", () => {
   expect(generate(shipped, { check: true })).toEqual([]);
   const { input, outputs } = load(shipped);
-  expect(outputs).toEqual([join(root, "packages/dotnet/Runic.CommandLine/buildTransitive/Runic.CommandLine.RenamedNames.targets")]);
+  expect(outputs).toEqual([join(root, "packages/dotnet/RunicArtifex.CommandLine/buildTransitive/RunicArtifex.CommandLine.RenamedNames.targets")]);
   expect([input.packages, input.msbuild, input.environment]).toEqual([[], [], []]);
-  expect(input.family.diagnostics).toEqual({ packages: "RCLI7001", msbuild: "RCLI7002", environment: "RCLI7003" });
-  expect(readFileSync(join(root, "packages/dotnet/Runic.CommandLine/buildTransitive/Runic.CommandLine.targets"), "utf8"))
-    .toContain(`<Import Project="$(MSBuildThisFileDirectory)Runic.CommandLine.RenamedNames.targets" Condition="'$(_RunicCommandLineRenamedNamesImported)' != 'true'" />`);
+  expect(input.family.diagnostics).toEqual({ packages: "RAXCLI7001", msbuild: "RAXCLI7002", environment: "RAXCLI7003" });
+  expect(readFileSync(join(root, "packages/dotnet/RunicArtifex.CommandLine/buildTransitive/RunicArtifex.CommandLine.targets"), "utf8"))
+    .toContain(`<Import Project="$(MSBuildThisFileDirectory)RunicArtifex.CommandLine.RenamedNames.targets" Condition="'$(_RaxCommandLineRenamedNamesImported)' != 'true'" />`);
 });
 
 test("the test-only guard file matches its list, which has every kind", () => {

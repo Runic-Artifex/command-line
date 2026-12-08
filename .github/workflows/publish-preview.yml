@@ -100,16 +100,16 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: python3 eng/release/release.py release-check "$VERSION"
 
-  # The train compatibility gate (runic-sdk eng/train/README.md, "Publish workflows", row T): restores, builds and
+  # The train compatibility gate (rax-sdk eng/train/README.md, "Publish workflows", row T): restores, builds and
   # runs consumers of exactly these Command Line candidates (the CI run the candidate job found) with the newest green
-  # main runs of runic-translations-sdk at or after the train's Translations commit and of runic-sdk at or after the
+  # main runs of runic-translations-sdk at or after the train's Translations commit and of rax-sdk at or after the
   # gate's own commit ("Run selection by commit"), with warnings as errors. Publishing needs it; a dry run runs it too.
   train:
     needs: candidate
     permissions:
       contents: read
       actions: read
-    uses: Runic-Artifex/sdk/.github/workflows/train-compat.yml@af93d1d5d364c49fcb4ad45a6711539f296f189b # runic-sdk main before the 0.24 train candidate
+    uses: Runic-Artifex/sdk/.github/workflows/train-compat.yml@af93d1d5d364c49fcb4ad45a6711539f296f189b # rax-sdk main before the 0.24 train candidate
     with:
       row: T
       cli: run:${{ needs.candidate.outputs.ci-run-id }}
@@ -118,7 +118,7 @@ jobs:
       gate-ref: af93d1d5d364c49fcb4ad45a6711539f296f189b
     secrets:
       # Only if GitHub refuses this job's token for the other repositories' artifacts (D061.12).
-      RUNIC_TRAIN_TOKEN: ${{ secrets.RUNIC_TRAIN_TOKEN }}
+      RAX_TRAIN_TOKEN: ${{ secrets.RAX_TRAIN_TOKEN }}
 
   publish:
     needs: [candidate, train]
@@ -189,4 +189,4 @@ jobs:
           SBOM: ${{ needs.candidate.outputs.sbom }}
         run: python3 eng/release/release.py release "$VERSION" artifacts/packages "artifacts/release/$SBOM"
       - name: Note the documentation catalog step
-        run: echo "Published $VERSION. Update the docs catalog in runic-site (see eng/release/README.md)." >> "$GITHUB_STEP_SUMMARY"
+        run: echo "Published $VERSION. Update the docs catalog in rax-site (see eng/release/README.md)." >> "$GITHUB_STEP_SUMMARY"

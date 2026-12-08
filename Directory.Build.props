@@ -1,10 +1,10 @@
 <Project>
   <Import Project="eng/Versions.props" />
   <PropertyGroup>
-    <RunicCommandLineRoot>$(MSBuildThisFileDirectory)</RunicCommandLineRoot>
-    <RepositoryUrl>https://github.com/Runic-Artifex/runic-cli-sdk</RepositoryUrl>
+    <RaxCommandLineRoot>$(MSBuildThisFileDirectory)</RaxCommandLineRoot>
+    <RepositoryUrl>https://github.com/Runic-Artifex/command-line</RepositoryUrl>
     <PackageProjectUrl>$(RepositoryUrl)</PackageProjectUrl>
     <!-- Diagnostic help links point at this catalog at the release tag; see eng/build/release-links.targets. -->
-    <RunicDiagnosticsCatalog>docs/guides/command-line/diagnostics.md</RunicDiagnosticsCatalog>
+    <RaxDiagnosticsCatalog>docs/guides/command-line/diagnostics.md</RaxDiagnosticsCatalog>
   </PropertyGroup>
 </Project>

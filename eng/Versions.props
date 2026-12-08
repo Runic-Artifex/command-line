@@ -1,9 +1,9 @@
 <Project>
   <PropertyGroup>
-    <RunicCommandLineVersion>0.15.0</RunicCommandLineVersion>
+    <RaxCommandLineVersion>0.15.0</RaxCommandLineVersion>
     <!-- Last published release; package validation compares candidates with it. -->
-    <RunicCommandLinePackageValidationBaselineVersion>0.14.0</RunicCommandLinePackageValidationBaselineVersion>
-    <Version Condition="'$(Version)' == ''">$(RunicCommandLineVersion)</Version>
-    <PackageVersion Condition="'$(PackageVersion)' == ''">$(RunicCommandLineVersion)</PackageVersion>
+    <RaxCommandLinePackageValidationBaselineVersion>0.14.0</RaxCommandLinePackageValidationBaselineVersion>
+    <Version Condition="'$(Version)' == ''">$(RaxCommandLineVersion)</Version>
+    <PackageVersion Condition="'$(PackageVersion)' == ''">$(RaxCommandLineVersion)</PackageVersion>
   </PropertyGroup>
 </Project>

@@ -1,4 +1,4 @@
-// The Command Line corpus (specs/command-line, `runic.commandline/1`) as a list of cases, one per corpus row, keyed
+// The Command Line corpus (specs/command-line, `rax.commandline/1`) as a list of cases, one per corpus row, keyed
 // `<file>/<id>`: the corpus file relative to specs/command-line without `.json`, then the row id. An example has no row
 // id, so its key is its file alone (`protocol/examples/success`). The order is stable: the grammar corpus, output
 // classification, the catalog features corpus, help text, human output, then the protocol's wire inputs, semantic

@@ -6,9 +6,9 @@ using System.Text.Json.Serialization;
 using System.Text.Json.Serialization.Metadata;
 using System.Threading;
 using System.Threading.Tasks;
-using Runic.CommandLine.Processes;
+using RunicArtifex.CommandLine.Processes;
 
-namespace Runic.CommandLine.Samples.Kernel;
+namespace RunicArtifex.CommandLine.Samples.Kernel;
 
 internal static class Program
 {
@@ -103,7 +103,7 @@ internal static class Program
                CommandLine.Kernel --help
                CommandLine.Kernel --version
 
-        RUNIC_COMMANDLINE_OUTPUT may select human or json when --format is absent.
+        RAX_COMMANDLINE_OUTPUT may select human or json when --format is absent.
         """;
 }
 
@@ -259,7 +259,7 @@ internal sealed class ProbeResultCodec : ICommandResultCodec<ProbeResult>
     {
     }
 
-    public string PayloadType => "runic.commandline.sample.probe/1";
+    public string PayloadType => "rax.commandline.sample.probe/1";
 
     public JsonTypeInfo<ProbeResult> TypeInfo => SampleJsonContext.Default.ProbeResult;
 

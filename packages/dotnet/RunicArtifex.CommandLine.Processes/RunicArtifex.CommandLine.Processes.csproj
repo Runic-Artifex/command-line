@@ -1,0 +1,27 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <Import Project="../../../eng/build/command-line.props" />
+  <PropertyGroup>
+    <TargetFramework>$(RaxCommandLineDefaultTargetFramework)</TargetFramework>
+    <RaxCommandLineShippingProject>true</RaxCommandLineShippingProject>
+    <AssemblyName>RunicArtifex.CommandLine.Processes</AssemblyName>
+    <RootNamespace>RunicArtifex.CommandLine.Processes</RootNamespace>
+    <PackageId>RunicArtifex.CommandLine.Processes</PackageId>
+    <Description>Bounded and cancellable local process execution for command-line clients.</Description>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <IsPackable>true</IsPackable>
+    <!-- The source-generated P/Invokes of the process group and job object code. -->
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\RunicArtifex.CommandLine\RunicArtifex.CommandLine.csproj" />
+    <InternalsVisibleTo Include="RunicArtifex.CommandLine.Processes.Tests" />
+    <!-- The catalog coverage test compares each fault's English message with the catalog. -->
+    <InternalsVisibleTo Include="RunicArtifex.CommandLine.TextCatalog.Tests" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="README.md" Pack="true" PackagePath="" />
+  </ItemGroup>
+  <Import Project="../../../eng/build/command-line.targets" />
+</Project>

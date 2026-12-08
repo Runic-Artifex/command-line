@@ -1,8 +1,8 @@
 using System.Globalization;
-using Runic.CommandLine.Generated;
-using Runic.CommandLine.Hosting;
+using RunicArtifex.CommandLine.Generated;
+using RunicArtifex.CommandLine.Hosting;
 
-namespace Runic.CommandLine.Examples.ReportApp;
+namespace RunicArtifex.CommandLine.Examples.ReportApp;
 
 /// <summary>Command handlers: thin adapters over <see cref="IReportService"/>.</summary>
 internal static class ReportCommands

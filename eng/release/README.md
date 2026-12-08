@@ -1,8 +1,8 @@
 # Releasing Runic Command Line
 
-Command Line releases its four NuGet packages together: `Runic.CommandLine`,
-`Runic.CommandLine.Processes`, `Runic.CommandLine.Spectre`, and
-`Runic.CommandLine.Testing`. The generator is embedded in the core package and
+Command Line releases its four NuGet packages together: `RunicArtifex.CommandLine`,
+`RunicArtifex.CommandLine.Processes`, `RunicArtifex.CommandLine.Spectre`, and
+`RunicArtifex.CommandLine.Testing`. The generator is embedded in the core package and
 does not have a public package identity.
 
 Record behavior changes that need consumer action in `eng/release/notes/<version>.md`.
@@ -25,14 +25,14 @@ The workflow does not test or pack again. Its `candidate` job (`contents: read`,
   or failed, or the artifact expired (CI keeps it 30 days; rerun all jobs of that CI
   run to upload it again). When the commit's only green run is an ordinary push run
   that skipped platform jobs, it fails and names the command that starts a full run,
-  `gh workflow run ci.yml -R Runic-Artifex/runic-cli-sdk --ref main`; dispatch
+  `gh workflow run ci.yml -R Runic-Artifex/command-line --ref main`; dispatch
   Publish preview again after that run succeeds. The job has only `actions: read`,
   so it never dispatches CI itself.
 - `actions/download-artifact` downloads it by id (`artifact-ids`, `run-id`,
   `github-token`); a re-upload under the same name gets a new id, so it cannot swap the bytes.
 - `prepare` requires exactly the four packages at the requested version, packed from
   the dispatched commit for this repository, and records their hashes.
-- `describe` writes `runic-cli-sdk-<version>.cdx.json`, a CycloneDX 1.6 SBOM of
+- `describe` writes `rax-cli-sdk-<version>.cdx.json`, a CycloneDX 1.6 SBOM of
   those packages (`sbom.py`, standard library only; it reads package metadata and
   executes nothing). It is deterministic for a commit. The inventory and SBOM are
   uploaded as the `release-candidate-<run id>` artifact, and their `sha256sum`
@@ -44,17 +44,17 @@ The workflow does not test or pack again. Its `candidate` job (`contents: read`,
   reason other than not found. A release or draft of this exact commit is kept.
 
 The `train` job then runs the release train's compatibility gate, row T
-(runic-sdk `eng/train/README.md`, D060/D061): it calls runic-sdk's reusable
-`train-compat.yml`, pinned to a runic-sdk commit (`gate-ref` names the same SHA),
+(rax-sdk `eng/train/README.md`, D060/D061): it calls rax-sdk's reusable
+`train-compat.yml`, pinned to a rax-sdk commit (`gate-ref` names the same SHA),
 with `contents: read` and `actions: read`. Its inputs are `cli: run:<the CI run
 the candidate job found>`, `translations: run@<the train's Translations commit>`
 and `sdk: run@<the gate SHA>`: exactly these Command Line candidates with the
 newest successful `main` run of runic-translations-sdk at or after that commit,
-and of runic-sdk at or after the gate's commit (runic-sdk `eng/train/README.md`,
+and of rax-sdk at or after the gate's commit (rax-sdk `eng/train/README.md`,
 "Run selection by commit"; the gate refuses a bare `run` for row T). The release
 pull request of a train sets both commits: the Translations `main` commit that
-pairs with this release, and a runic-sdk `main` commit with the gate the release
-needs (before runic-sdk's train candidate merges, the commit it will descend
+pairs with this release, and a rax-sdk `main` commit with the gate the release
+needs (before rax-sdk's train candidate merges, the commit it will descend
 from). It restores, builds and runs real consumers
 of the three package sets with warnings as errors, including German text through
 `Runic.Translations.CommandLine` with NativeAOT, key coverage against the packed
@@ -63,8 +63,8 @@ range. The reusable workflow is first-party and has no tag at that commit, so it
 `uses:` line ends in a comment that names the commit instead of `# vX.Y.Z`; CI's
 pin check allows that for `Runic-Artifex/*/.github/workflows/*` only. If GitHub
 refuses the job's token for the other repositories' artifacts, the gate exits 3,
-and the optional `RUNIC_TRAIN_TOKEN` secret (read-only `actions: read`) is passed
-through. Move the pin to a newer runic-sdk commit when the gate changes.
+and the optional `RAX_TRAIN_TOKEN` secret (read-only `actions: read`) is passed
+through. Move the pin to a newer rax-sdk commit when the gate changes.
 
 A dry run ends after `candidate` and `train`, without OIDC, an attestation, a
 NuGet push, a tag or a release. Otherwise the `publish` job, which needs both, the only one in the `preview` environment
@@ -98,15 +98,15 @@ attestation. Verify with the GitHub CLI (`gh auth login` first):
 
 ```sh
 version=0.8.0
-gh release download "v$version" -R Runic-Artifex/runic-cli-sdk
-gh attestation verify "Runic.CommandLine.$version.nupkg" -R Runic-Artifex/runic-cli-sdk \
-  --signer-workflow Runic-Artifex/runic-cli-sdk/.github/workflows/publish-preview.yml
-gh attestation verify "runic-cli-sdk-$version.cdx.json" -R Runic-Artifex/runic-cli-sdk \
-  --signer-workflow Runic-Artifex/runic-cli-sdk/.github/workflows/publish-preview.yml
+gh release download "v$version" -R Runic-Artifex/command-line
+gh attestation verify "RunicArtifex.CommandLine.$version.nupkg" -R Runic-Artifex/command-line \
+  --signer-workflow Runic-Artifex/command-line/.github/workflows/publish-preview.yml
+gh attestation verify "rax-cli-sdk-$version.cdx.json" -R Runic-Artifex/command-line \
+  --signer-workflow Runic-Artifex/command-line/.github/workflows/publish-preview.yml
 # The SBOM attestation (CycloneDX); the release asset is the same document.
-gh attestation verify "Runic.CommandLine.$version.nupkg" -R Runic-Artifex/runic-cli-sdk \
+gh attestation verify "RunicArtifex.CommandLine.$version.nupkg" -R Runic-Artifex/command-line \
   --predicate-type https://cyclonedx.org/bom \
-  --signer-workflow Runic-Artifex/runic-cli-sdk/.github/workflows/publish-preview.yml
+  --signer-workflow Runic-Artifex/command-line/.github/workflows/publish-preview.yml
 ```
 
 Pass `--signer-workflow` for every file. The provenance names `publish-preview.yml`,
@@ -130,13 +130,13 @@ In a pull request in this repository:
    `PublicAPI.Shipped.txt`. A `*REMOVED*` entry is not moved: delete it together
    with the Shipped line it names.
 2. Move the rows of
-   `packages/dotnet/Runic.CommandLine.Generators/AnalyzerReleases.Unshipped.md` into
+   `packages/dotnet/RunicArtifex.CommandLine.Generators/AnalyzerReleases.Unshipped.md` into
    `AnalyzerReleases.Shipped.md` under a `## Release` header for the published
    version. A plain version is its own header (`## Release 0.8.0`). Headers must
    be `System.Version` values, so the earlier `-preview.N` releases appear as
    four-component headers (`0.7.0-preview.2` is `## Release 0.7.0.2`; see the note
    at the top of that file); they sort before `0.8.0`.
-3. Set `RunicCommandLinePackageValidationBaselineVersion` in `eng/Versions.props`
+3. Set `RaxCommandLinePackageValidationBaselineVersion` in `eng/Versions.props`
    to the published version and delete any `CompatibilitySuppressions.xml` files,
    which describe breaks from the old baseline. From 1.0 the baseline is only ever a
    stable version (see [Release candidates and 1.0.0](#release-candidates-and-100)).
@@ -148,7 +148,7 @@ Command Line goes through `1.0.0-rc.N` to `1.0.0` first in the release train
 these rules:
 
 - The **Validate version** step accepts any SemVer version that matches the
-  committed `RunicCommandLineVersion`, so `1.0.0-rc.1` and `1.0.0` publish through
+  committed `RaxCommandLineVersion`, so `1.0.0-rc.1` and `1.0.0` publish through
   the same `publish-preview.yml` and `preview` environment.
 - An rc is a GitHub prerelease, and NuGet lists it as a prerelease, so consumers
   without `--prerelease` keep the last `0.y.z` release. 1.0.0 is a full GitHub release.
@@ -159,7 +159,7 @@ these rules:
   `AnalyzerReleases.Unshipped.md` through the rcs and move under `## Release 1.0.0`
   when 1.0.0 ships (rcs take fixes only, so normally there are none).
 - After an rc, move the PublicAPI entries as above, but leave
-  `RunicCommandLinePackageValidationBaselineVersion` at the last `0.y.z` release:
+  `RaxCommandLinePackageValidationBaselineVersion` at the last `0.y.z` release:
   from 1.0 the baseline is never a prerelease (`test_release.py` fails otherwise). An
   rc takes no API or behaviour changes, so it needs no `CompatibilitySuppressions.xml`.
 - After 1.0.0: set the baseline to `1.0.0`, every `PublicAPI.Unshipped.txt` is empty,
@@ -167,18 +167,18 @@ these rules:
   the shared policy describes), and remove the pre-1.0 wording ("until 1.0" in
   `SECURITY.md`, `README.md` and the [versioning](#versioning-and-support-from-10)
   section below).
-4. Set `RunicCommandLineVersion` to the next candidate and update the candidate
+4. Set `RaxCommandLineVersion` to the next candidate and update the candidate
    and published versions named in `README.md` and `examples/command-line/README.md`.
    Until the release candidates are scheduled, the next candidate is the next minor
    (`0.(y+1).0`); `main` moves to `1.0.0-rc.1` only in the pull request that
    schedules the first release candidate, not after every release.
 
-Then update the documentation catalog in `runic-site`: set the Command Line
+Then update the documentation catalog in `site`: set the Command Line
 product's `version` and `releaseNotes` in `docs/src/lib/docs-data.ts` (see
 "Release catalogs" in its `docs/README.md`). The workflow does not push to other
 repositories; the publish summary repeats this reminder. Runic SDK pins Command
 Line in its `Directory.Packages.props`; adopting the new version there is a
-separate pull request in `runic-sdk`.
+separate pull request in `sdk`.
 
 ## Versions and local verification
 
@@ -208,7 +208,7 @@ changes, backslashes included; the package consumer check compares them with the
 source. The generator's help links
 and catalog validation messages open
 [`docs/guides/command-line/diagnostics.md`](../../docs/guides/command-line/diagnostics.md)
-at the tag, so every reported `RCLI` code needs an entry there;
+at the tag, so every reported `RAXCLI` code needs an entry there;
 `DiagnosticCodeRangeTests` fails when one is missing or stale.
 
 To verify existing candidate artifacts without rebuilding or packing them:
@@ -218,7 +218,7 @@ To verify existing candidate artifacts without rebuilding or packing them:
 ```
 
 This requires all four exact-version `.nupkg` files. The isolated consumer maps
-every `Runic.CommandLine*` identity to that feed; NuGet supplies only third-party
+every `RunicArtifex.CommandLine*` identity to that feed; NuGet supplies only third-party
 dependencies. It checks the package-only tutorial's human, JSON and help commands
 and publishes/runs the consumer with NativeAOT. Temporary consumers and caches are
 removed when the run ends. The scripts default to the host runtime; pass a third
@@ -236,7 +236,7 @@ For other local environments, follow Microsoft's
 [NativeAOT prerequisites](https://learn.microsoft.com/en-us/dotnet/core/deploying/native-aot/).
 
 Before the first standalone publication, register NuGet trusted publishers for
-`Runic-Artifex/runic-cli-sdk`, `publish-preview.yml`, and the `preview`
+`Runic-Artifex/command-line`, `publish-preview.yml`, and the `preview`
 environment. Existing package ownership does not transfer trusted-publisher
 registration from the SDK repository.
 
@@ -251,7 +251,7 @@ GitHub, and the workflow keeps the name `publish-preview.yml` and the `preview`
 environment, to which NuGet trusted publishing is bound. NuGet treats a plain
 `0.y.z` as a stable version, so consumers install it without `--prerelease`, and a
 floating `0.*` range picks it up. The
-[Runic SDK release guide](https://github.com/Runic-Artifex/runic-sdk/blob/main/eng/release/README.md#versioning-and-support-from-10)
+[Runic SDK release guide](https://github.com/Runic-Artifex/sdk/blob/main/eng/release/README.md#versioning-and-support-from-10)
 has the shared policy for the three SDKs: SemVer rules and what counts as
 breaking, enforcement, package tiers, .NET versions, deprecation and fixes. The
 [documentation portal](https://docs.runic-artifex.eu/support/policy/) states the
@@ -259,7 +259,7 @@ same policy. For Command Line:
 
 - The four packages share the version in `eng/Versions.props` and are stable from
   1.0.0. Previews of a coming version from 1.0 are `x.y.0-rc.N`, and 1.0.0 itself
-  follows `1.0.0-rc.N`. The generator stays embedded in `Runic.CommandLine`. Command Line has no
+  follows `1.0.0-rc.N`. The generator stays embedded in `RunicArtifex.CommandLine`. Command Line has no
   experimental APIs or preview packages.
 - The path to 1.0 is: 0.8.0 carries every breaking change of the 1.0 API
   review; 0.9.0 only adds (the NativeAOT RIDs below, opt-in `@file` response
@@ -269,7 +269,7 @@ same policy. For Command Line:
   of the 0.18 release train (the Windows slash dialect, per-outcome exit codes,
   `--json` for every outcome, and the framework text catalog with a key for
   every text); 0.13.0 makes help and usage texts name what users see; 0.14.0
-  retires the `faults.RCLI4001` key and makes the strict reader reject duplicate
+  retires the `faults.RAXCLI4001` key and makes the strict reader reject duplicate
   member names anywhere (0.23 release train); 0.15.0 decides the global option,
   fallback and choice rules as catalog errors, lists `--version` only in root
   help and specifies the library for other implementations (0.24 release
@@ -280,19 +280,19 @@ same policy. For Command Line:
   and patches independently; Runic Translations and the Runic SDK tools reference
   it by NuGet minimum version.
 - Contracts covered by the breaking-change rules, besides the C# API of each
-  package's `PublicAPI.Shipped.txt`: the `RCLI` diagnostic IDs (see
-  [`AnalyzerReleases.Shipped.md`](../../packages/dotnet/Runic.CommandLine.Generators/AnalyzerReleases.Shipped.md)),
-  the `runic.commandline/1` JSON envelope, and the parsing rules and exit codes
+  package's `PublicAPI.Shipped.txt`: the `RAXCLI` diagnostic IDs (see
+  [`AnalyzerReleases.Shipped.md`](../../packages/dotnet/RunicArtifex.CommandLine.Generators/AnalyzerReleases.Shipped.md)),
+  the `rax.commandline/1` JSON envelope, and the parsing rules and exit codes
   that Command Line gives an application. Human-readable output and help text
   are not a contract. Spectre.Console types appear in the public
-  API of `Runic.CommandLine.Spectre`; moving to a Spectre.Console version that
+  API of `RunicArtifex.CommandLine.Spectre`; moving to a Spectre.Console version that
   changes them is breaking. Spectre.Console is itself pre-1.0, so the dependency
   is a range that ends before its next minor (`[0.57.2, 0.58)` in
   `Directory.Packages.props`). The range moves only in a Command Line minor, after
   the suites and the package consumer pass on the new Spectre.Console minor; an
   application that needs a newer Spectre.Console earlier gets NuGet warning
   `NU1608` and runs untested.
-- Package validation runs against `RunicCommandLinePackageValidationBaselineVersion`
+- Package validation runs against `RaxCommandLinePackageValidationBaselineVersion`
   in `eng/Versions.props`; from 1.0 that is the latest stable release of the
   major line, and a `CompatibilitySuppressions.xml` or a `*REMOVED*` entry is
   allowed only as the shared policy describes.
@@ -303,7 +303,7 @@ same policy. For Command Line:
   `osx-arm64`. The Arm64 and musl RIDs are supported from 0.9.0, because the
   Runic SDK tools that bundle Command Line run on them.
 - Generated-code support API: `GeneratedCommandBinding` and
-  `GeneratedCommandBindingException` in `Runic.CommandLine.Generated` are public
+  `GeneratedCommandBindingException` in `RunicArtifex.CommandLine.Generated` are public
   only so that generated code can call them. They are covered for code
   generated by the generator of the same major version, are hidden from
   IntelliSense (`[EditorBrowsable(Never)]`), and are not for hand-written calls,

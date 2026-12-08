@@ -7,5 +7,5 @@ output=${2:-"$root/artifacts/packages"}
 aot_arguments=()
 if [[ -n ${3:-} ]]; then aot_arguments=(-RuntimeIdentifier "$3"); fi
 "$root/eng/test.sh"
-pwsh -NoProfile -File "$root/tests/native/Runic.CommandLine.AotSmoke/Invoke-AotSmoke.ps1" -Configuration Release "${aot_arguments[@]}"
+pwsh -NoProfile -File "$root/tests/native/RunicArtifex.CommandLine.AotSmoke/Invoke-AotSmoke.ps1" -Configuration Release "${aot_arguments[@]}"
 "$root/eng/verify-candidate.sh" "$version" "$output" "${3:-}"
