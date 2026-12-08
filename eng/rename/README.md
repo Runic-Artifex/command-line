@@ -13,7 +13,8 @@ The old-name guards (D079.11) fail a build that still uses a name the Runic Arti
 
 Each name is reported once, and the message names the new name; a package error also names `rax migrate`. The codes
 are in [the diagnostics reference](../../docs/guides/command-line/diagnostics.md#build-targets).
-0.15 lists no name; the rename release fills the lists.
+0.15 listed no name. 0.16, the rename release, lists the four old package IDs; Command Line had no public build property,
+item or environment variable at 0.15, so those lists stay empty.
 
 ## Changing the list
 
@@ -46,12 +47,12 @@ The input, version 1:
     "outputs": [ "packages/dotnet/RunicArtifex.CommandLine/buildTransitive/RunicArtifex.CommandLine.RenamedNames.targets" ]
   },
   // The entries take the shape of the rename plan's rax-map.json names: old, new and (msbuild) kind.
-  "packages":    [ { "old": "RunicArtifex.CommandLine", "new": "RunicArtifex.CommandLine" } ],
-  "msbuild":     [ { "old": "RaxCommandLineExample", "new": "RaxCommandLineExample", "kind": "property" },
-                   { "old": "RaxCommandLineItem", "new": "RaxCommandLineItem", "kind": "item",
+  "packages":    [ { "old": "Runic.CommandLine", "new": "RunicArtifex.CommandLine" } ], // rax-rename: keep
+  "msbuild":     [ { "old": "RunicCommandLineExample", "new": "RaxCommandLineExample", "kind": "property" }, // rax-rename: keep
+                   { "old": "RunicCommandLineItem", "new": "RaxCommandLineItem", "kind": "item", // rax-rename: keep
                      "whenNewUnset": false,      // true: stays quiet when the project also sets the new name
                      "note": "…" } ],            // optional: a comment above the item
-  "environment": [ { "old": "RAX_COMMANDLINE_X", "new": "RAX_COMMANDLINE_X" } ]
+  "environment": [ { "old": "RUNIC_COMMANDLINE_X", "new": "RAX_COMMANDLINE_X" } ] // rax-rename: keep
 }
 ```
 
