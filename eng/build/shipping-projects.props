@@ -1,8 +1,8 @@
 <Project>
   <ItemGroup>
-    <RunicShippingProject Include="$(MSBuildThisFileDirectory)../../packages/dotnet/Runic.CommandLine/Runic.CommandLine.csproj" PackageId="Runic.CommandLine" />
-    <RunicShippingProject Include="$(MSBuildThisFileDirectory)../../packages/dotnet/Runic.CommandLine.Processes/Runic.CommandLine.Processes.csproj" PackageId="Runic.CommandLine.Processes" />
-    <RunicShippingProject Include="$(MSBuildThisFileDirectory)../../packages/dotnet/Runic.CommandLine.Spectre/Runic.CommandLine.Spectre.csproj" PackageId="Runic.CommandLine.Spectre" />
-    <RunicShippingProject Include="$(MSBuildThisFileDirectory)../../packages/dotnet/Runic.CommandLine.Testing/Runic.CommandLine.Testing.csproj" PackageId="Runic.CommandLine.Testing" />
+    <RaxShippingProject Include="$(MSBuildThisFileDirectory)../../packages/dotnet/RunicArtifex.CommandLine/RunicArtifex.CommandLine.csproj" PackageId="RunicArtifex.CommandLine" />
+    <RaxShippingProject Include="$(MSBuildThisFileDirectory)../../packages/dotnet/RunicArtifex.CommandLine.Processes/RunicArtifex.CommandLine.Processes.csproj" PackageId="RunicArtifex.CommandLine.Processes" />
+    <RaxShippingProject Include="$(MSBuildThisFileDirectory)../../packages/dotnet/RunicArtifex.CommandLine.Spectre/RunicArtifex.CommandLine.Spectre.csproj" PackageId="RunicArtifex.CommandLine.Spectre" />
+    <RaxShippingProject Include="$(MSBuildThisFileDirectory)../../packages/dotnet/RunicArtifex.CommandLine.Testing/RunicArtifex.CommandLine.Testing.csproj" PackageId="RunicArtifex.CommandLine.Testing" />
   </ItemGroup>
 </Project>

@@ -5,4 +5,4 @@ root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 version=$("$root/eng/package-version.sh" "$1")
 aot_arguments=()
 if [[ -n ${3:-} ]]; then aot_arguments=(-RuntimeIdentifier "$3"); fi
-pwsh -NoProfile -File "$root/tests/fixtures/command-line/package-consumer/Runic.CommandLine.PackageConsumer/Invoke-PackageConsumer.ps1" -Configuration Release -PackageVersion "$version" -PackageDirectory "$2" "${aot_arguments[@]}"
+pwsh -NoProfile -File "$root/tests/fixtures/command-line/package-consumer/RunicArtifex.CommandLine.PackageConsumer/Invoke-PackageConsumer.ps1" -Configuration Release -PackageVersion "$version" -PackageDirectory "$2" "${aot_arguments[@]}"

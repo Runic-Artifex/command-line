@@ -1,0 +1,52 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <Import Project="../../../eng/build/command-line.props" />
+  <PropertyGroup>
+    <!-- A TUnit test application on Microsoft.Testing.Platform: run it with dotnet run or the built executable.
+         It compiles the rax-command-line catalog sources of RunicArtifex.CommandLine with the last released
+         Runic.Translations.Build and checks them against CommandTextKeys.All and the generated text-keys.json, and the
+         process fault keys against RunicArtifex.CommandLine.Processes. -->
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <AssemblyName>RunicArtifex.CommandLine.TextCatalog.Tests</AssemblyName>
+    <RootNamespace>RunicArtifex.CommandLine.TextCatalog.Tests</RootNamespace>
+    <IsPackable>false</IsPackable>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+    <RestorePackagesWithLockFile>true</RestorePackagesWithLockFile>
+    <TUnitImplicitUsings>false</TUnitImplicitUsings>
+    <RestoreLockedMode Condition="'$(CI)' == 'true'">true</RestoreLockedMode>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="TUnit.Core" />
+    <PackageReference Include="TUnit.Engine" />
+    <PackageReference Include="Microsoft.Testing.Extensions.TrxReport" />
+    <PackageReference Include="Microsoft.Testing.Extensions.CodeCoverage" />
+    <!-- Test-only: RunicArtifex.CommandLine itself never references Runic.Translations. -->
+    <PackageReference Include="Runic.Translations" />
+    <PackageReference Include="Runic.Translations.Build" PrivateAssets="all" />
+    <ProjectReference Include="../../../packages/dotnet/RunicArtifex.CommandLine/RunicArtifex.CommandLine.csproj" />
+    <ProjectReference Include="../../../packages/dotnet/RunicArtifex.CommandLine.Processes/RunicArtifex.CommandLine.Processes.csproj" />
+    <ProjectReference Include="../../../packages/dotnet/RunicArtifex.CommandLine.Testing/RunicArtifex.CommandLine.Testing.csproj" />
+    <ProjectReference Include="../../../packages/dotnet/RunicArtifex.CommandLine.Generators/RunicArtifex.CommandLine.Generators.csproj"
+                      OutputItemType="Analyzer"
+                      ReferenceOutputAssembly="false" />
+    <!-- The catalog the adapter compiles, from the RunicArtifex.CommandLine project. -->
+    <RunicTranslationProject Include="../../../packages/dotnet/RunicArtifex.CommandLine/translations/runic.json" />
+  </ItemGroup>
+
+  <!-- The sources and the text-keys.json that RunicArtifex.CommandLine packs, beside the test executable. -->
+  <ItemGroup>
+    <None Include="../../../packages/dotnet/RunicArtifex.CommandLine/translations/runic.json;../../../packages/dotnet/RunicArtifex.CommandLine/translations/*.rmf2"
+          Link="catalog/%(Filename)%(Extension)"
+          CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+  <Target Name="_CopyRaxTextKeys" AfterTargets="ResolveProjectReferences" BeforeTargets="AssignTargetPaths">
+    <MSBuild Projects="../../../packages/dotnet/RunicArtifex.CommandLine/RunicArtifex.CommandLine.csproj" Targets="GetRaxTextKeysFile">
+      <Output TaskParameter="TargetOutputs" PropertyName="_RaxTextKeysFile" />
+    </MSBuild>
+    <ItemGroup>
+      <None Include="$(_RaxTextKeysFile)" Link="catalog/text-keys.json" CopyToOutputDirectory="PreserveNewest" />
+    </ItemGroup>
+  </Target>
+  <Import Project="../../../eng/build/command-line.targets" />
+</Project>

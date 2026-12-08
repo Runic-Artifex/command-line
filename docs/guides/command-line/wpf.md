@@ -2,7 +2,7 @@
 
 A WPF application on .NET 10 or later can gain a command line without adopting
 anything else from Runic and without touching its windows or view models. Only
-`Runic.CommandLine` (plus its source generator) is needed, and only in the command
+`RunicArtifex.CommandLine` (plus its source generator) is needed, and only in the command
 layer. The maintained, compiled example is
 [`examples/command-line/wpf`](../../../examples/command-line/wpf). It is not an
 MVVM template; the view model is just enough to show a service call from the UI.
@@ -11,7 +11,7 @@ MVVM template; the view model is just enough to show a service call from the UI.
 
 ```text
 ReportApp.Core      existing application services (IReportService) and ReportComposition; no Runic, no UI
-ReportApp.Commands  [Command] handlers + CommandApp factory + launch classifier (Runic.CommandLine)
+ReportApp.Commands  [Command] handlers + CommandApp factory + launch classifier (RunicArtifex.CommandLine)
 ReportApp.Cli       console executable "reportcli": a one-line Main (net10.0, never loads WPF)
 ReportApp.Wpf       the WPF app (net10.0-windows); its ViewModel calls the same service
 Tests               in-memory CLI tests (net10.0, run on every platform)
@@ -191,7 +191,7 @@ also runs the built `reportcli.exe` (output redirected to a file, exit code and
 content asserted) and launches `ReportApp.exe items list` to assert it exits with 64
 without opening a window. The Linux solution build and `eng/test.sh` cover
 `ReportApp.Core`, `ReportApp.Commands`, `ReportApp.Cli` and the tests; the WPF project
-is deliberately not in `Runic.CommandLine.slnx`. Build it on Windows with:
+is deliberately not in `RunicArtifex.CommandLine.slnx`. Build it on Windows with:
 
 ```powershell
 dotnet build examples/command-line/wpf/ReportApp.Wpf -c Release

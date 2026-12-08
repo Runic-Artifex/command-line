@@ -1,8 +1,8 @@
 # Command Line help text, version 1
 
-This document specifies the help text that a help request writes: the result `help` of the [grammar](grammar.md#help-version-and-groups) for a command path, the empty path being root help. In human output the text goes to standard output; in JSON output it is the `runic.text/1` payload of a `help` response ([Framework payload types](protocol/README.md#framework-payload-types)). Help is presentation text, not a contract a program parses, but its layout is fixed so that implementations agree and tests can compare it.
+This document specifies the help text that a help request writes: the result `help` of the [grammar](grammar.md#help-version-and-groups) for a command path, the empty path being root help. In human output the text goes to standard output; in JSON output it is the `rax.text/1` payload of a `help` response ([Framework payload types](protocol/README.md#framework-payload-types)). Help is presentation text, not a contract a program parses, but its layout is fixed so that implementations agree and tests can compare it.
 
-The rules come from the shipped .NET library, `Runic.CommandLine`: `Application/CommandHelpFormatter.cs` (cited as `:<line>` below). The [help corpus](help-corpus.json) checks them ([Corpus](#corpus)).
+The rules come from the shipped .NET library, `RunicArtifex.CommandLine`: `Application/CommandHelpFormatter.cs` (cited as `:<line>` below). The [help corpus](help-corpus.json) checks them ([Corpus](#corpus)).
 
 ## Width
 
@@ -85,7 +85,7 @@ An option's or argument's notes, in this order, each in square brackets (`:145-1
 
 Every fixed text above is the English default of a text key, which an application may translate like other presentation text ([text keys](../../docs/guides/command-line/text-keys.md)): `help.usage` (Usage), `help.command-placeholder` (command), `help.options-placeholder` (options), `help.commands`, `help.arguments`, `help.options`, `help.exit-codes` and `help.examples` (the headings), `help.default-command` (default), `help.completion`, `help.show-help`, `help.show-version`, `help.output-format`, `help.json-output-alias` (with the selector's spelling as its argument), `help.json-payload-output-alias`, `help.response-files`, and the notes' `help.required`, `help.default`, `help.choices`, `help.environment`, `help.existing`, `help.path-kind.file`, `help.path-kind.directory`, `help.minimum`, `help.maximum`, `help.requires` and `help.conflicts`. The widths above are measured on the resolved text. An application's descriptions, long descriptions and exit code descriptions may have text keys of their own.
 
-An application may replace the help writer for human output, for example with a styled one (.NET: `CommandApp.HelpPresenter`, `CommandPresentation.cs:86-90`; Runic.CommandLine.Spectre). That output is implementation-defined; JSON output always carries the text above.
+An application may replace the help writer for human output, for example with a styled one (.NET: `CommandApp.HelpPresenter`, `CommandPresentation.cs:86-90`; RunicArtifex.CommandLine.Spectre). That output is implementation-defined; JSON output always carries the text above.
 
 ## Corpus
 

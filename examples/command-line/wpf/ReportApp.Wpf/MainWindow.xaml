@@ -1,4 +1,4 @@
-<Window x:Class="Runic.CommandLine.Examples.ReportApp.Wpf.MainWindow"
+<Window x:Class="RunicArtifex.CommandLine.Examples.ReportApp.Wpf.MainWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         Title="Inventory" Height="320" Width="420">

@@ -31,29 +31,29 @@ def decide(paths, event=None):
 class PathTests(unittest.TestCase):
     def test_platform_neutral_changes_skip_both_platforms(self):
         for paths in [
-            ["README.md", "docs/guides/command-line/wpf.md", "specs/x.json", "packages/dotnet/Runic.CommandLine/README.md",
-             "packages/dotnet/Runic.CommandLine/PublicAPI.Unshipped.txt"],
+            ["README.md", "docs/guides/command-line/wpf.md", "specs/x.json", "packages/dotnet/RunicArtifex.CommandLine/README.md",
+             "packages/dotnet/RunicArtifex.CommandLine/PublicAPI.Unshipped.txt"],
             ["examples/command-line/Program.cs", "eng/release/release.py", ".github/workflows/publish-preview.yml",
              "eng/branding/command-line/icon.png", "eng/release/notes/0.15.0.md"],
             # Parsing, binding, help, output envelopes, the catalog, the generator, the hosting adapter, terminal cells.
-            ["packages/dotnet/Runic.CommandLine/Parsing/CommandLineParser.cs",
-             "packages/dotnet/Runic.CommandLine/Application/CommandHelpFormatter.cs",
-             "packages/dotnet/Runic.CommandLine/Application/TerminalCells.cs",
-             "packages/dotnet/Runic.CommandLine/Output/CommandJsonEnvelopeWriter.cs",
-             "packages/dotnet/Runic.CommandLine/Hosting/CommandLineHostingAdapter.cs",
-             "packages/dotnet/Runic.CommandLine.Generators/CommandLineGenerator.cs",
-             "packages/dotnet/Runic.CommandLine.Testing/CommandTestHelpers.cs"],
+            ["packages/dotnet/RunicArtifex.CommandLine/Parsing/CommandLineParser.cs",
+             "packages/dotnet/RunicArtifex.CommandLine/Application/CommandHelpFormatter.cs",
+             "packages/dotnet/RunicArtifex.CommandLine/Application/TerminalCells.cs",
+             "packages/dotnet/RunicArtifex.CommandLine/Output/CommandJsonEnvelopeWriter.cs",
+             "packages/dotnet/RunicArtifex.CommandLine/Hosting/CommandLineHostingAdapter.cs",
+             "packages/dotnet/RunicArtifex.CommandLine.Generators/CommandLineGenerator.cs",
+             "packages/dotnet/RunicArtifex.CommandLine.Testing/CommandTestHelpers.cs"],
             # The corpus tests of the spec pull requests, the conformance driver, the rule itself, Linux-only CI scripts.
-            ["tests/dotnet/Runic.CommandLine.Tests/GrammarCorpusTests.cs", "tests/dotnet/Runic.CommandLine.Tests/ProtocolCorpusTests.cs",
-             "tests/dotnet/Runic.CommandLine.Tests/CorpusModel.cs", "eng/conformance/core/driver.ts",
+            ["tests/dotnet/RunicArtifex.CommandLine.Tests/GrammarCorpusTests.cs", "tests/dotnet/RunicArtifex.CommandLine.Tests/ProtocolCorpusTests.cs",
+             "tests/dotnet/RunicArtifex.CommandLine.Tests/CorpusModel.cs", "eng/conformance/core/driver.ts",
              "eng/ci/platform-changes.sh", "eng/ci/macos-paths.txt", "eng/ci/native-musl.sh", "eng/ci/apt-install.sh"],
-            ["tests/dotnet/Runic.CommandLine.Tests/packages.lock.json", "NuGet.config", "Runic.CommandLine.slnx", "eng/pack.sh"],
+            ["tests/dotnet/RunicArtifex.CommandLine.Tests/packages.lock.json", "NuGet.config", "RunicArtifex.CommandLine.slnx", "eng/pack.sh"],
             # The conformance adapter (G14) and the old-name guards (P3): no platform branch.
-            ["tests/dotnet/Runic.CommandLine.Conformance/Runic.CommandLine.Conformance.csproj",
-             "tests/dotnet/Runic.CommandLine.Conformance/Operations.cs", "eng/conformance/commandline/run.ts",
+            ["tests/dotnet/RunicArtifex.CommandLine.Conformance/RunicArtifex.CommandLine.Conformance.csproj",
+             "tests/dotnet/RunicArtifex.CommandLine.Conformance/Operations.cs", "eng/conformance/commandline/run.ts",
              "eng/rename/old-names.mjs", "eng/rename/old-names.json",
-             "packages/dotnet/Runic.CommandLine/buildTransitive/Runic.CommandLine.targets",
-             "tests/dotnet/Runic.CommandLine.Tests/OldNameGuardsTests.cs"],
+             "packages/dotnet/RunicArtifex.CommandLine/buildTransitive/RunicArtifex.CommandLine.targets",
+             "tests/dotnet/RunicArtifex.CommandLine.Tests/OldNameGuardsTests.cs"],
             [],
         ]:
             with self.subTest(paths=paths):
@@ -61,20 +61,20 @@ class PathTests(unittest.TestCase):
 
     def test_processes_console_paths_nativeaot_ci_and_pins_run_both_platforms(self):
         for path in [
-            "packages/dotnet/Runic.CommandLine.Processes/ProcessRunner.cs",
-            "packages/dotnet/Runic.CommandLine.Processes/Internal/ChildProcess.cs",
-            "packages/dotnet/Runic.CommandLine/Application/CommandApp.cs",
-            "packages/dotnet/Runic.CommandLine/Application/SystemCommandConsole.cs",
-            "packages/dotnet/Runic.CommandLine/Application/PromptEngine.cs",
-            "packages/dotnet/Runic.CommandLine.Spectre/SpectreCommandConsole.cs",
-            "packages/dotnet/Runic.CommandLine/Parsing/CommandResponseFiles.cs",
-            "packages/dotnet/Runic.CommandLine/Execution/CommandInputValidation.cs",
-            "tests/dotnet/Runic.CommandLine.Processes.Tests/ProcessRunnerTests.cs",
-            "tests/dotnet/Runic.CommandLine.Tests/SignalTests.cs",
-            "tests/dotnet/Runic.CommandLine.Tests/Runic.CommandLine.Tests.csproj",
+            "packages/dotnet/RunicArtifex.CommandLine.Processes/ProcessRunner.cs",
+            "packages/dotnet/RunicArtifex.CommandLine.Processes/Internal/ChildProcess.cs",
+            "packages/dotnet/RunicArtifex.CommandLine/Application/CommandApp.cs",
+            "packages/dotnet/RunicArtifex.CommandLine/Application/SystemCommandConsole.cs",
+            "packages/dotnet/RunicArtifex.CommandLine/Application/PromptEngine.cs",
+            "packages/dotnet/RunicArtifex.CommandLine.Spectre/SpectreCommandConsole.cs",
+            "packages/dotnet/RunicArtifex.CommandLine/Parsing/CommandResponseFiles.cs",
+            "packages/dotnet/RunicArtifex.CommandLine/Execution/CommandInputValidation.cs",
+            "tests/dotnet/RunicArtifex.CommandLine.Processes.Tests/ProcessRunnerTests.cs",
+            "tests/dotnet/RunicArtifex.CommandLine.Tests/SignalTests.cs",
+            "tests/dotnet/RunicArtifex.CommandLine.Tests/RunicArtifex.CommandLine.Tests.csproj",
             "tests/fixtures/command-line/CommandLine.Kernel/Program.cs",
-            "tests/native/Runic.CommandLine.AotSmoke/Program.cs",
-            "tests/fixtures/command-line/package-consumer/Runic.CommandLine.PackageConsumer/Program.cs.in",
+            "tests/native/RunicArtifex.CommandLine.AotSmoke/Program.cs",
+            "tests/fixtures/command-line/package-consumer/RunicArtifex.CommandLine.PackageConsumer/Program.cs.in",
             ".github/workflows/ci.yml",
             "eng/test.sh",
             "eng/ci/native-aot.ps1",
@@ -86,9 +86,9 @@ class PathTests(unittest.TestCase):
                 self.assertEqual(decide(["README.md", path]), BOTH)
 
     def test_one_platforms_native_code_runs_only_that_platform(self):
-        self.assertEqual(decide(["packages/dotnet/Runic.CommandLine.Processes/Internal/UnixNative.cs"]), MACOS)
-        self.assertEqual(decide(["packages/dotnet/Runic.CommandLine.Processes/Internal/UnixGroupProcess.cs"]), MACOS)
-        self.assertEqual(decide(["packages/dotnet/Runic.CommandLine.Processes/Internal/WindowsNative.cs"]), WINDOWS)
+        self.assertEqual(decide(["packages/dotnet/RunicArtifex.CommandLine.Processes/Internal/UnixNative.cs"]), MACOS)
+        self.assertEqual(decide(["packages/dotnet/RunicArtifex.CommandLine.Processes/Internal/UnixGroupProcess.cs"]), MACOS)
+        self.assertEqual(decide(["packages/dotnet/RunicArtifex.CommandLine.Processes/Internal/WindowsNative.cs"]), WINDOWS)
         self.assertEqual(decide([".gitattributes"]), WINDOWS)
 
     def test_every_path_entry_of_both_lists_names_a_tracked_file(self):
@@ -113,10 +113,10 @@ class EventTests(unittest.TestCase):
     def test_an_ordinary_merge_to_main_skips_both_and_a_platform_path_runs_that_platform(self):
         self.assertEqual(decide(ORDINARY_MERGE, "push"), NONE)
         self.assertEqual(decide([], "push"), NONE)
-        self.assertEqual(decide([*ORDINARY_MERGE, "packages/dotnet/Runic.CommandLine/Application/CommandApp.cs"], "push"), BOTH)
-        output = run([*ORDINARY_MERGE, "packages/dotnet/Runic.CommandLine.Processes/Internal/WindowsNative.cs"], "push")
+        self.assertEqual(decide([*ORDINARY_MERGE, "packages/dotnet/RunicArtifex.CommandLine/Application/CommandApp.cs"], "push"), BOTH)
+        output = run([*ORDINARY_MERGE, "packages/dotnet/RunicArtifex.CommandLine.Processes/Internal/WindowsNative.cs"], "push")
         self.assertEqual(" ".join(line.split("=", 1)[1] for line in output[-3:]), WINDOWS)
-        self.assertIn("Windows path: packages/dotnet/Runic.CommandLine.Processes/Internal/WindowsNative.cs", output)
+        self.assertIn("Windows path: packages/dotnet/RunicArtifex.CommandLine.Processes/Internal/WindowsNative.cs", output)
         self.assertFalse(any(line.startswith("macOS path:") for line in output))
 
     def test_a_version_or_release_commit_on_main_runs_every_job(self):

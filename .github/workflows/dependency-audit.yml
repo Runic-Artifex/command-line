@@ -33,8 +33,8 @@ jobs:
         run: |
           mkdir -p artifacts/dependency-audit
           report=artifacts/dependency-audit/nuget-vulnerable.json
-          dotnet restore Runic.CommandLine.slnx
-          dotnet list Runic.CommandLine.slnx package --vulnerable --include-transitive --format json > "$report"
+          dotnet restore RunicArtifex.CommandLine.slnx
+          dotnet list RunicArtifex.CommandLine.slnx package --vulnerable --include-transitive --format json > "$report"
           python3 - "$report" <<'PY'
           import json, sys
           report = json.load(open(sys.argv[1], encoding="utf-8"))

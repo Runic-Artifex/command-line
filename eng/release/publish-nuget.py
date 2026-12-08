@@ -62,7 +62,7 @@ def main():
         name, version = identity(package)
         package_id = name.lower()
         url = f'https://api.nuget.org/v3-flatcontainer/{package_id}/{version}/{package_id}.{version}.nupkg'
-        with tempfile.TemporaryDirectory(prefix='runic-cli-registry-') as temporary:
+        with tempfile.TemporaryDirectory(prefix='rax-cli-registry-') as temporary:
             registered = Path(temporary) / 'registry.nupkg'
             if download(url, registered):
                 if not equal(package, registered):

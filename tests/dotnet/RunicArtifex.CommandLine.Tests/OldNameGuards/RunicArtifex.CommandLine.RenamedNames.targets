@@ -1,0 +1,57 @@
+<Project>
+  <!-- Generated from tests/dotnet/RunicArtifex.CommandLine.Tests/OldNameGuards/old-names.json
+       by eng/rename/old-names.mjs: do not edit; change the input and regenerate.
+       Old-name guards (D079.11), shipped through 1.0.x and removed in 2.0:
+       RAXCLI7001: an old package ID is in the package graph (a PackageReference, or a package that NuGet resolved);
+       RAXCLI7002: the project sets an old public MSBuild property or item;
+       RAXCLI7003: an old environment variable is set.
+       Each name is reported once. A root package imports this file once, also when two of the family's packages ship it. -->
+  <PropertyGroup>
+    <_RaxCommandLineRenamedNamesImported>true</_RaxCommandLineRenamedNamesImported>
+  </PropertyGroup>
+  <!-- Old package IDs. -->
+  <ItemGroup>
+    <_RaxCommandLineRenamedPackage Include="runic.example.direct" Name="Runic.Example.Direct" NewName="RunicArtifex.Example.Direct" />
+    <_RaxCommandLineRenamedPackage Include="runic.example.transitive" Name="Runic.Example.Transitive" NewName="RunicArtifex.Example.Transitive" />
+    <_RaxCommandLineRenamedPackage Include="runic.example.absent" Name="Runic.Example.Absent" NewName="RunicArtifex.Example.Absent" />
+  </ItemGroup>
+  <!-- Old public MSBuild properties and items. -->
+  <ItemGroup>
+    <_RaxCommandLineRenamedName Include="RunicExampleProperty" NewName="RaxExampleProperty" Kind="property" Condition="'$(RunicExampleProperty)' != ''" />
+    <_RaxCommandLineRenamedName Include="RunicExampleItem" NewName="RaxExampleItem" Kind="item" Condition="'@(RunicExampleItem)' != ''" />
+    <_RaxCommandLineRenamedName Include="RunicExampleKept" NewName="RaxExampleKept" Kind="property" Condition="'$(RunicExampleKept)' != '' and '$(RaxExampleKept)' == ''" />
+    <_RaxCommandLineRenamedName Include="RunicExampleUnset" NewName="RaxExampleUnset" Kind="property" Condition="'$(RunicExampleUnset)' != ''" />
+  </ItemGroup>
+  <!-- Old environment variables. -->
+  <ItemGroup>
+    <_RaxCommandLineRenamedEnvironmentVariable Include="RUNIC_EXAMPLE_SET" NewName="RAX_EXAMPLE_SET" Condition="'$([System.Environment]::GetEnvironmentVariable(`RUNIC_EXAMPLE_SET`))' != ''" />
+    <_RaxCommandLineRenamedEnvironmentVariable Include="RUNIC_EXAMPLE_UNSET" NewName="RAX_EXAMPLE_UNSET" Condition="'$([System.Environment]::GetEnvironmentVariable(`RUNIC_EXAMPLE_UNSET`))' != ''" />
+  </ItemGroup>
+
+  <!-- ErrorAndContinue reports every old name, not only the first. -->
+  <Target Name="RaxCommandLineReportRenamedNames" BeforeTargets="PrepareForBuild"
+          Condition="('@(_RaxCommandLineRenamedName)' != '' or '@(_RaxCommandLineRenamedEnvironmentVariable)' != '') and '$(DesignTimeBuild)' != 'true' and '$(_TargetAssemblyProjectName)' == '' and !$(MSBuildProjectName.EndsWith('_wpftmp'))">
+    <Error Code="RAXCLI7002" File="$(MSBuildProjectFullPath)" HelpLink="$(RaxDiagnosticsHelpLinkBase)raxcli7002" ContinueOnError="ErrorAndContinue"
+           Condition="'@(_RaxCommandLineRenamedName)' != ''"
+           Text="The Runic Command Line build %(_RaxCommandLineRenamedName.Kind) %(_RaxCommandLineRenamedName.Identity) is renamed to %(_RaxCommandLineRenamedName.NewName). The old name no longer applies; rename it in $(MSBuildProjectFile), its imports or the command line." />
+    <Error Code="RAXCLI7003" File="$(MSBuildProjectFullPath)" HelpLink="$(RaxDiagnosticsHelpLinkBase)raxcli7003" ContinueOnError="ErrorAndContinue"
+           Condition="'@(_RaxCommandLineRenamedEnvironmentVariable)' != ''"
+           Text="The environment variable %(_RaxCommandLineRenamedEnvironmentVariable.Identity) is renamed to %(_RaxCommandLineRenamedEnvironmentVariable.NewName). The old name no longer applies; set %(_RaxCommandLineRenamedEnvironmentVariable.NewName) instead and remove %(_RaxCommandLineRenamedEnvironmentVariable.Identity) from the environment." />
+  </Target>
+
+  <!-- After restore, PackageDependencies lists every package of the graph, the transitive ones too. Package IDs
+       compare without case. -->
+  <Target Name="RaxCommandLineReportRenamedPackages" AfterTargets="ResolvePackageAssets"
+          Condition="'@(_RaxCommandLineRenamedPackage)' != '' and '$(DesignTimeBuild)' != 'true' and '$(_TargetAssemblyProjectName)' == '' and !$(MSBuildProjectName.EndsWith('_wpftmp'))">
+    <PropertyGroup>
+      <_RaxCommandLinePackageGraph>;@(PackageReference);@(PackageDependencies);</_RaxCommandLinePackageGraph>
+      <_RaxCommandLinePackageGraph>$(_RaxCommandLinePackageGraph.ToLowerInvariant())</_RaxCommandLinePackageGraph>
+    </PropertyGroup>
+    <ItemGroup>
+      <_RaxCommandLineRenamedPackageInGraph Include="@(_RaxCommandLineRenamedPackage)" Condition="$(_RaxCommandLinePackageGraph.Contains(';%(Identity);'))" />
+    </ItemGroup>
+    <Error Code="RAXCLI7001" File="$(MSBuildProjectFullPath)" HelpLink="$(RaxDiagnosticsHelpLinkBase)raxcli7001" ContinueOnError="ErrorAndContinue"
+           Condition="'@(_RaxCommandLineRenamedPackageInGraph)' != ''"
+           Text="$(MSBuildProjectName) references the package %(_RaxCommandLineRenamedPackageInGraph.Name), directly or through another package. It is renamed to %(_RaxCommandLineRenamedPackageInGraph.NewName), and packages of the old and the new names do not work together. Run rax migrate (dnx RunicArtifex.Tool migrate without a tool manifest) to move the project to the new names." />
+  </Target>
+</Project>

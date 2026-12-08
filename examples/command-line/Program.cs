@@ -1,7 +1,7 @@
-using Runic.CommandLine;
-using Runic.CommandLine.Generated;
-using Runic.CommandLine.Spectre;
-using Runic.CommandLine.Examples;
+using RunicArtifex.CommandLine;
+using RunicArtifex.CommandLine.Generated;
+using RunicArtifex.CommandLine.Spectre;
+using RunicArtifex.CommandLine.Examples;
 
 if (args is ["--hosted", .. var hostedArgs])
     return await HostedExample.RunAsync(hostedArgs, CancellationToken.None);

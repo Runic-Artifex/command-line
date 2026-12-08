@@ -1,7 +1,7 @@
-using Runic.CommandLine;
-using Runic.CommandLine.Examples;
-using Runic.CommandLine.Hosting;
-using Runic.CommandLine.Spectre;
+using RunicArtifex.CommandLine;
+using RunicArtifex.CommandLine.Examples;
+using RunicArtifex.CommandLine.Hosting;
+using RunicArtifex.CommandLine.Spectre;
 
 // The application calls this with its lifetime token. The adapter never installs
 // process signal handlers, starts a host, or disposes application-owned services.
@@ -15,7 +15,7 @@ internal static class HostedExample
         // The adapter reuses the app's catalog, name, version, help presenter, scope factory and observer.
         var adapter = new CommandLineHostingAdapter(ExampleApplication.Create(console, services));
         var launch = new HostedCommandLineLaunchInput(args,
-            outputEnvironmentValue: Environment.GetEnvironmentVariable("RUNIC_COMMANDLINE_OUTPUT"),
+            outputEnvironmentValue: Environment.GetEnvironmentVariable("RAX_COMMANDLINE_OUTPUT"),
             emptyInputFallback: EmptyInputFallback.UserInterface)
         {
             EnvironmentVariables = new Dictionary<string, string?>

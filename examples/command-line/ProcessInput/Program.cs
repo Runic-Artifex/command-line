@@ -5,9 +5,9 @@ using System.IO;
 using System.Text;
 using System.Threading;
 using System.Threading.Tasks;
-using Runic.CommandLine.Processes;
+using RunicArtifex.CommandLine.Processes;
 
-namespace Runic.CommandLine.ProcessInput.Example;
+namespace RunicArtifex.CommandLine.ProcessInput.Example;
 
 internal static class Program
 {

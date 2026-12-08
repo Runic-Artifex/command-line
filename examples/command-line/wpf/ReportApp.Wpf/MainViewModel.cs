@@ -1,8 +1,8 @@
 using System.Collections.ObjectModel;
 using System.Windows.Input;
-using Runic.CommandLine.Examples.ReportApp;
+using RunicArtifex.CommandLine.Examples.ReportApp;
 
-namespace Runic.CommandLine.Examples.ReportApp.Wpf;
+namespace RunicArtifex.CommandLine.Examples.ReportApp.Wpf;
 
 /// <summary>Calls the same <see cref="IReportService"/> the CLI handlers call.</summary>
 public sealed class MainViewModel

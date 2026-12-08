@@ -1,10 +1,10 @@
 # Conformance driver
 
 The language-neutral conformance driver runs a corpus against any implementation through a small adapter process in the
-implementation's language. Its core is runic-sdk's
-[`eng/conformance/core`](https://github.com/Runic-Artifex/runic-sdk/tree/main/eng/conformance/core), vendored here
-unchanged (R7 G11, T1-15); the adapter protocol is runic-sdk's
-[`eng/conformance/PROTOCOL.md`](https://github.com/Runic-Artifex/runic-sdk/blob/main/eng/conformance/PROTOCOL.md).
+implementation's language. Its core is rax-sdk's
+[`eng/conformance/core`](https://github.com/Runic-Artifex/sdk/tree/main/eng/conformance/core), vendored here
+unchanged (R7 G11, T1-15); the adapter protocol is rax-sdk's
+[`eng/conformance/PROTOCOL.md`](https://github.com/Runic-Artifex/sdk/blob/main/eng/conformance/PROTOCOL.md).
 This repository has one corpus module, Command Line ([below](#command-line)).
 
 ```sh
@@ -12,23 +12,23 @@ bun eng/conformance/cli.ts dotnet-commandline   # build the .NET adapter, run ev
 bun eng/conformance/cli.ts list | cases [--write] | lint
 ```
 
-The development shell (`flake.nix`) provides Bun 1.4.4, the version runic-sdk pins.
+The development shell (`flake.nix`) provides Bun 1.4.4, the version rax-sdk pins.
 
 | Path | Content |
 | --- | --- |
 | [`cli.ts`](cli.ts) | the command's entry point, which registers this repository's corpus modules |
 | [`implementations.json`](implementations.json) | each implementation: its corpus, roles, adapter build and command, and status file |
 | [`commandline/`](commandline) | the Command Line module (`commandline/1`) |
-| [`core/`](core) | runic-sdk's driver core, vendored: never edit it here |
-| [`core.vendor.json`](core.vendor.json) | the stamp: the runic-sdk commit and the SHA-256 of each vendored file |
+| [`core/`](core) | rax-sdk's driver core, vendored: never edit it here |
+| [`core.vendor.json`](core.vendor.json) | the stamp: the rax-sdk commit and the SHA-256 of each vendored file |
 | [`vendor.mjs`](vendor.mjs) | the freshness check and the update (the same script is in runic-translations-sdk) |
 
 ## The vendored core
 
-`core/` is a copy of runic-sdk's `eng/conformance/core` at the commit in `core.vendor.json`. A change to the core goes
-to runic-sdk first; this repository then updates its copy.
+`core/` is a copy of rax-sdk's `eng/conformance/core` at the commit in `core.vendor.json`. A change to the core goes
+to rax-sdk first; this repository then updates its copy.
 
-**Update it** from a runic-sdk commit or branch, from the repository root:
+**Update it** from a rax-sdk commit or branch, from the repository root:
 
 ```sh
 bun eng/conformance/vendor.mjs update <commit>   # or main; replaces core/ and rewrites the stamp
@@ -37,16 +37,16 @@ bun test eng/conformance/vendor.test.mjs
 bun eng/conformance/cli.ts                       # and each implementation, once there are some
 ```
 
-Pin a commit on runic-sdk's `main`. A stacked change may pin a runic-sdk pull request's head commit until it merges, then
-moves to the merge commit. `update` and `upstream` fetch runic-sdk over the network, or read a local clone that has the
+Pin a commit on rax-sdk's `main`. A stacked change may pin a rax-sdk pull request's head commit until it merges, then
+moves to the merge commit. `update` and `upstream` fetch rax-sdk over the network, or read a local clone that has the
 commit with `--sdk <dir>`.
 
 **Checks:**
 
 - `vendor.mjs check` (offline): each file of `core/` has the stamp's hash, and the stamp lists exactly the files of
-  `core/`. Line endings do not count. A local edit fails with a hint to update from runic-sdk instead.
+  `core/`. Line endings do not count. A local edit fails with a hint to update from rax-sdk instead.
   `vendor.test.mjs` runs it in the `workflows` job of every CI run, and shows that a one-byte edit fails.
-- `vendor.mjs upstream [<ref>]` (network): the stamp and the copy match runic-sdk at the pinned commit, or at `<ref>`
+- `vendor.mjs upstream [<ref>]` (network): the stamp and the copy match rax-sdk at the pinned commit, or at `<ref>`
   (`upstream main` shows whether the pin is behind). This catches a stamp edited by hand. CI runs it only when
   `core/` or `core.vendor.json` changes, as the Cargo.lock checks run only when the lock changes (R1 section 7), so an
   ordinary pull request does not depend on reaching GitHub.
@@ -63,7 +63,7 @@ committed files are in [`specs/command-line/conformance`](../../specs/command-li
   key is its file (`protocol/examples/success`). Each case's `sha256` covers its row and the shared parts it uses (the
   fixture catalog, the client context, the sample payload contract, the example bytes). `cases` checks it (CI passes
   `--check`), and `cases --write` rewrites it after a corpus change.
-- `status/dotnet.json`: Runic.CommandLine's expected result for every case. It passes all of them, at maturity
+- `status/dotnet.json`: RunicArtifex.CommandLine's expected result for every case. It passes all of them, at maturity
   `stable`. A case an implementation does not pass needs `known-failure` with an issue (a `development` or `preview`
   implementation only) or `deviation` citing its row of a difference table (D011, R7 T1-13).
 
@@ -121,7 +121,7 @@ corpus's terms comes back as `unmapped:<type>`, and the case fails.
 **Roles.** An implementation lists the roles it has: `parser`, `reader`, `writer` and `presenter` (help and human
 output). A case of another role is `excluded` (`role:writer`).
 
-**The .NET adapter** is [`tests/dotnet/Runic.CommandLine.Conformance`](../../tests/dotnet/Runic.CommandLine.Conformance),
+**The .NET adapter** is [`tests/dotnet/RunicArtifex.CommandLine.Conformance`](../../tests/dotnet/RunicArtifex.CommandLine.Conformance),
 a plain program on the shipped library's public API, never packed. The solution build compiles it. CI checks the case
 list and the status files in the `workflows` job, and runs the adapter in `managed-and-pack` after `eng/test.sh`, with
 `--no-build` (Linux only).

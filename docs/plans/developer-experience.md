@@ -19,7 +19,7 @@ The user selected developer and translator experience, then authorized implement
 
 Preserve immutable catalogs, explicit composition, reflection-free generated binding, shared standalone/hosted execution, sanitized exceptions, invocation-local consoles and existing adversarial protocol/process coverage. Keep CLI and Translations independently versioned. Localized text is presentation; machine identifiers remain stable. Process input must remain bounded and cancellation-safe.
 
-Related Translations work is recorded in `Runic-Artifex/runic-translations-sdk`, `docs/plans/authoring-experience.md`: MF2-native composer persistence, semantic quality checks/suggestions, translator context/examples, precise diagnostics/shared quick fixes, reusable IDE previews, and onboarding corrections.
+Related Translations work is recorded in `Runic-Artifex/translations`, `docs/plans/authoring-experience.md`: MF2-native composer persistence, semantic quality checks/suggestions, translator context/examples, precise diagnostics/shared quick fixes, reusable IDE previews, and onboarding corrections.
 
 ## Working protocol
 

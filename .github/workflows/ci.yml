@@ -4,7 +4,7 @@ name: CI
 # and for a version or release commit on main (eng/ci/full-run-paths.txt); on a pull request or another push to main,
 # each platform's jobs run only when it changes a path that can behave differently there (eng/ci/macos-paths.txt,
 # eng/ci/windows-paths.txt). A run that runs both runs every job and uploads the ci-full-run artifact; Publish preview
-# and the runic-sdk train take a commit's packages only from such a full green run on main (CONTRIBUTING.md, "CI
+# and the rax-sdk train take a commit's packages only from such a full green run on main (CONTRIBUTING.md, "CI
 # triggers and platform jobs").
 on:
   push:
@@ -57,7 +57,7 @@ jobs:
             event=push-range
           fi
           bash eng/ci/platform-changes.sh --event "$event" HEAD^1 HEAD
-      # Publish preview and the runic-sdk train take a commit's packages only from a full green run on main and find it
+      # Publish preview and the rax-sdk train take a commit's packages only from a full green run on main and find it
       # by this artifact (CONTRIBUTING.md, "CI triggers and platform jobs").
       - name: Mark the full run
         if: steps.paths.outputs.full == 'true' && github.event_name != 'pull_request'
@@ -66,7 +66,7 @@ jobs:
         run: |
           mkdir -p "$RUNNER_TEMP/ci-full-run"
           jq -n --arg event "$EVENT" --arg sha "$GITHUB_SHA" --arg run "$GITHUB_RUN_ID" \
-            '{schema: "runic.ci.full-run/1", event: $event, sha: $sha, run: $run}' > "$RUNNER_TEMP/ci-full-run/full-run.json"
+            '{schema: "rax.ci.full-run/1", event: $event, sha: $sha, run: $run}' > "$RUNNER_TEMP/ci-full-run/full-run.json"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         if: steps.paths.outputs.full == 'true' && github.event_name != 'pull_request'
         with:
@@ -96,7 +96,7 @@ jobs:
           echo "$ACTIONLINT_SHA256  $archive" | sha256sum --check --strict
           tar -xzf "$archive" -C "$RUNNER_TEMP" actionlint
           "$RUNNER_TEMP/actionlint" -color
-      # A first-party reusable workflow (the runic-sdk train gate) is pinned to a full commit SHA that may have no
+      # A first-party reusable workflow (the rax-sdk train gate) is pinned to a full commit SHA that may have no
       # tag; its comment names that commit instead of a version.
       - name: Require pinned remote actions
         run: |
@@ -114,15 +114,15 @@ jobs:
         with:
           bun-version: 1.4.4
       # The vendored conformance driver core (eng/conformance/README.md). Offline, on every run: the copy matches its
-      # stamp. The comparison with runic-sdk at the pinned commit needs the network, so it runs only when the copy or the
-      # stamp changes, as the Cargo.lock checks run only on lock changes (runic-sdk R1 section 7).
+      # stamp. The comparison with rax-sdk at the pinned commit needs the network, so it runs only when the copy or the
+      # stamp changes, as the Cargo.lock checks run only on lock changes (rax-sdk R1 section 7).
       - name: Test the vendored conformance driver core
         run: bun test eng/conformance/vendor.test.mjs
       # The old-name guards (eng/rename/README.md): the generated guard files match their inputs. The managed suites run
       # them in MSBuild (OldNameGuardsTests).
       - name: Test the old-name guards' generated files
         run: bun test eng/rename/old-names.test.mjs
-      - name: Compare the vendored conformance driver core with runic-sdk
+      - name: Compare the vendored conformance driver core with rax-sdk
         run: |
           if git diff --quiet HEAD^1 HEAD -- eng/conformance/core eng/conformance/core.vendor.json; then
             echo "The vendored core and its stamp are unchanged; the offline check covers them."
@@ -335,7 +335,7 @@ jobs:
         run: ./eng/ci/native-aot.ps1 -RuntimeIdentifier osx-arm64
 
   # The oldest supported SDK band (D088.6): 10.0.1xx, whose compiler is Roslyn 5.0. The package consumer of the
-  # candidates builds and runs there with no CS8032 or CS9057, and an older compiler fails with RCLI7004
+  # candidates builds and runs there with no CS8032 or CS9057, and an older compiler fails with RAXCLI7004
   # (Invoke-SdkBandConsumer.ps1). SDK 10.0.115 is installed beside global.json's, which the repository's builds keep
   # using; the consumer's own global.json selects 10.0.115. Windows runs it where the package consumer runs there.
   sdk-band-consumer:
@@ -359,8 +359,8 @@ jobs:
         shell: pwsh
         run: |
           [xml] $versions = Get-Content eng/Versions.props
-          ./tests/fixtures/command-line/package-consumer/Runic.CommandLine.PackageConsumer/Invoke-SdkBandConsumer.ps1 `
-            -Sdk 10.0.115 -PackageVersion $versions.Project.PropertyGroup.RunicCommandLineVersion -PackageDirectory artifacts/packages
+          ./tests/fixtures/command-line/package-consumer/RunicArtifex.CommandLine.PackageConsumer/Invoke-SdkBandConsumer.ps1 `
+            -Sdk 10.0.115 -PackageVersion $versions.Project.PropertyGroup.RaxCommandLineVersion -PackageDirectory artifacts/packages
 
   sdk-band-consumer-windows:
     name: Packed consumer / SDK 10.0.115 / Windows
@@ -384,8 +384,8 @@ jobs:
         shell: pwsh
         run: |
           [xml] $versions = Get-Content eng/Versions.props
-          ./tests/fixtures/command-line/package-consumer/Runic.CommandLine.PackageConsumer/Invoke-SdkBandConsumer.ps1 `
-            -Sdk 10.0.115 -PackageVersion $versions.Project.PropertyGroup.RunicCommandLineVersion -PackageDirectory artifacts/packages
+          ./tests/fixtures/command-line/package-consumer/RunicArtifex.CommandLine.PackageConsumer/Invoke-SdkBandConsumer.ps1 `
+            -Sdk 10.0.115 -PackageVersion $versions.Project.PropertyGroup.RaxCommandLineVersion -PackageDirectory artifacts/packages
 
   wpf-example:
     runs-on: windows-2025
@@ -399,8 +399,8 @@ jobs:
           global-json-file: global.json
       - name: Build the WPF example and its console companion
         run: |
-          dotnet build examples/command-line/wpf/ReportApp.Wpf/ReportApp.Wpf.csproj -c Release -p:RunicCommandLineBuildMode=Verification
-          dotnet build examples/command-line/wpf/ReportApp.Cli/ReportApp.Cli.csproj -c Release -p:RunicCommandLineBuildMode=Verification
+          dotnet build examples/command-line/wpf/ReportApp.Wpf/ReportApp.Wpf.csproj -c Release -p:RaxCommandLineBuildMode=Verification
+          dotnet build examples/command-line/wpf/ReportApp.Cli/ReportApp.Cli.csproj -c Release -p:RaxCommandLineBuildMode=Verification
       - name: Smoke the built executables
         shell: pwsh
         run: |
@@ -413,7 +413,7 @@ jobs:
           if (-not $gui.WaitForExit(30000)) { $gui.Kill(); throw 'ReportApp.exe blocked on a command launch.' }
           if ($gui.ExitCode -ne 64) { throw "ReportApp.exe exited with $($gui.ExitCode), expected 64." }
       - name: Run the example CLI tests on Windows
-        run: dotnet run --project examples/command-line/wpf/Tests/ReportApp.Tests.csproj -c Release -p:RunicCommandLineBuildMode=Verification
+        run: dotnet run --project examples/command-line/wpf/Tests/ReportApp.Tests.csproj -c Release -p:RaxCommandLineBuildMode=Verification
 
   # The single required status check: it always reports, and fails unless every job passed. A macOS or Windows job may
   # be skipped only when the changes job decided so for a pull request or a push to main.

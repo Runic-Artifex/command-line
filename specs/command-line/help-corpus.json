@@ -1,6 +1,6 @@
 {
   "formatVersion": 1,
-  "protocol": "runic.commandline/1",
+  "protocol": "rax.commandline/1",
   "applicationName": "tool",
   "catalogs": {
     "reference": {

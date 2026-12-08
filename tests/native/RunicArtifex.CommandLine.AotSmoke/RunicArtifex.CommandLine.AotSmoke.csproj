@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <Import Project="../../../eng/build/command-line.props" />
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <AssemblyName>RunicArtifex.CommandLine.AotSmoke</AssemblyName>
+    <RootNamespace>RunicArtifex.CommandLine.AotSmoke</RootNamespace>
+    <IsPackable>false</IsPackable>
+    <IsAotCompatible>true</IsAotCompatible>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="../../../packages/dotnet/RunicArtifex.CommandLine.Spectre/RunicArtifex.CommandLine.Spectre.csproj" />
+    <ProjectReference Include="..\..\..\packages\dotnet\RunicArtifex.CommandLine\RunicArtifex.CommandLine.csproj" />
+    <ProjectReference Include="..\..\..\packages\dotnet\RunicArtifex.CommandLine.Processes\RunicArtifex.CommandLine.Processes.csproj" />
+    <ProjectReference Include="..\..\..\packages\dotnet\RunicArtifex.CommandLine.Generators\RunicArtifex.CommandLine.Generators.csproj"
+                      OutputItemType="Analyzer"
+                      ReferenceOutputAssembly="false" />
+  </ItemGroup>
+  <Import Project="../../../eng/build/command-line.targets" />
+</Project>

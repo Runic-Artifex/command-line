@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <Import Project="../../../eng/build/command-line.props" />
+  <PropertyGroup>
+    <TargetFramework>$(RaxCommandLineDefaultTargetFramework)</TargetFramework>
+    <RaxCommandLineShippingProject>true</RaxCommandLineShippingProject>
+    <AssemblyName>RunicArtifex.CommandLine.Testing</AssemblyName>
+    <RootNamespace>RunicArtifex.CommandLine.Testing</RootNamespace>
+    <PackageId>RunicArtifex.CommandLine.Testing</PackageId>
+    <Description>Deterministic test helpers for Runic Command Line applications.</Description>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <IsPackable>true</IsPackable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="../RunicArtifex.CommandLine/RunicArtifex.CommandLine.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="README.md" Pack="true" PackagePath="" />
+  </ItemGroup>
+  <Import Project="../../../eng/build/command-line.targets" />
+</Project>

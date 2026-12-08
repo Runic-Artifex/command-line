@@ -1,8 +1,8 @@
 using System.Runtime.InteropServices;
 using System.Windows;
-using Runic.CommandLine.Examples.ReportApp;
+using RunicArtifex.CommandLine.Examples.ReportApp;
 
-namespace Runic.CommandLine.Examples.ReportApp.Wpf;
+namespace RunicArtifex.CommandLine.Examples.ReportApp.Wpf;
 
 /// <summary>
 /// Classifies the launch before WPF starts. A WinExe is not the place to run commands, so a command

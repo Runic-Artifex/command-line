@@ -1,14 +1,14 @@
 <Project>
   <PropertyGroup>
-    <RunicBuildModeProperty>RunicCommandLineBuildMode</RunicBuildModeProperty>
-    <RunicBuildMode>$(RunicCommandLineBuildMode)</RunicBuildMode>
-    <RunicPolicyIcon>$(MSBuildThisFileDirectory)../branding/command-line/icon.png</RunicPolicyIcon>
+    <RaxBuildModeProperty>RaxCommandLineBuildMode</RaxBuildModeProperty>
+    <RaxBuildMode>$(RaxCommandLineBuildMode)</RaxBuildMode>
+    <RaxPolicyIcon>$(MSBuildThisFileDirectory)../branding/command-line/icon.png</RaxPolicyIcon>
     <PackageTags Condition="'$(PackageTags)' == ''">runic-artifex;command-line;cli;dotnet;nativeaot</PackageTags>
   </PropertyGroup>
   <Import Project="common.props" />
   <PropertyGroup>
-    <RunicCommandLineBuildMode>$(RunicBuildMode)</RunicCommandLineBuildMode>
-    <RunicCommandLineDefaultTargetFramework>$(RunicTargetFramework)</RunicCommandLineDefaultTargetFramework>
-    <RunicCommandLineGeneratorTargetFramework>$(RunicTargetFramework)</RunicCommandLineGeneratorTargetFramework>
+    <RaxCommandLineBuildMode>$(RaxBuildMode)</RaxCommandLineBuildMode>
+    <RaxCommandLineDefaultTargetFramework>$(RaxTargetFramework)</RaxCommandLineDefaultTargetFramework>
+    <RaxCommandLineGeneratorTargetFramework>$(RaxTargetFramework)</RaxCommandLineGeneratorTargetFramework>
   </PropertyGroup>
 </Project>

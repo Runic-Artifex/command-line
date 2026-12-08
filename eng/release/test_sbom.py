@@ -34,17 +34,17 @@ def nupkg(directory, name, version=VERSION, extra='', files=None):
 
 def release_packages(directory):
     deps = {'runtimeTarget': {'name': 'net10.0'},
-            'targets': {'net10.0': {'Runic.CommandLine.Testing/' + VERSION: {'dependencies': {'Bundled.Lib': '2.0.0'}}, 'Bundled.Lib/2.0.0': {}}},
-            'libraries': {'Runic.CommandLine.Testing/' + VERSION: {'type': 'project'},
+            'targets': {'net10.0': {'RunicArtifex.CommandLine.Testing/' + VERSION: {'dependencies': {'Bundled.Lib': '2.0.0'}}, 'Bundled.Lib/2.0.0': {}}},
+            'libraries': {'RunicArtifex.CommandLine.Testing/' + VERSION: {'type': 'project'},
                           'Bundled.Lib/2.0.0': {'type': 'package', 'sha512': 'sha512-' + base64.b64encode(bytes(range(64))).decode()},
                           'Microsoft.NETCore.App/10.0.0': {'type': 'runtimepack'}}}
     for name in release.PACKAGES:
         extra, files = '', None
-        if name == 'Runic.CommandLine.Spectre':
-            extra = (f'<dependencies><group targetFramework="net10.0"><dependency id="Runic.CommandLine" version="[{VERSION}]" />'
+        if name == 'RunicArtifex.CommandLine.Spectre':
+            extra = (f'<dependencies><group targetFramework="net10.0"><dependency id="RunicArtifex.CommandLine" version="[{VERSION}]" />'
                      '<dependency id="Spectre.Console" version="0.50.0" /></group></dependencies>')
-        if name == 'Runic.CommandLine.Testing':
-            files = {'lib/net10.0/Runic.CommandLine.Testing.deps.json': json.dumps(deps)}
+        if name == 'RunicArtifex.CommandLine.Testing':
+            files = {'lib/net10.0/RunicArtifex.CommandLine.Testing.deps.json': json.dumps(deps)}
         nupkg(directory, name, extra=extra, files=files)
 
 
@@ -68,9 +68,9 @@ class ReleaseSbom(unittest.TestCase):
                 self.assertEqual(components[ref]['licenses'], [{'expression': 'MIT'}])
                 self.assertIn({'name': 'runic:source-commit', 'value': SHA}, components[ref]['properties'])
             # An exact pin on another package of the release links to it; other ranges stay requested ranges.
-            self.assertEqual(edges[refs['Runic.CommandLine.Spectre']], [refs['Runic.CommandLine'], 'pkg:nuget/Spectre.Console#0.50.0'])
+            self.assertEqual(edges[refs['RunicArtifex.CommandLine.Spectre']], [refs['RunicArtifex.CommandLine'], 'pkg:nuget/Spectre.Console#0.50.0'])
             self.assertEqual(components['pkg:nuget/Spectre.Console#0.50.0']['properties'], [{'name': 'runic:requested-range', 'value': '0.50.0'}])
-            self.assertEqual(edges[refs['Runic.CommandLine.Testing']], ['pkg:nuget/Bundled.Lib@2.0.0'])
+            self.assertEqual(edges[refs['RunicArtifex.CommandLine.Testing']], ['pkg:nuget/Bundled.Lib@2.0.0'])
             self.assertEqual(components['pkg:nuget/Bundled.Lib@2.0.0']['hashes'], [{'alg': 'SHA-512', 'content': bytes(range(64)).hex()}])
             self.assertFalse(any('Microsoft.NETCore.App' in ref for ref in components))
             known = set(components) | {'release'}
@@ -113,7 +113,7 @@ class ReleaseSbom(unittest.TestCase):
 
     def test_every_artifact_declares_the_release_version_unless_artifact_version_names_its_own(self):
         with tempfile.TemporaryDirectory() as directory:
-            package = nupkg(directory, 'Runic.CommandLine')
+            package = nupkg(directory, 'RunicArtifex.CommandLine')
             vsix = Path(directory) / 'fixture.vsix'
             with zipfile.ZipFile(vsix, 'w') as archive:
                 archive.writestr('extension.vsixmanifest', '<PackageManifest xmlns="http://schemas.microsoft.com/developer/vsx-schema/2011">'

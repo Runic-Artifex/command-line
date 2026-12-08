@@ -1,0 +1,152 @@
+#nullable enable
+const RunicArtifex.CommandLine.Processes.ProcessExecutionOptions.DefaultOutputLimitBytes = 1048576 -> int
+const RunicArtifex.CommandLine.Processes.ProcessFaultCodes.BatchFileArgumentRejected = "RAXCLI6008" -> string!
+const RunicArtifex.CommandLine.Processes.ProcessFaultCodes.BatchFileRejected = "RAXCLI6007" -> string!
+const RunicArtifex.CommandLine.Processes.ProcessFaultCodes.ExecutableRejected = "RAXCLI6001" -> string!
+const RunicArtifex.CommandLine.Processes.ProcessFaultCodes.ExecutionFailed = "RAXCLI6006" -> string!
+const RunicArtifex.CommandLine.Processes.ProcessFaultCodes.InvalidPolicyDecision = "RAXCLI6003" -> string!
+const RunicArtifex.CommandLine.Processes.ProcessFaultCodes.PolicyEvaluationFailed = "RAXCLI6004" -> string!
+const RunicArtifex.CommandLine.Processes.ProcessFaultCodes.StartFailed = "RAXCLI6005" -> string!
+const RunicArtifex.CommandLine.Processes.ProcessFaultCodes.WorkingDirectoryRejected = "RAXCLI6002" -> string!
+RunicArtifex.CommandLine.Processes.ExecutablePolicyDecision
+RunicArtifex.CommandLine.Processes.ExecutablePolicyDecision.Fault.get -> RunicArtifex.CommandLine.CommandFault?
+RunicArtifex.CommandLine.Processes.ExecutablePolicyDecision.IsAllowed.get -> bool
+RunicArtifex.CommandLine.Processes.IExecutablePolicy
+RunicArtifex.CommandLine.Processes.IExecutablePolicy.Evaluate(RunicArtifex.CommandLine.Processes.ProcessRequest! request) -> RunicArtifex.CommandLine.Processes.ExecutablePolicyDecision!
+RunicArtifex.CommandLine.Processes.IProcessObserver
+RunicArtifex.CommandLine.Processes.IProcessObserver.OnCompleted(RunicArtifex.CommandLine.Processes.ProcessState state, System.TimeSpan duration) -> void
+RunicArtifex.CommandLine.Processes.IProcessRunner
+RunicArtifex.CommandLine.Processes.LocalExecutablePolicy
+RunicArtifex.CommandLine.Processes.LocalExecutablePolicy.Evaluate(RunicArtifex.CommandLine.Processes.ProcessRequest! request) -> RunicArtifex.CommandLine.Processes.ExecutablePolicyDecision!
+RunicArtifex.CommandLine.Processes.LocalExecutablePolicy.LocalExecutablePolicy(System.Collections.Generic.IEnumerable<string!>? executableRoots = null, System.Collections.Generic.IEnumerable<string!>? workingDirectoryRoots = null) -> void
+RunicArtifex.CommandLine.Processes.ProcessExecutionOptions
+RunicArtifex.CommandLine.Processes.ProcessExecutionOptions.AllowWindowsBatchFiles.get -> bool
+RunicArtifex.CommandLine.Processes.ProcessExecutionOptions.DrainGracePeriod.get -> System.TimeSpan
+RunicArtifex.CommandLine.Processes.ProcessExecutionOptions.ProcessExecutionOptions(System.TimeSpan? timeout = null, int standardOutputLimitBytes = 1048576, int standardErrorLimitBytes = 1048576, System.TimeSpan? drainGracePeriod = null, System.Text.Encoding? standardOutputEncoding = null, System.Text.Encoding? standardErrorEncoding = null, bool allowWindowsBatchFiles = false) -> void
+RunicArtifex.CommandLine.Processes.ProcessExecutionOptions.StandardErrorEncoding.get -> System.Text.Encoding!
+RunicArtifex.CommandLine.Processes.ProcessExecutionOptions.StandardErrorLimitBytes.get -> int
+RunicArtifex.CommandLine.Processes.ProcessExecutionOptions.StandardOutputEncoding.get -> System.Text.Encoding!
+RunicArtifex.CommandLine.Processes.ProcessExecutionOptions.StandardOutputLimitBytes.get -> int
+RunicArtifex.CommandLine.Processes.ProcessExecutionOptions.Timeout.get -> System.TimeSpan
+RunicArtifex.CommandLine.Processes.ProcessFaultCodes
+RunicArtifex.CommandLine.Processes.ProcessOutput
+RunicArtifex.CommandLine.Processes.ProcessOutput.DrainTimedOut.get -> bool
+RunicArtifex.CommandLine.Processes.ProcessOutput.IsTruncated.get -> bool
+RunicArtifex.CommandLine.Processes.ProcessOutput.ObservedByteCount.get -> long
+RunicArtifex.CommandLine.Processes.ProcessOutput.Text.get -> string!
+RunicArtifex.CommandLine.Processes.ProcessRequest
+RunicArtifex.CommandLine.Processes.ProcessRequest.Arguments.get -> System.Collections.Generic.IReadOnlyList<string!>!
+RunicArtifex.CommandLine.Processes.ProcessRequest.Environment.get -> System.Collections.Generic.IReadOnlyDictionary<string!, string?>!
+RunicArtifex.CommandLine.Processes.ProcessRequest.FileName.get -> string!
+RunicArtifex.CommandLine.Processes.ProcessRequest.Options.get -> RunicArtifex.CommandLine.Processes.ProcessExecutionOptions!
+RunicArtifex.CommandLine.Processes.ProcessRequest.ProcessRequest(string! fileName, System.Collections.Generic.IEnumerable<string!>? arguments = null, string? workingDirectory = null, System.Collections.Generic.IReadOnlyDictionary<string!, string?>? environment = null, RunicArtifex.CommandLine.Processes.ProcessExecutionOptions? options = null) -> void
+RunicArtifex.CommandLine.Processes.ProcessRequest.WorkingDirectory.get -> string?
+RunicArtifex.CommandLine.Processes.ProcessResult
+RunicArtifex.CommandLine.Processes.ProcessResult.Duration.get -> System.TimeSpan
+RunicArtifex.CommandLine.Processes.ProcessResult.EndedAt.get -> System.DateTimeOffset
+RunicArtifex.CommandLine.Processes.ProcessResult.ExitCode.get -> int?
+RunicArtifex.CommandLine.Processes.ProcessResult.Fault.get -> RunicArtifex.CommandLine.CommandFault?
+RunicArtifex.CommandLine.Processes.ProcessResult.StandardError.get -> RunicArtifex.CommandLine.Processes.ProcessOutput!
+RunicArtifex.CommandLine.Processes.ProcessResult.StandardOutput.get -> RunicArtifex.CommandLine.Processes.ProcessOutput!
+RunicArtifex.CommandLine.Processes.ProcessResult.StartedAt.get -> System.DateTimeOffset
+RunicArtifex.CommandLine.Processes.ProcessResult.StartFailureCategory.get -> RunicArtifex.CommandLine.Processes.ProcessStartFailureCategory?
+RunicArtifex.CommandLine.Processes.ProcessResult.State.get -> RunicArtifex.CommandLine.Processes.ProcessState
+RunicArtifex.CommandLine.Processes.ProcessRunner
+RunicArtifex.CommandLine.Processes.ProcessRunner.ProcessRunner(RunicArtifex.CommandLine.Processes.IExecutablePolicy! executablePolicy, RunicArtifex.CommandLine.Processes.IProcessObserver? observer = null, System.TimeProvider? timeProvider = null) -> void
+RunicArtifex.CommandLine.Processes.ProcessStartFailureCategory
+RunicArtifex.CommandLine.Processes.ProcessState
+RunicArtifex.CommandLine.Processes.ProcessState.Cancelled = 4 -> RunicArtifex.CommandLine.Processes.ProcessState
+RunicArtifex.CommandLine.Processes.ProcessState.ExecutionFailed = 5 -> RunicArtifex.CommandLine.Processes.ProcessState
+RunicArtifex.CommandLine.Processes.ProcessState.Exited = 0 -> RunicArtifex.CommandLine.Processes.ProcessState
+RunicArtifex.CommandLine.Processes.ProcessState.Rejected = 2 -> RunicArtifex.CommandLine.Processes.ProcessState
+RunicArtifex.CommandLine.Processes.ProcessState.StartFailed = 1 -> RunicArtifex.CommandLine.Processes.ProcessState
+RunicArtifex.CommandLine.Processes.ProcessState.TimedOut = 3 -> RunicArtifex.CommandLine.Processes.ProcessState
+static readonly RunicArtifex.CommandLine.Processes.ProcessExecutionOptions.DefaultDrainGracePeriod -> System.TimeSpan
+static readonly RunicArtifex.CommandLine.Processes.ProcessExecutionOptions.MaximumDrainGracePeriod -> System.TimeSpan
+static RunicArtifex.CommandLine.Processes.ExecutablePolicyDecision.Allow() -> RunicArtifex.CommandLine.Processes.ExecutablePolicyDecision!
+static RunicArtifex.CommandLine.Processes.ExecutablePolicyDecision.Reject(string! code, string! message) -> RunicArtifex.CommandLine.Processes.ExecutablePolicyDecision!
+const RunicArtifex.CommandLine.Processes.ProcessStandardInput.DefaultInputLimitBytes = 1048576 -> int
+RunicArtifex.CommandLine.Processes.ProcessExecutionOptions.InheritEnvironment.get -> bool
+RunicArtifex.CommandLine.Processes.ProcessExecutionOptions.InheritEnvironment.init -> void
+RunicArtifex.CommandLine.Processes.ProcessExecutionOptions.StandardInput.get -> RunicArtifex.CommandLine.Processes.ProcessStandardInput!
+RunicArtifex.CommandLine.Processes.ProcessExecutionOptions.StandardInput.init -> void
+RunicArtifex.CommandLine.Processes.ProcessStandardInput
+RunicArtifex.CommandLine.Processes.ProcessStandardInput.ByteCount.get -> int
+RunicArtifex.CommandLine.Processes.ProcessStandardInput.Mode.get -> RunicArtifex.CommandLine.Processes.ProcessStandardInputMode
+RunicArtifex.CommandLine.Processes.ProcessStandardInputMode
+RunicArtifex.CommandLine.Processes.ProcessStandardInputMode.BoundedBytes = 2 -> RunicArtifex.CommandLine.Processes.ProcessStandardInputMode
+RunicArtifex.CommandLine.Processes.ProcessStandardInputMode.Closed = 1 -> RunicArtifex.CommandLine.Processes.ProcessStandardInputMode
+RunicArtifex.CommandLine.Processes.ProcessStandardInputMode.Inherit = 0 -> RunicArtifex.CommandLine.Processes.ProcessStandardInputMode
+static RunicArtifex.CommandLine.Processes.ProcessStandardInput.Closed.get -> RunicArtifex.CommandLine.Processes.ProcessStandardInput!
+static RunicArtifex.CommandLine.Processes.ProcessStandardInput.FromBytes(System.ReadOnlyMemory<byte> bytes, int limitBytes = 1048576) -> RunicArtifex.CommandLine.Processes.ProcessStandardInput!
+static RunicArtifex.CommandLine.Processes.ProcessStandardInput.Inherit.get -> RunicArtifex.CommandLine.Processes.ProcessStandardInput!
+const RunicArtifex.CommandLine.Processes.ProcessFaultCodes.OutputHandlerFailed = "RAXCLI6009" -> string!
+const RunicArtifex.CommandLine.Processes.ProcessFaultCodes.OutputIncomplete = "RAXCLI6011" -> string!
+const RunicArtifex.CommandLine.Processes.ProcessFaultCodes.TimedOut = "RAXCLI6010" -> string!
+RunicArtifex.CommandLine.Processes.IProcessObserver.OnStarted(RunicArtifex.CommandLine.Processes.ProcessIdentity! process, System.DateTimeOffset startedAt) -> void
+RunicArtifex.CommandLine.Processes.IProcessOutputHandler
+RunicArtifex.CommandLine.Processes.IProcessOutputHandler.OnChunkAsync(RunicArtifex.CommandLine.Processes.ProcessOutputChunk chunk, System.Threading.CancellationToken cancellationToken) -> System.Threading.Tasks.ValueTask
+RunicArtifex.CommandLine.Processes.IProcessOutputHandler.OnLineAsync(RunicArtifex.CommandLine.Processes.ProcessOutputLine line, System.Threading.CancellationToken cancellationToken) -> System.Threading.Tasks.ValueTask
+RunicArtifex.CommandLine.Processes.ProcessException
+RunicArtifex.CommandLine.Processes.ProcessException.Fault.get -> RunicArtifex.CommandLine.CommandFault!
+RunicArtifex.CommandLine.Processes.ProcessException.ProcessException(RunicArtifex.CommandLine.Processes.ProcessResult! result, RunicArtifex.CommandLine.CommandFault! fault) -> void
+RunicArtifex.CommandLine.Processes.ProcessException.Result.get -> RunicArtifex.CommandLine.Processes.ProcessResult!
+RunicArtifex.CommandLine.Processes.ProcessExecutionOptions.DetachFromTerminal.get -> bool
+RunicArtifex.CommandLine.Processes.ProcessExecutionOptions.DetachFromTerminal.init -> void
+RunicArtifex.CommandLine.Processes.ProcessIdentity
+RunicArtifex.CommandLine.Processes.ProcessIdentity.ProcessGroupId.get -> int?
+RunicArtifex.CommandLine.Processes.ProcessIdentity.ProcessId.get -> int
+RunicArtifex.CommandLine.Processes.ProcessOutputChannel
+RunicArtifex.CommandLine.Processes.ProcessOutputChannel.StandardError = 1 -> RunicArtifex.CommandLine.Processes.ProcessOutputChannel
+RunicArtifex.CommandLine.Processes.ProcessOutputChannel.StandardOutput = 0 -> RunicArtifex.CommandLine.Processes.ProcessOutputChannel
+RunicArtifex.CommandLine.Processes.ProcessOutputChunk
+RunicArtifex.CommandLine.Processes.ProcessOutputChunk.Bytes.get -> System.ReadOnlyMemory<byte>
+RunicArtifex.CommandLine.Processes.ProcessOutputChunk.Channel.get -> RunicArtifex.CommandLine.Processes.ProcessOutputChannel
+RunicArtifex.CommandLine.Processes.ProcessOutputChunk.ProcessOutputChunk(RunicArtifex.CommandLine.Processes.ProcessOutputChannel channel, System.ReadOnlyMemory<byte> bytes) -> void
+RunicArtifex.CommandLine.Processes.ProcessOutputChunk.ProcessOutputChunk() -> void
+RunicArtifex.CommandLine.Processes.ProcessOutputLine
+RunicArtifex.CommandLine.Processes.ProcessOutputLine.Channel.get -> RunicArtifex.CommandLine.Processes.ProcessOutputChannel
+RunicArtifex.CommandLine.Processes.ProcessOutputLine.ProcessOutputLine(RunicArtifex.CommandLine.Processes.ProcessOutputChannel channel, string! text) -> void
+RunicArtifex.CommandLine.Processes.ProcessOutputLine.ProcessOutputLine() -> void
+RunicArtifex.CommandLine.Processes.ProcessOutputLine.Text.get -> string!
+RunicArtifex.CommandLine.Processes.ProcessResult.EnsureCompleted(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> RunicArtifex.CommandLine.Processes.ProcessResult!
+static RunicArtifex.CommandLine.Processes.ProcessExecutionOptions.NonInteractive.get -> RunicArtifex.CommandLine.Processes.ProcessExecutionOptions!
+RunicArtifex.CommandLine.Processes.ProcessOutput.ProcessOutput(string! text, long? observedByteCount = null, bool isTruncated = false, bool drainTimedOut = false) -> void
+RunicArtifex.CommandLine.Processes.ProcessOutputLine.IsPartial.get -> bool
+RunicArtifex.CommandLine.Processes.ProcessOutputLine.ProcessOutputLine(RunicArtifex.CommandLine.Processes.ProcessOutputChannel channel, string! text, bool isPartial) -> void
+RunicArtifex.CommandLine.Processes.ProcessOutputStreamHandler
+RunicArtifex.CommandLine.Processes.ProcessOutputStreamHandler.OnChunkAsync(RunicArtifex.CommandLine.Processes.ProcessOutputChunk chunk, System.Threading.CancellationToken cancellationToken) -> System.Threading.Tasks.ValueTask
+RunicArtifex.CommandLine.Processes.ProcessOutputStreamHandler.OnLineAsync(RunicArtifex.CommandLine.Processes.ProcessOutputLine line, System.Threading.CancellationToken cancellationToken) -> System.Threading.Tasks.ValueTask
+RunicArtifex.CommandLine.Processes.ProcessOutputStreamHandler.ProcessOutputStreamHandler(RunicArtifex.CommandLine.Processes.ProcessOutputChannel channel, System.IO.Stream! stream, RunicArtifex.CommandLine.Processes.IProcessOutputHandler? next = null) -> void
+static RunicArtifex.CommandLine.Processes.ProcessResult.Cancelled(RunicArtifex.CommandLine.Processes.ProcessOutput? standardOutput = null, RunicArtifex.CommandLine.Processes.ProcessOutput? standardError = null, System.DateTimeOffset startedAt = default(System.DateTimeOffset), System.TimeSpan duration = default(System.TimeSpan)) -> RunicArtifex.CommandLine.Processes.ProcessResult!
+static RunicArtifex.CommandLine.Processes.ProcessResult.ExecutionFailed(RunicArtifex.CommandLine.CommandFault? fault = null, RunicArtifex.CommandLine.Processes.ProcessOutput? standardOutput = null, RunicArtifex.CommandLine.Processes.ProcessOutput? standardError = null, System.DateTimeOffset startedAt = default(System.DateTimeOffset), System.TimeSpan duration = default(System.TimeSpan)) -> RunicArtifex.CommandLine.Processes.ProcessResult!
+static RunicArtifex.CommandLine.Processes.ProcessResult.Exited(int exitCode, RunicArtifex.CommandLine.Processes.ProcessOutput? standardOutput = null, RunicArtifex.CommandLine.Processes.ProcessOutput? standardError = null, System.DateTimeOffset startedAt = default(System.DateTimeOffset), System.TimeSpan duration = default(System.TimeSpan)) -> RunicArtifex.CommandLine.Processes.ProcessResult!
+static RunicArtifex.CommandLine.Processes.ProcessResult.Rejected(RunicArtifex.CommandLine.CommandFault? fault = null, System.DateTimeOffset startedAt = default(System.DateTimeOffset), System.TimeSpan duration = default(System.TimeSpan)) -> RunicArtifex.CommandLine.Processes.ProcessResult!
+static RunicArtifex.CommandLine.Processes.ProcessResult.StartFailed(RunicArtifex.CommandLine.Processes.ProcessStartFailureCategory category, System.DateTimeOffset startedAt = default(System.DateTimeOffset), System.TimeSpan duration = default(System.TimeSpan)) -> RunicArtifex.CommandLine.Processes.ProcessResult!
+static RunicArtifex.CommandLine.Processes.ProcessResult.TimedOut(RunicArtifex.CommandLine.Processes.ProcessOutput? standardOutput = null, RunicArtifex.CommandLine.Processes.ProcessOutput? standardError = null, System.DateTimeOffset startedAt = default(System.DateTimeOffset), System.TimeSpan duration = default(System.TimeSpan)) -> RunicArtifex.CommandLine.Processes.ProcessResult!
+RunicArtifex.CommandLine.Processes.IProcessRunner.RunAsync(RunicArtifex.CommandLine.Processes.ProcessRequest! request, RunicArtifex.CommandLine.Processes.IProcessOutputHandler? outputHandler = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<RunicArtifex.CommandLine.Processes.ProcessResult!>
+RunicArtifex.CommandLine.Processes.ProcessRunner.RunAsync(RunicArtifex.CommandLine.Processes.ProcessRequest! request, RunicArtifex.CommandLine.Processes.IProcessOutputHandler? outputHandler = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<RunicArtifex.CommandLine.Processes.ProcessResult!>
+RunicArtifex.CommandLine.Processes.ProcessStartFailureCategory.AccessDenied = 2 -> RunicArtifex.CommandLine.Processes.ProcessStartFailureCategory
+RunicArtifex.CommandLine.Processes.ProcessStartFailureCategory.InvalidRequest = 3 -> RunicArtifex.CommandLine.Processes.ProcessStartFailureCategory
+RunicArtifex.CommandLine.Processes.ProcessStartFailureCategory.NotFound = 1 -> RunicArtifex.CommandLine.Processes.ProcessStartFailureCategory
+RunicArtifex.CommandLine.Processes.ProcessStartFailureCategory.Other = 0 -> RunicArtifex.CommandLine.Processes.ProcessStartFailureCategory
+RunicArtifex.CommandLine.Processes.ProcessStartFailureCategory.Unsupported = 4 -> RunicArtifex.CommandLine.Processes.ProcessStartFailureCategory
+static RunicArtifex.CommandLine.Processes.ProcessExecutionOptions.MaximumOutputLimitBytes.get -> int
+static RunicArtifex.CommandLine.Processes.ProcessStandardInput.MaximumInputLimitBytes.get -> int
+RunicArtifex.CommandLine.Processes.ProcessOutput.Bytes.get -> System.ReadOnlyMemory<byte>
+RunicArtifex.CommandLine.Processes.ProcessRunnerExtensions
+static RunicArtifex.CommandLine.Processes.ProcessOutput.FromBytes(System.ReadOnlySpan<byte> bytes, System.Text.Encoding? encoding = null, long? observedByteCount = null, bool isTruncated = false, bool drainTimedOut = false) -> RunicArtifex.CommandLine.Processes.ProcessOutput!
+static RunicArtifex.CommandLine.Processes.ProcessRunnerExtensions.RunAsync(this RunicArtifex.CommandLine.Processes.IProcessRunner! runner, RunicArtifex.CommandLine.Processes.ProcessRequest! request, System.Threading.CancellationToken cancellationToken) -> System.Threading.Tasks.ValueTask<RunicArtifex.CommandLine.Processes.ProcessResult!>
+RunicArtifex.CommandLine.Processes.ProcessTextKeys
+const RunicArtifex.CommandLine.Processes.ProcessTextKeys.BatchFileArgumentRejected = "faults.RAXCLI6008" -> string!
+const RunicArtifex.CommandLine.Processes.ProcessTextKeys.BatchFileRejected = "faults.RAXCLI6007" -> string!
+const RunicArtifex.CommandLine.Processes.ProcessTextKeys.ExecutableRejected = "faults.RAXCLI6001" -> string!
+const RunicArtifex.CommandLine.Processes.ProcessTextKeys.ExecutionFailed = "faults.RAXCLI6006" -> string!
+const RunicArtifex.CommandLine.Processes.ProcessTextKeys.InvalidPolicyDecision = "faults.RAXCLI6003" -> string!
+const RunicArtifex.CommandLine.Processes.ProcessTextKeys.OutputHandlerFailed = "faults.RAXCLI6009" -> string!
+const RunicArtifex.CommandLine.Processes.ProcessTextKeys.OutputIncomplete = "faults.RAXCLI6011" -> string!
+const RunicArtifex.CommandLine.Processes.ProcessTextKeys.PolicyEvaluationFailed = "faults.RAXCLI6004" -> string!
+const RunicArtifex.CommandLine.Processes.ProcessTextKeys.StartFailed = "faults.RAXCLI6005" -> string!
+const RunicArtifex.CommandLine.Processes.ProcessTextKeys.TimedOut = "faults.RAXCLI6010" -> string!
+const RunicArtifex.CommandLine.Processes.ProcessTextKeys.WorkingDirectoryRejected = "faults.RAXCLI6002" -> string!
+static RunicArtifex.CommandLine.Processes.ProcessTextKeys.All.get -> System.Collections.Generic.IReadOnlyList<RunicArtifex.CommandLine.CommandTextKey!>!

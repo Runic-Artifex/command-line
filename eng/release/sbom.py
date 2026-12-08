@@ -37,7 +37,7 @@ from pathlib import Path
 from urllib.parse import quote
 
 MAX_ENTRY = 16 * 1024 * 1024  # largest metadata entry read from an archive
-TOOL = 'runic-release-sbom'
+TOOL = 'rax-release-sbom'
 TOOL_VERSION = '1'
 EXACT = re.compile(r'^\d+\.\d+\.\d+(-[0-9A-Za-z.-]+)?(\+[0-9A-Za-z.-]+)?$')
 

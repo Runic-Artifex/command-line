@@ -1,7 +1,7 @@
 using System.Windows;
-using Runic.CommandLine.Examples.ReportApp;
+using RunicArtifex.CommandLine.Examples.ReportApp;
 
-namespace Runic.CommandLine.Examples.ReportApp.Wpf;
+namespace RunicArtifex.CommandLine.Examples.ReportApp.Wpf;
 
 /// <summary>The existing WPF application. It builds its services with the same helper the CLI uses.</summary>
 public sealed class App : Application
