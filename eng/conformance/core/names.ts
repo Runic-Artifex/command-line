@@ -1,6 +1,6 @@
-// The protocol and format names the stack writes and accepts, in one place (D079.27: `rax.*` becomes `rax.*` in
+// The protocol and format names the stack writes and accepts, in one place (D079.27: `runic.*` becomes `rax.*` in
 // the rename minor). The driver writes the `write` names and reads both spellings, so one switch moves it.
-export const PREFIX = (process.env.RAX_CONFORMANCE_PREFIX ?? "rax") as "rax" | "rax";
+export const PREFIX = (process.env.RAX_CONFORMANCE_PREFIX ?? "rax") as "rax" | "runic";
 
 export const names = {
   adapterProtocol: `${PREFIX}.conformance-adapter/1`,
@@ -9,9 +9,9 @@ export const names = {
   cases: `${PREFIX}.conformance-cases/1`,
 };
 
-// A format name of either spelling: "rax.views.scenario/1" and "rax.views.scenario/1" are the same format.
+// A format name of either spelling: "runic.views.scenario/1" and "rax.views.scenario/1" are the same format.
 export function sameFormat(actual: string | undefined, local: string): boolean {
   if (!actual) return false;
-  const strip = (name: string) => name.replace(/^(rax|rax)\./, "");
+  const strip = (name: string) => name.replace(/^(runic|rax)\./, "");
   return strip(actual) === strip(local);
 }
