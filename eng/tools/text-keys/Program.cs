@@ -33,7 +33,7 @@ using (var json = new Utf8JsonWriter(buffer, new JsonWriterOptions { Indented = 
     json.WriteString("version", args[2]);
     json.WriteString("catalog", "rax-command-line");
     // Relative to this file: the catalog project and its sources sit next to it in the package.
-    json.WriteString("catalogProject", "runic.json");
+    json.WriteString("catalogProject", "rax.json");
     json.WriteStartArray("keys");
     foreach (object item in all)
     {
