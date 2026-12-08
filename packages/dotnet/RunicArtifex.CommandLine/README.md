@@ -1069,8 +1069,9 @@ remain unchanged. The existing sanitizers still apply to resolved text.
 
 ### German framework text with Runic Translations
 
-The [`Runic.Translations.CommandLine`](https://www.nuget.org/packages/Runic.Translations.CommandLine)
-package translates every framework key with Runic Translations, with English
+The [`RunicArtifex.Translations.CommandLine`](https://www.nuget.org/packages/RunicArtifex.Translations.CommandLine)
+package (from Runic Translations 0.17.0, for RunicArtifex.CommandLine 0.16.0; see
+the version table below) translates every framework key with Runic Translations, with English
 and German text and no key mapping. The catalog covers all framework text of
 the Command Line packages: help and its headings (also as
 `RunicArtifex.CommandLine.Spectre` styles them), usage errors and their hint lines,
@@ -1108,14 +1109,18 @@ The resolver constructors that take an `ITranslationSnapshot` or an
 overlays, so a build-time override of `rax-command-line` is ignored there.
 
 **Versions.** Each RunicArtifex.CommandLine minor release has one
-Runic.Translations.CommandLine release line that covers all its keys and
+RunicArtifex.Translations.CommandLine release line that covers all its keys and
 patches. The adapter carries the Runic Translations version, depends on
-RunicArtifex.CommandLine up to the next minor, and is released in the same release
-train, right after the Command Line release. Use the pair from this table; a
+RunicArtifex.CommandLine up to the next minor, and is released right after the
+Command Line release. Use the pair from this table; a
 mismatched pair fails restore with `NU1608` or shows English for newer keys.
+The rows from 0.15.x down are releases under the former package IDs, which
+0.16.0 and Translations 0.17.0 replaced; those adapters reference the former
+Command Line package and do not work with RunicArtifex.CommandLine (`RAXCLI7001`).
 
-| RunicArtifex.CommandLine | Runic.Translations.CommandLine |
+| RunicArtifex.CommandLine | Translations adapter |
 | --- | --- |
+| 0.16.x | RunicArtifex.Translations.CommandLine 0.17.x (RunicArtifex.CommandLine `[0.16.0, 0.17.0-0.0)`) |
 | 0.15.x | 0.16.x (RunicArtifex.CommandLine `[0.15.0, 0.16.0-0.0)`) |
 | 0.14.x | 0.15.x (RunicArtifex.CommandLine `[0.14.0, 0.15.0-0.0)`) |
 | 0.13.x | 0.11.x to 0.14.x (RunicArtifex.CommandLine `[0.13.0, 0.14.0-0.0)`) |

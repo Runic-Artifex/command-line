@@ -285,7 +285,9 @@ same policy. For Command Line:
   member names anywhere (0.23 release train); 0.15.0 decides the global option,
   fallback and choice rules as catalog errors, lists `--version` only in root
   help and specifies the library for other implementations (0.24 release
-  train); then
+  train); 0.16.0 renames the packages, namespaces, diagnostic codes, protocol
+  names and environment variables to Runic Artifex (D079), with no other API
+  change; then
   `1.0.0-rc.N` takes fixes only, and 1.0.0 follows the last release candidate.
 - Command Line depends on no other Runic SDK and ships first in the 1.0 release
   train, before Runic Translations and Runic SDK. After 1.0 it releases minors
