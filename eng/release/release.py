@@ -25,11 +25,9 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import sbom  # noqa: E402
 
-# The repository the workflows run in: the GitHub API, gh and the release inventory use it.
+# The repository the workflows run in and the packages' RepositoryUrl (Directory.Build.props): the GitHub API, gh and
+# the release inventory use it.
 REPOSITORY = 'Runic-Artifex/command-line'
-# The packages' RepositoryUrl (Directory.Build.props) keeps the name from before the repository rename until the
-# rename commits (rename plan §6.5, R1); a package may name either.
-PACKAGE_REPOSITORIES = (REPOSITORY, 'Runic-Artifex/command-line')
 CI_WORKFLOW = '.github/workflows/ci.yml'
 ARTIFACT = 'command-line-packages'
 PACKAGES = ['RunicArtifex.CommandLine', 'RunicArtifex.CommandLine.Processes', 'RunicArtifex.CommandLine.Spectre', 'RunicArtifex.CommandLine.Testing']
@@ -164,7 +162,7 @@ def scan(directory, version, commit):
         meta = nuspec(path)
         if meta['id'] != name or meta['version'] != expected:
             raise ReleaseError(f"{path.name} declares {meta['id']} {meta['version']}")
-        if (meta['repository'] or '').rstrip('/').removesuffix('.git') not in [f'https://github.com/{name}' for name in PACKAGE_REPOSITORIES]:
+        if (meta['repository'] or '').rstrip('/').removesuffix('.git') != f'https://github.com/{REPOSITORY}':
             raise ReleaseError(f"{path.name} names repository {meta['repository']}")
         if meta['commit'] != commit:
             raise ReleaseError(f"{path.name} was packed from {meta['commit']}, not {commit}")

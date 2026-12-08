@@ -123,11 +123,6 @@ class CandidatePackages(unittest.TestCase):
             with self.assertRaisesRegex(release.ReleaseError, 'differ from the candidate'):
                 release.verify(directory, manifest, SHA, '1.2.3-preview.1+build.4', '42')
 
-    def test_accepts_the_repository_url_from_before_the_rename(self):
-        with tempfile.TemporaryDirectory() as directory:
-            self.pack(directory, url='https://github.com/Runic-Artifex/command-line.git')
-            self.assertEqual(release.prepare(directory, '1.2.3-preview.1', SHA, '42')['repository'], 'Runic-Artifex/command-line')
-
     def test_accepts_a_plain_version(self):
         # Releases are plain 0.y.z until 1.0 (and x.y.z after it); a preview of the same version is another set.
         with tempfile.TemporaryDirectory() as directory:
