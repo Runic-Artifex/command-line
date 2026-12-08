@@ -81,3 +81,11 @@ RAXCLI9045 | RunicArtifex.CommandLine | Warning | Option spelled like the defaul
 Rule ID | Category | Severity | Notes
 --------|----------|----------|-------
 RAXCLI9046 | RunicArtifex.CommandLine | Error | Invalid output selector
+
+## Release 0.15.0
+
+### New Rules
+
+Rule ID | Category | Severity | Notes
+--------|----------|----------|-------
+RAXCLI9047 | RunicArtifex.CommandLine | Error | Choices on a flag

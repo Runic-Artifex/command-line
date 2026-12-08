@@ -10,13 +10,13 @@ Use .NET 10. Create a console project and install the core package, which includ
 the source generator. This method-first example is maintained in
 [`hello-world/Program.cs`](examples/command-line/hello-world/Program.cs).
 
-Install the latest published release, `0.14.0`, from NuGet. No source
+Install the latest published release, `0.16.0`, from NuGet. No source
 checkout or project references are needed.
 
 ```sh
 dotnet new console --framework net10.0 --name HelloCli
 cd HelloCli
-dotnet add package RunicArtifex.CommandLine --version 0.14.0
+dotnet add package RunicArtifex.CommandLine --version 0.16.0
 ```
 
 From 0.8.0, versions are plain `0.y.z` until 1.0 and install
@@ -131,13 +131,12 @@ vulnerabilities as described in [SECURITY.md](SECURITY.md).
 
 The four NuGet package identities release together, independently from the
 Runic SDK. See [the release guide](eng/release/README.md). The latest published
-release is `0.15.0`, part of the 0.24 release train with Runic Translations
-0.16.0 and Runic SDK 0.24.0, and the last under the former package IDs; see its
-[upgrade notes](eng/release/notes/0.15.0.md).
-The next release is `0.16.0` (its [upgrade notes](eng/release/notes/0.16.0.md)),
-the Runic Artifex rename: the first release under the `RunicArtifex.CommandLine*`
-package IDs, with no other API change. It is an ordinary release, not part of a
-train; Runic Translations 0.17.0 and Runic SDK 0.25.0 follow it.
+release is `0.16.0`, the Runic Artifex rename: the first release under the
+`RunicArtifex.CommandLine*` package IDs, with no other API change. It is an
+ordinary release, not part of a train; Runic Translations 0.17.0 and Runic SDK
+0.25.0 follow it. See its [upgrade notes](eng/release/notes/0.16.0.md); 0.15.0
+was the last release under the former `Runic.CommandLine*` IDs. <!-- rax-rename: keep -->
+The next release is `0.17.0` (its [upgrade notes](eng/release/notes/0.17.0.md)).
 The `1.0.0-rc.N` release candidates follow once a pull request schedules them;
 they take only fixes, and 1.0.0 follows the last one. Until 1.0 releases use plain
 `0.y.z` versions, where a new minor may break and a patch only fixes or adds, and
