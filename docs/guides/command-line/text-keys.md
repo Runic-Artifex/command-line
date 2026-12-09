@@ -7,7 +7,7 @@ null for a key it does not translate. This page lists every framework key; the
 same list is available in code as `CommandTextKeys.All`, and each key has a
 constant such as `CommandTextKeys.HelpUsage`.
 
-For Runic Translations, the `Runic.Translations.CommandLine` package supplies a
+For Runic Artifex Translations, the `RunicArtifex.Translations.CommandLine` package supplies a
 ready-made resolver with English and German text for every key below, so you
 do not map keys by hand. That text lives in this repository, next to the key
 list; see [Built-in catalog](#built-in-catalog).
@@ -90,7 +90,7 @@ in [`packages/dotnet/RunicArtifex.CommandLine/translations`](../../../packages/d
   `CommandTextKeys.All`, and `ProcessTextKeys` in that package names them with
   constants and its own `All`. One catalog for every Command Line package keeps
   one catalog id, registration and override file for an application, and lets
-  `Runic.Translations.CommandLine` translate process faults without referencing
+  `RunicArtifex.Translations.CommandLine` translate process faults without referencing
   RunicArtifex.CommandLine.Processes. The two packages are released together in the
   same version, so the text cannot drift from the package that raises it.
 - German uses the formal *Sie*, *Verzeichnis* for directories, and ASCII quotes
@@ -100,17 +100,15 @@ in [`packages/dotnet/RunicArtifex.CommandLine/translations`](../../../packages/d
   writes from `CommandTextKeys.All`: each key, its argument names in order, and
   its message name. Nothing under
   `translations/` flows into a consuming project, and RunicArtifex.CommandLine does
-  not reference Runic Translations. `Runic.Translations.CommandLine` compiles
+  not reference Translations. `RunicArtifex.Translations.CommandLine` compiles
   the catalog from the RunicArtifex.CommandLine package it depends on, so its text
   always belongs to that Command Line release.
 - `tests/dotnet/RunicArtifex.CommandLine.TextCatalog.Tests` compiles the catalog with
-  Runic.Translations.Build and fails when a key has no `en` or `de` message, a
+  RunicArtifex.Translations.Build and fails when a key has no `en` or `de` message, a
   message declares or uses an input that is not one of its key's arguments, a
   message has no key, `en` differs from the framework's English (including the
   process fault messages), or German output still shows an English framework
-  sentence. In 0.16 the suite is out of the solution and `eng/test.sh` until it
-  moves to Translations 0.17: it compiles the catalog, which 0.16 ships in the
-  renamed format, with the released Runic.Translations.Build.
+  sentence.
 
 ### Adding or changing a key
 
@@ -130,10 +128,10 @@ fails when a `ProcessFaultCodes` code lacks either.
 
 Keys and their arguments are API. A changed meaning gets a new key. Keys are
 added in minor releases only, never in patches, so the
-`Runic.Translations.CommandLine` release for a minor covers all its patches. A
+`RunicArtifex.Translations.CommandLine` release for a minor covers all its patches. A
 removed key is named in the release notes and listed under
 [Removed keys](#removed-keys), because an application's build-time override of
-it then fails with `RTR0103`.
+it then fails with `RAXTR0103`.
 
 ## Keys
 

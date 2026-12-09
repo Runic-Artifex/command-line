@@ -2,7 +2,7 @@ using System.Globalization;
 using LocalizedCli.Translations;
 using RunicArtifex.CommandLine;
 using RunicArtifex.CommandLine.Generated;
-using Runic.Translations;
+using RunicArtifex.Translations;
 
 CultureInfo culture = CultureInfo.GetCultureInfo(Environment.GetEnvironmentVariable("RCLI_EXAMPLE_CULTURE") ?? "en");
 var provider = CliTextCatalog.CreateProvider();
@@ -23,9 +23,10 @@ internal static class Commands
 
 internal sealed class SnapshotTextResolver(ITranslationSnapshot snapshot) : ICommandTextResolver
 {
-    // Runic.Translations.CommandLine replaces this mapping with TranslationCommandTextResolver once it is published;
-    // see https://github.com/Runic-Artifex/translations/tree/main/examples/command-line/localized.
-    // Until then, explicit generated keys keep catalog ordinals owned by Translations and CLI tokens owned by the CLI.
+    // RunicArtifex.Translations.CommandLine replaces this mapping with TranslationCommandTextResolver for a released
+    // Command Line minor; see https://github.com/Runic-Artifex/translations/tree/main/examples/command-line/localized.
+    // This example builds against the Command Line sources, so explicit generated keys keep catalog ordinals owned by
+    // Translations and CLI tokens owned by the CLI.
     private static readonly Dictionary<string, TranslationKey> Keys = new Dictionary<string, TranslationKey>(StringComparer.Ordinal)
     {
         ["commands.greet"] = CliTextKeys.r_636f6d6d616e6473_r_6772656574,

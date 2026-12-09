@@ -10,8 +10,8 @@
   <ItemGroup>
     <ProjectReference Include="../../../packages/dotnet/RunicArtifex.CommandLine/RunicArtifex.CommandLine.csproj" />
     <ProjectReference Include="../../../packages/dotnet/RunicArtifex.CommandLine.Generators/RunicArtifex.CommandLine.Generators.csproj" OutputItemType="Analyzer" ReferenceOutputAssembly="false" />
-    <PackageReference Include="Runic.Translations" />
-    <PackageReference Include="Runic.Translations.Build" PrivateAssets="all" />
+    <PackageReference Include="RunicArtifex.Translations" />
+    <PackageReference Include="RunicArtifex.Translations.Build" PrivateAssets="all" />
   </ItemGroup>
   <Import Project="../../../eng/build/command-line.targets" />
 </Project>
