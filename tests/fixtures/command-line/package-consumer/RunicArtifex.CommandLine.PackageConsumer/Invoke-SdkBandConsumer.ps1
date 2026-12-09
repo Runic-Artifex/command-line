@@ -1,5 +1,5 @@
 # Builds and runs the package consumer (Consumer.csproj.in, Program.cs.in) of the candidate packages on one .NET SDK,
-# by default 10.0.115: the 10.0.1xx band, whose compiler is Roslyn 5.0, the oldest Runic supports (D088.6). The
+# by default 10.0.115: the 10.0.1xx band, whose compiler is Roslyn 5.0, the oldest Runic Artifex supports (D088.6). The
 # generator in RunicArtifex.CommandLine must load there (no CS8032 or CS9057) and produce the catalog the consumer runs, and a
 # compiler older than the generator's Roslyn must stop the build with RAXCLI7004 instead of skipping the generator.
 #
@@ -44,7 +44,7 @@ $feed = (Resolve-Path -LiteralPath $PackageDirectory).Path
 foreach ($package in @('RunicArtifex.CommandLine', 'RunicArtifex.CommandLine.Processes', 'RunicArtifex.CommandLine.Spectre')) {
     $candidate = Join-Path $feed "$package.$PackageVersion.nupkg"
     if (-not (Test-Path -LiteralPath $candidate -PathType Leaf)) {
-        throw "Candidate package is missing: $candidate. Pack first (eng/pack.sh); this check never packs or substitutes a published Runic package."
+        throw "Candidate package is missing: $candidate. Pack first (eng/pack.sh); this check never packs or substitutes a published Runic Artifex package."
     }
 }
 
@@ -127,7 +127,7 @@ try {
     # are off so that no compiler server of this SDK outlives the run.
     $build = Invoke-Consumer @('build', $consumerProject, '--configuration', $Configuration, '--disable-build-servers')
     foreach ($code in @('CS8032', 'CS9057')) {
-        if ($build.Output.Contains($code)) { throw "SDK $Sdk reported $code`: the Runic Command Line generator did not load." }
+        if ($build.Output.Contains($code)) { throw "SDK $Sdk reported $code`: the Runic Artifex Command Line generator did not load." }
     }
     if ($build.ExitCode -ne 0) { throw "The consumer did not build on SDK $Sdk (exit code $($build.ExitCode))." }
     $run = Invoke-Consumer @('run', '--project', $consumerProject, '--configuration', $Configuration, '--no-build')

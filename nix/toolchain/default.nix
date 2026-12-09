@@ -15,7 +15,7 @@ let
     pkg: expected: label:
     assert lib.assertMsg (
       pkg.version == expected
-    ) "The Runic Command Line toolchain provides ${label} ${pkg.version}, but the repository pins ${expected}";
+    ) "The Runic Artifex Command Line toolchain provides ${label} ${pkg.version}, but the repository pins ${expected}";
     pkg;
   untilNixpkgsHas =
     nixpkgsPkg: expected: label:

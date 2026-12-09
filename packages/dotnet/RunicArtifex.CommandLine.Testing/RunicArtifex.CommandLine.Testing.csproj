@@ -6,7 +6,7 @@
     <AssemblyName>RunicArtifex.CommandLine.Testing</AssemblyName>
     <RootNamespace>RunicArtifex.CommandLine.Testing</RootNamespace>
     <PackageId>RunicArtifex.CommandLine.Testing</PackageId>
-    <Description>Deterministic test helpers for Runic Command Line applications.</Description>
+    <Description>Deterministic test helpers for Runic Artifex Command Line applications.</Description>
     <PackageReadmeFile>README.md</PackageReadmeFile>
     <IsPackable>true</IsPackable>
   </PropertyGroup>

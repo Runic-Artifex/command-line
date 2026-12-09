@@ -73,7 +73,7 @@ public enum CommandExitCategory
 /// <item><term>130</term><description><see cref="CommandExitCategory.Cancelled"/>: Ctrl+C, SIGTERM, SIGQUIT or the caller's token cancelled the invocation, or the user cancelled a prompt.</description></item>
 /// <item><term>130, 131, 143</term><description>Not a category: a repeated termination signal while the invocation still runs exits at once with 128 plus the signal number.</description></item>
 /// </list>
-/// These are the codes every Runic tool reports: the dotnet CLI's 1 for failures, 2 for usage, and the shell's 130
+/// These are the codes every Runic Artifex tool reports: the dotnet CLI's 1 for failures, 2 for usage, and the shell's 130
 /// for an interrupted command. The categories stay distinct in <see cref="CommandExitCategory"/>, the fault code
 /// and observers. Handlers select a category with <see cref="CommandOutcome"/>; an <see cref="IExitCodePolicy"/>
 /// may give categories distinct codes, but zero always means success. One outcome can exit with its own documented

@@ -1,7 +1,7 @@
 # Adding a CLI to a WPF application
 
 A WPF application on .NET 10 or later can gain a command line without adopting
-anything else from Runic and without touching its windows or view models. Only
+anything else from Runic Artifex and without touching its windows or view models. Only
 `RunicArtifex.CommandLine` (plus its source generator) is needed, and only in the command
 layer. The maintained, compiled example is
 [`examples/command-line/wpf`](../../../examples/command-line/wpf). It is not an
@@ -10,7 +10,7 @@ MVVM template; the view model is just enough to show a service call from the UI.
 ## The shape
 
 ```text
-ReportApp.Core      existing application services (IReportService) and ReportComposition; no Runic, no UI
+ReportApp.Core      existing application services (IReportService) and ReportComposition; no Runic Artifex, no UI
 ReportApp.Commands  [Command] handlers + CommandApp factory + launch classifier (RunicArtifex.CommandLine)
 ReportApp.Cli       console executable "reportcli": a one-line Main (net10.0, never loads WPF)
 ReportApp.Wpf       the WPF app (net10.0-windows); its ViewModel calls the same service
@@ -20,7 +20,7 @@ Tests               in-memory CLI tests (net10.0, run on every platform)
 The rule that keeps the UI untouched: **services are the seam**. Move use-case
 logic out of code-behind and view models into services (this is good WPF practice
 anyway), then let both the view model and the command handler call them. The
-view model in the example, `MainViewModel`, has no reference to Runic at all.
+view model in the example, `MainViewModel`, has no reference to Runic Artifex at all.
 
 ### What is shared, and what is not
 

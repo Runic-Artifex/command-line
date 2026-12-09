@@ -22,7 +22,7 @@ $feed = (Resolve-Path -LiteralPath $PackageDirectory).Path
 foreach ($package in @('RunicArtifex.CommandLine', 'RunicArtifex.CommandLine.Processes', 'RunicArtifex.CommandLine.Spectre', 'RunicArtifex.CommandLine.Testing')) {
     $candidate = Join-Path $feed "$package.$PackageVersion.nupkg"
     if (-not (Test-Path -LiteralPath $candidate -PathType Leaf)) {
-        throw "Candidate package is missing: $candidate. This check never packs or substitutes a published Runic package."
+        throw "Candidate package is missing: $candidate. This check never packs or substitutes a published Runic Artifex package."
     }
 }
 # Packed READMEs link to the candidate's release tag, never to a main branch
@@ -58,7 +58,7 @@ foreach ($package in @('RunicArtifex.CommandLine', 'RunicArtifex.CommandLine.Pro
     }
 }
 # RunicArtifex.CommandLine carries the rax-command-line catalog sources and text-keys.json as plain data under
-# translations/, for Runic.Translations.CommandLine; nothing there is contentFiles or build logic, so nothing flows
+# translations/, for RunicArtifex.Translations.CommandLine; nothing there is contentFiles or build logic, so nothing flows
 # into a consuming project. text-keys.json lists the keys of the documented key table, in its order. Its only build
 # logic is the old-name guards (D079.11) under buildTransitive/, which this consumer's build imports.
 $archive = [System.IO.Compression.ZipFile]::OpenRead((Join-Path $feed "RunicArtifex.CommandLine.$PackageVersion.nupkg"))

@@ -1,6 +1,6 @@
 # RunicArtifex.CommandLine.Spectre
 
-Optional Spectre.Console presentation for Runic Command Line. Core command declarations,
+Optional Spectre.Console presentation for Runic Artifex Command Line. Core command declarations,
 parsing and machine envelopes remain independent of Spectre.
 
 ```csharp
@@ -20,7 +20,7 @@ heading keys), so translated help such as `Aufruf:` and `Optionen:` is styled to
 Use `WriteAsync` for Spectre tables, trees and panels. Text is always treated as literal
 text, never markup. Redirected output and `NO_COLOR` disable ANSI automatically. Terminal width is detected automatically. Explicit
 width, color and Unicode overrides make tests deterministic. Byte output passes through
-unchanged, so JSON framing remains owned by Runic. Handlers should use their injected
+unchanged, so JSON framing remains owned by Command Line. Handlers should use their injected
 `ICommandConsole`; in JSON mode this console routes incidental output to stderr and disables
 reads.
 

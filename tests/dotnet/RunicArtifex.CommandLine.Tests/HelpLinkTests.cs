@@ -8,14 +8,14 @@ namespace RunicArtifex.CommandLine.Tests;
 // output keep, while messages, details and arguments stay redacted.
 internal sealed class HelpLinkTests
 {
-    private static readonly Uri FaultLink = new("https://docs.example.com/errors#ras1001");
-    private static readonly Uri DiagnosticLink = new("https://docs.example.com/errors#ras1002");
+    private static readonly Uri FaultLink = new("https://docs.example.com/errors#raxas1001");
+    private static readonly Uri DiagnosticLink = new("https://docs.example.com/errors#raxas1002");
     private static readonly string[] FaultProperties = ["code", "message", "details", "retryable", "helpUri"];
     private static readonly string[] DiagnosticProperties =
         ["code", "kind", "commandPath", "messageKey", "message", "phase", "severity", "tokenIndex", "arguments", "helpUri"];
 
     private static CommandFault Fault(string message = "The archive could not be read.") =>
-        new("RAS1001", message, new Dictionary<string, string> { ["archive"] = "assets" }) { HelpUri = FaultLink };
+        new("RAXAS1001", message, new Dictionary<string, string> { ["archive"] = "assets" }) { HelpUri = FaultLink };
 
     private static CommandDiagnostic Diagnostic(string message = "The archive index is missing.") =>
         new("RAXCLI8002", "index-missing", message, CommandDiagnosticPhase.Execution, CommandDiagnosticSeverity.Warning,
@@ -30,7 +30,7 @@ internal sealed class HelpLinkTests
     public ValueTask OnlyHttpsLinksAreAccepted()
     {
         AssertEx.Equal(FaultLink, Fault().HelpUri);
-        AssertEx.Equal(null, new CommandFault("RAS1001", "Failed.").HelpUri);
+        AssertEx.Equal(null, new CommandFault("RAXAS1001", "Failed.").HelpUri);
         AssertEx.Equal(DiagnosticLink, (Diagnostic() with { }).HelpUri);
         foreach (string invalid in new[]
         {
@@ -39,7 +39,7 @@ internal sealed class HelpLinkTests
         })
         {
             var uri = new Uri(invalid);
-            AssertEx.Throws<ArgumentException>(() => new CommandFault("RAS1001", "Failed.") { HelpUri = uri });
+            AssertEx.Throws<ArgumentException>(() => new CommandFault("RAXAS1001", "Failed.") { HelpUri = uri });
             AssertEx.Throws<ArgumentException>(() => Diagnostic() with { HelpUri = uri });
         }
 
@@ -67,7 +67,7 @@ internal sealed class HelpLinkTests
     [Test, DisplayName("help-links/json-omits-absent-links")]
     public ValueTask JsonOmitsAbsentLinks()
     {
-        byte[] frame = FailureFrame(new CommandFault("RAS1001", "Failed."),
+        byte[] frame = FailureFrame(new CommandFault("RAXAS1001", "Failed."),
             new CommandDiagnostic("RAXCLI8002", "index-missing", "Missing.", CommandDiagnosticPhase.Execution, CommandDiagnosticSeverity.Warning));
         AssertEx.True(!Encoding.UTF8.GetString(frame).Contains("helpUri", StringComparison.Ordinal), "An absent help link was written.");
         return ValueTask.CompletedTask;
@@ -107,7 +107,7 @@ internal sealed class HelpLinkTests
         string json = Encoding.UTF8.GetString(FailureFrame(Fault(), Diagnostic())).TrimEnd('\n');
         foreach (string replacement in new[]
         {
-            "\"http://docs.example.com/errors#ras1001\"", "\"https://docs.example.com/a b\"", "\"/errors#ras1001\"",
+            "\"http://docs.example.com/errors#raxas1001\"", "\"https://docs.example.com/a b\"", "\"/errors#raxas1001\"",
             "\"https://user:secret@docs.example.com/\"", "\"\"", "null", "42",
         })
         {
@@ -130,15 +130,15 @@ internal sealed class HelpLinkTests
         await CommandOutputDispatcher.DispatchAsync(CommandOutputMode.Human, console, CultureInfo.InvariantCulture,
             CommandResponse.Failure<TestResult>("req-help", "pack", 10, Fault(), [Diagnostic()]), new TestCodec());
         AssertEx.Equal(
-            "The archive index is missing.\nHelp for RAXCLI8002: https://docs.example.com/errors#ras1002\n" +
-            "The archive could not be read.\nHelp for RAS1001: https://docs.example.com/errors#ras1001\n",
+            "The archive index is missing.\nHelp for RAXCLI8002: https://docs.example.com/errors#raxas1002\n" +
+            "The archive could not be read.\nHelp for RAXAS1001: https://docs.example.com/errors#raxas1001\n",
             console.StandardError);
 
         var success = new MemoryCommandConsole();
         await CommandOutputDispatcher.DispatchAsync(CommandOutputMode.Human, success, CultureInfo.InvariantCulture,
             CommandResponse.Success("req-help", "pack", TestCodec.Identity, new TestResult(7, "ok"), [Diagnostic()]), new TestCodec());
         AssertEx.Equal("7:ok\n", success.StandardOutput);
-        AssertEx.Equal("The archive index is missing.\nHelp for RAXCLI8002: https://docs.example.com/errors#ras1002\n", success.StandardError);
+        AssertEx.Equal("The archive index is missing.\nHelp for RAXCLI8002: https://docs.example.com/errors#raxas1002\n", success.StandardError);
     }
 
     [Test, DisplayName("help-links/human-output-writes-a-shared-link-once")]
@@ -151,13 +151,13 @@ internal sealed class HelpLinkTests
             CommandDiagnosticPhase.Execution, CommandDiagnosticSeverity.Error) { HelpUri = FaultLink };
         await CommandOutputDispatcher.DispatchAsync(CommandOutputMode.Human, console, CultureInfo.InvariantCulture,
             CommandResponse.Failure<TestResult>("req-help", "pack", 10, fault, [diagnostic]), new TestCodec());
-        AssertEx.Equal("The archive could not be read.\nHelp for RAXCLI8001: https://docs.example.com/errors#ras1001\n", console.StandardError);
+        AssertEx.Equal("The archive could not be read.\nHelp for RAXCLI8001: https://docs.example.com/errors#raxas1001\n", console.StandardError);
 
         // Without a link on the diagnostic, the fault's link still follows it.
         var unlinked = new MemoryCommandConsole();
         await CommandOutputDispatcher.DispatchAsync(CommandOutputMode.Human, unlinked, CultureInfo.InvariantCulture,
             CommandResponse.Failure<TestResult>("req-help", "pack", 10, fault, [diagnostic with { HelpUri = null }]), new TestCodec());
-        AssertEx.Equal("The archive could not be read.\nHelp for RAXCLI8001: https://docs.example.com/errors#ras1001\n", unlinked.StandardError);
+        AssertEx.Equal("The archive could not be read.\nHelp for RAXCLI8001: https://docs.example.com/errors#raxas1001\n", unlinked.StandardError);
     }
 
     [Test, DisplayName("help-links/localization-keeps-links")]
@@ -171,7 +171,7 @@ internal sealed class HelpLinkTests
         var console = new MemoryCommandConsole();
         await CommandOutputDispatcher.DispatchAsync(CommandOutputMode.Human, console, CultureInfo.InvariantCulture,
             CommandResponse.Failure<TestResult>("req-help", "pack", 10, Fault()), new TestCodec(), context);
-        AssertEx.Equal("Übersetzt.\nHelp for RAS1001: https://docs.example.com/errors#ras1001\n", console.StandardError);
+        AssertEx.Equal("Übersetzt.\nHelp for RAXAS1001: https://docs.example.com/errors#raxas1001\n", console.StandardError);
     }
 
     [Test, DisplayName("help-links/the-help-line-is-translatable")]
@@ -182,8 +182,8 @@ internal sealed class HelpLinkTests
             CommandResponse.Failure<TestResult>("req-help", "pack", 10, Fault(), [Diagnostic()]), new TestCodec(),
             new CommandTextContext(CultureInfo.GetCultureInfo("de-DE"), new LinkResolver(static (code, link) => "Hilfe zu " + code + ": " + link)));
         AssertEx.Equal(
-            "The archive index is missing.\nHilfe zu RAXCLI8002: https://docs.example.com/errors#ras1002\n" +
-            "The archive could not be read.\nHilfe zu RAS1001: https://docs.example.com/errors#ras1001\n",
+            "The archive index is missing.\nHilfe zu RAXCLI8002: https://docs.example.com/errors#raxas1002\n" +
+            "The archive could not be read.\nHilfe zu RAXAS1001: https://docs.example.com/errors#raxas1001\n",
             console.StandardError);
 
         // A line without the link, with the link twice, or with technical content around it is shown in English.
@@ -198,7 +198,7 @@ internal sealed class HelpLinkTests
             await CommandOutputDispatcher.DispatchAsync(CommandOutputMode.Human, fallback, CultureInfo.InvariantCulture,
                 CommandResponse.Failure<TestResult>("req-help", "pack", 10, Fault()), new TestCodec(),
                 new CommandTextContext(CultureInfo.GetCultureInfo("de-DE"), new LinkResolver(template)));
-            AssertEx.Equal("The archive could not be read.\nHelp for RAS1001: https://docs.example.com/errors#ras1001\n", fallback.StandardError);
+            AssertEx.Equal("The archive could not be read.\nHelp for RAXAS1001: https://docs.example.com/errors#raxas1001\n", fallback.StandardError);
         }
     }
 

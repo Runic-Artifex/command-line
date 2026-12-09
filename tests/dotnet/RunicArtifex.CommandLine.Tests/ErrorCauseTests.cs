@@ -158,7 +158,7 @@ internal sealed class ErrorCauseTests
         return ValueTask.CompletedTask;
     }
 
-    // Issue #28: a Runic Translations text class injected with [FromServices] failed with a bare RAXCLI9003. Generators
+    // Issue #28: a Runic Artifex Translations text class injected with [FromServices] failed with a bare RAXCLI9003. Generators
     // run against the compilation before any generator output is added, so the command generator sees the text class
     // as an error type even when another generator in the same build declares it.
     [Test, DisplayName("causes/generator-explains-a-service-type-from-another-generator")]
@@ -181,8 +181,8 @@ internal sealed class ErrorCauseTests
         AssertEx.Equal(2, diagnostics.Length, string.Join("\n", diagnostics));
         string hello = Text(unsupported.Single(static diagnostic => Text(diagnostic).Contains("command 'hello'", StringComparison.Ordinal)));
         AssertEx.Equal("Parameter 'text' on command 'hello' has unsupported type 'Example.Translations.HelloText'; the command generator cannot resolve this type: "
-            + "it is undeclared or produced by another source generator (such as a Runic Translations text class), and source generators do not see each other's output. "
-            + "Inject a type declared in source or a referenced assembly instead (for Runic Translations, ITranslationManager) and create the generated type from it in the command", hello);
+            + "it is undeclared or produced by another source generator (such as a Runic Artifex Translations text class), and source generators do not see each other's output. "
+            + "Inject a type declared in source or a referenced assembly instead (for Translations, ITranslationManager) and create the generated type from it in the command", hello);
         string option = Text(unsupported.Single(static diagnostic => Text(diagnostic).Contains("command 'option'", StringComparison.Ordinal)));
         AssertEx.True(option.EndsWith("Use a type declared in source or a referenced assembly", StringComparison.Ordinal), option);
         AssertEx.True(!option.Contains("ITranslationManager", StringComparison.Ordinal), option);
@@ -214,7 +214,7 @@ internal sealed class ErrorCauseTests
         return ValueTask.CompletedTask;
     }
 
-    // Stands in for the Runic Translations generator, which declares a text class from its inputs in the same build.
+    // Stands in for the Translations generator, which declares a text class from its inputs in the same build.
     // (Post-initialization output would be visible to other generators; ordinary source output is not.)
     private sealed class TextClassGenerator : IIncrementalGenerator
     {

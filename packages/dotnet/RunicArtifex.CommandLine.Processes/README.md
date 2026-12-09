@@ -448,13 +448,13 @@ Each code has one English message, and a command that returns the fault shows
 it translated through the key `faults.{code}`: `ProcessTextKeys` names the keys
 (`ProcessTextKeys.All`), and their English and German text ships in the
 `rax-command-line` catalog of RunicArtifex.CommandLine, which
-`Runic.Translations.CommandLine` translates. The fault details, such as the
+`RunicArtifex.Translations.CommandLine` translates. The fault details, such as the
 `stream` and `reason` of `RAXCLI6011`, tell the cases of one code apart. See the
 [framework text keys](https://github.com/Runic-Artifex/command-line/blob/main/docs/guides/command-line/text-keys.md).
 
 ## Documentation and support
 
-Read the [Runic Command Line documentation](https://docs.runic-artifex.eu/products/runic-command-line/),
+Read the [Runic Artifex Command Line documentation](https://docs.runic-artifex.eu/products/runic-command-line/),
 see [process examples](https://github.com/Runic-Artifex/command-line/tree/main/tests/dotnet/RunicArtifex.CommandLine.Processes.Tests),
 or [report an issue](https://github.com/Runic-Artifex/command-line/issues).
 RunicArtifex.CommandLine.Processes is maintained by Runic Artifex and licensed under the

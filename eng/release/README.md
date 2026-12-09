@@ -1,4 +1,4 @@
-# Releasing Runic Command Line
+# Releasing Runic Artifex Command Line
 
 Command Line releases its four NuGet packages together: `RunicArtifex.CommandLine`,
 `RunicArtifex.CommandLine.Processes`, `RunicArtifex.CommandLine.Spectre`, and
@@ -154,7 +154,7 @@ In a pull request in this repository:
 ### Release candidates and 1.0.0
 
 Command Line goes through `1.0.0-rc.N` to `1.0.0` first in the release train
-(Command Line, then Translations, then Runic SDK). An rc is a routine release with
+(Command Line, then Translations, then the SDK). An rc is a routine release with
 these rules:
 
 - The **Validate version** step accepts any SemVer version that matches the
@@ -186,7 +186,7 @@ these rules:
 Then update the documentation catalog in `site`: set the Command Line
 product's `version` and `releaseNotes` in `docs/src/lib/docs-data.ts` (see
 "Release catalogs" in its `docs/README.md`). The workflow does not push to other
-repositories; the publish summary repeats this reminder. Runic SDK pins Command
+repositories; the publish summary repeats this reminder. The SDK pins Command
 Line in its `Directory.Packages.props`; adopting the new version there is a
 separate pull request in `sdk`.
 
@@ -197,7 +197,7 @@ version exists on NuGet. `./eng/package-version.sh` prints that version.
 `./eng/verify.sh <version> [package-directory] [runtime-identifier]` can check an
 explicit local candidate without editing the property. Publication still requires
 the dispatch version to match the committed property. Command Line versions remain
-independent of Runic SDK and Runic Translations versions.
+independent of SDK and Translations versions.
 SemVer build metadata is accepted in the input but ignored by NuGet package
 identity: `1.2.3-rc.1+build.2` produces and consumes package version `1.2.3-rc.1`
 and its corresponding archive names.
@@ -210,7 +210,7 @@ packs a fresh candidate set and runs the isolated consumer against it once.
 after all four packages exist; an interrupted pack leaves the previous set.
 
 Links that leave a package name the release tag `v<package version>`, never
-`main`; `eng/build/release-links.targets` (kept in sync with the Runic SDK's copy)
+`main`; `eng/build/release-links.targets` (kept in sync with sdk's copy)
 builds them. Each packed README is a copy whose `blob/main`, `tree/main` and
 relative links of this repository point at the tag, and a remaining main-branch
 link to any Runic Artifex repository fails the pack. Nothing else in a README
@@ -261,7 +261,7 @@ GitHub, and the workflow keeps the name `publish-preview.yml` and the `preview`
 environment, to which NuGet trusted publishing is bound. NuGet treats a plain
 `0.y.z` as a stable version, so consumers install it without `--prerelease`, and a
 floating `0.*` range picks it up. The
-[Runic SDK release guide](https://github.com/Runic-Artifex/sdk/blob/main/eng/release/README.md#versioning-and-support-from-10)
+[Runic Artifex SDK release guide](https://github.com/Runic-Artifex/sdk/blob/main/eng/release/README.md#versioning-and-support-from-10)
 has the shared policy for the three SDKs: SemVer rules and what counts as
 breaking, enforcement, package tiers, .NET versions, deprecation and fixes. The
 [documentation portal](https://docs.runic-artifex.eu/support/policy/) states the
@@ -274,7 +274,7 @@ same policy. For Command Line:
 - The path to 1.0 is: 0.8.0 carries every breaking change of the 1.0 API
   review; 0.9.0 only adds (the NativeAOT RIDs below, opt-in `@file` response
   files, a per-command outcome presenter and a strict
-  `CommandTestEnvelope.Read<T>`); 0.10.0 and 0.11.0 take the gaps the Runic
+  `CommandTestEnvelope.Read<T>`); 0.10.0 and 0.11.0 take the gaps the Runic Artifex
   consumer applications found (0.11.0 only adds API); 0.12.0 takes the issues
   of the 0.18 release train (the Windows slash dialect, per-outcome exit codes,
   `--json` for every outcome, and the framework text catalog with a key for
@@ -287,9 +287,9 @@ same policy. For Command Line:
   names and environment variables to Runic Artifex (D079), with no other API
   change; then
   `1.0.0-rc.N` takes fixes only, and 1.0.0 follows the last release candidate.
-- Command Line depends on no other Runic SDK and ships first in the 1.0 release
-  train, before Runic Translations and Runic SDK. After 1.0 it releases minors
-  and patches independently; Runic Translations and the Runic SDK tools reference
+- Command Line depends on no other Runic Artifex SDK and ships first in the 1.0 release
+  train, before Translations and the SDK. After 1.0 it releases minors
+  and patches independently; Translations and the SDK tools reference
   it by NuGet minimum version.
 - Contracts covered by the breaking-change rules, besides the C# API of each
   package's `PublicAPI.Shipped.txt`: the `RAXCLI` diagnostic IDs (see
@@ -313,7 +313,7 @@ same policy. For Command Line:
   the RIDs that CI publishes and runs: `linux-x64`, `linux-arm64`,
   `linux-musl-x64`, `linux-musl-arm64`, `win-x64`, `win-arm64` and
   `osx-arm64`. The Arm64 and musl RIDs are supported from 0.9.0, because the
-  Runic SDK tools that bundle Command Line run on them.
+  SDK tools that bundle Command Line run on them.
 - Generated-code support API: `GeneratedCommandBinding` and
   `GeneratedCommandBindingException` in `RunicArtifex.CommandLine.Generated` are public
   only so that generated code can call them. They are covered for code
@@ -337,7 +337,7 @@ common .NET convention:
   `ProcessExecutionOptions`, `ProcessRequest` or `CommandAppTestResult` grows
   only through `init` properties.
 - The parser and execution interfaces stay public, because the command model is
-  parser-neutral and the Testing package, Runic Translations and applications
+  parser-neutral and the Testing package, Translations and applications
   implement or construct them. A public interface grows only through default
   interface members.
 - Observation uses Command Line's own interfaces (`ICommandExecutionObserver`,
@@ -356,7 +356,7 @@ common .NET convention:
   without activation rules.
 - `ProcessResult.EnsureCompleted` checks that the child ran to completion with
   complete captures, not its exit code; the name follows
-  `HttpResponseMessage.EnsureSuccessStatusCode` rather than Runic SDK's
+  `HttpResponseMessage.EnsureSuccessStatusCode` rather than the SDK's
   `ThrowIfFailed`, which would suggest an exit-code check. The public
   `ProcessResult` factories exist for test doubles, and the Processes README
   states the fault each state carries.

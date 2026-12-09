@@ -27,7 +27,7 @@ internal sealed class OutcomePresenterTests
         HandleTerminationSignals = false, Culture = CultureInfo.InvariantCulture,
     };
 
-    // The shape of Runic.Assets.Packer's former ICommandOutcomeSink: its own success line, and a failure message that
+    // The shape of RunicArtifex.Assets.Packer's former ICommandOutcomeSink: its own success line, and a failure message that
     // puts back the paths the fault keeps in its details, while JSON keeps the envelope with the redacted fault.
     private static ValueTask PresentPack(CommandOutcomePresentation<TestResult> presentation, CancellationToken cancellationToken)
     {
@@ -35,7 +35,7 @@ internal sealed class OutcomePresenterTests
         if (presentation.Outcome.Succeeded)
         {
             return console.WriteOutAsync(
-                $"Packed a canonical Runic Assets archive into {presentation.Outcome.Value!.Value} bytes.\n".AsMemory(), cancellationToken);
+                $"Packed a canonical Runic Artifex Assets archive into {presentation.Outcome.Value!.Value} bytes.\n".AsMemory(), cancellationToken);
         }
 
         CommandFault fault = presentation.Outcome.Fault!;
@@ -46,11 +46,11 @@ internal sealed class OutcomePresenterTests
         return console.WriteErrorAsync((message + "\n").AsMemory(), cancellationToken);
     }
 
-    private static readonly Uri PackHelp = new("https://rax.example/errors/RAS1001");
+    private static readonly Uri PackHelp = new("https://rax.example/errors/RAXAS1001");
 
     private static ValueTask<CommandOutcome<TestResult>> MissingSource() => ValueTask.FromResult(CommandOutcome.Failure<TestResult>(
         CommandExitCategory.Validation,
-        new CommandFault("RAS1001", "The source directory does not exist.",
+        new CommandFault("RAXAS1001", "The source directory does not exist.",
             new Dictionary<string, string> { ["sourceDirectory"] = "/work/dist" }) { HelpUri = PackHelp }));
 
     [Test, DisplayName("outcome-presenter/packer-sink-as-presenter-writes-success-and-failure")]
@@ -60,7 +60,7 @@ internal sealed class OutcomePresenterTests
             builder => builder.PresentOutcome<TestResult>(Path, PresentPack));
         var console = new TestCommandConsole();
         AssertEx.Equal(0, await App(succeeding, console).RunAsync([Path]));
-        AssertEx.Equal("Packed a canonical Runic Assets archive into 1234 bytes.\n", console.StandardOutput);
+        AssertEx.Equal("Packed a canonical Runic Artifex Assets archive into 1234 bytes.\n", console.StandardOutput);
         AssertEx.Equal(string.Empty, console.StandardError);
 
         CommandCatalog failing = Catalog((_, _, _) => MissingSource(), builder => builder.PresentOutcome<TestResult>(Path, PresentPack));
@@ -68,7 +68,7 @@ internal sealed class OutcomePresenterTests
         AssertEx.Equal(CommandExitCodes.GetDefault(CommandExitCategory.Validation), await App(failing, console).RunAsync([Path]));
         AssertEx.Equal(string.Empty, console.StandardOutput);
         AssertEx.Equal(
-            "RAS1001: The source directory '/work/dist' does not exist.\nHelp for RAS1001: https://rax.example/errors/RAS1001\n",
+            "RAXAS1001: The source directory '/work/dist' does not exist.\nHelp for RAXAS1001: https://rax.example/errors/RAXAS1001\n",
             console.StandardError);
     }
 
@@ -85,7 +85,7 @@ internal sealed class OutcomePresenterTests
         AssertEx.Equal(CommandExitCodes.GetDefault(CommandExitCategory.Validation),
             await App(catalog, console, new ParseSettings("json")).RunAsync([Path]));
         using JsonDocument frame = CommandTestEnvelope.Parse(console.StandardOutput);
-        AssertEx.Equal("RAS1001", frame.RootElement.GetProperty("fault").GetProperty("code").GetString());
+        AssertEx.Equal("RAXAS1001", frame.RootElement.GetProperty("fault").GetProperty("code").GetString());
         AssertEx.Equal(0, calls);
     }
 
@@ -126,7 +126,7 @@ internal sealed class OutcomePresenterTests
         var app = new CommandApp(catalog) { Console = console, OutcomeSink = sink, ParseSettings = ParseSettings.Default, HandleTerminationSignals = false };
         AssertEx.Equal(0, await app.RunAsync([Path]));
         AssertEx.Equal(0, sink.WriteCount);
-        AssertEx.Equal("Packed a canonical Runic Assets archive into 1 bytes.\n", console.StandardOutput);
+        AssertEx.Equal("Packed a canonical Runic Artifex Assets archive into 1 bytes.\n", console.StandardOutput);
 
         app = new CommandApp(catalog) { Console = console, OutcomeSink = sink, ParseSettings = new ParseSettings("json"), HandleTerminationSignals = false };
         AssertEx.Equal(0, await app.RunAsync([Path]));

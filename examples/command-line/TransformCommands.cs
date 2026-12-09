@@ -34,7 +34,7 @@ internal static class TransformCommands
 
 internal sealed record TransformResult(string Output, int Characters);
 
-// Runic payloads use camelCase property names, like the rax.commandline/1 envelope around them; without this
+// Runic Artifex payloads use camelCase property names, like the rax.commandline/1 envelope around them; without this
 // option System.Text.Json keeps the C# names ("Output") and the generator reports RAXCLI9044.
 [JsonSourceGenerationOptions(PropertyNamingPolicy = JsonKnownNamingPolicy.CamelCase)]
 [JsonSerializable(typeof(TransformResult))]

@@ -1,6 +1,6 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <Import Project="../../../../eng/build/command-line.props" />
-  <!-- The existing application services: no Runic and no UI dependency. -->
+  <!-- The existing application services: no Runic Artifex and no UI dependency. -->
   <PropertyGroup>
     <TargetFramework>net10.0</TargetFramework>
     <Nullable>enable</Nullable>

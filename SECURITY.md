@@ -14,7 +14,7 @@ investigate, and credit you in the advisory unless you prefer otherwise.
 
 ## Supported versions
 
-Runic Command Line is in preview until 1.0, with plain `0.y.z` versions from
+Runic Artifex Command Line is in preview until 1.0, with plain `0.y.z` versions from
 0.8.0. Fixes ship in a patch of the latest minor release only; earlier releases
 do not receive backported fixes. Upgrade to the
 [latest release](https://github.com/Runic-Artifex/command-line/releases) before
@@ -24,7 +24,7 @@ reporting.
 
 This repository covers the `RunicArtifex.CommandLine`, `RunicArtifex.CommandLine.Processes`,
 `RunicArtifex.CommandLine.Spectre` and `RunicArtifex.CommandLine.Testing` NuGet packages.
-Report issues in the Runic SDK, Runic Translations or the website to their own
+Report issues in the Runic Artifex SDK, Runic Artifex Translations or the website to their own
 repositories:
 [sdk](https://github.com/Runic-Artifex/sdk/security),
 [translations](https://github.com/Runic-Artifex/translations/security) and
@@ -32,7 +32,7 @@ repositories:
 
 ## Security-relevant behaviour
 
-Runic tools and applications rely on these behaviours of the packages; a way
+Runic Artifex tools and applications rely on these behaviours of the packages; a way
 to bypass one is in scope for a report:
 
 - **Fault sanitizer.** A writer sanitizes every fault before output, human or

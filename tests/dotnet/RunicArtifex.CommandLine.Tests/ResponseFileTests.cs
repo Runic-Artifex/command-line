@@ -6,20 +6,20 @@ using RunicArtifex.CommandLine.Testing;
 
 namespace RunicArtifex.CommandLine.Tests;
 
-// CommandCatalogBuilder.ResponseFiles (rcl-11, D031.5). The expansion cases are those of runic-translations'
+// CommandCatalogBuilder.ResponseFiles (rcl-11, D031.5). The expansion cases are those of the Translations tool's
 // CommandLine.ExpandResponseFiles and its CliIntegrationTests, so that tool can replace its own expander.
 internal sealed class ResponseFileTests
 {
     private static readonly UTF8Encoding Utf8 = new(encoderShouldEmitUTF8Identifier: false);
 
-    // Ported from runic-translations CliIntegrationTests.ResponseFilesUseMsvcrtBackslashRules.
+    // Ported from the Translations tool's CliIntegrationTests.ResponseFilesUseMsvcrtBackslashRules.
     [Test, DisplayName("response-files/keep-backslashes-unless-they-precede-a-quote")]
     public async ValueTask MsvcrtBackslashRules()
     {
         using var directory = new TemporaryDirectory();
         string responseFile = directory.Write("arguments.rsp", string.Join('\n',
             "# comment",
-            "\"\\\\server\\share\\translations\\runic.json\"",
+            "\"\\\\server\\share\\translations\\rax.json\"",
             "C:\\work\\obj\\",
             "\"a\\\\\\\"b\"",
             "\"trailing\\\\\"",
@@ -28,7 +28,7 @@ internal sealed class ResponseFileTests
 
         string[] expected =
         [
-            @"\\server\share\translations\runic.json",
+            @"\\server\share\translations\rax.json",
             @"C:\work\obj\",
             "a\\\"b",
             "trailing\\",

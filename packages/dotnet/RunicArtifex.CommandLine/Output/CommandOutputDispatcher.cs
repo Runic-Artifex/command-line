@@ -348,7 +348,7 @@ public sealed class CommandOutputDispatcher : ICommandOutcomeSink
         return text.ToString();
     }
 
-    // The link follows the line it documents, as the Runic SDK tools write it. It is the author's
+    // The link follows the line it documents, as the Runic Artifex SDK tools write it. It is the author's
     // validated https address, so it is written without the redaction that messages receive; the text
     // around it (hints.help-link) is sanitized like other resolved text and must keep the link.
     private static void AppendHelpLink(StringBuilder text, string code, Uri helpUri, CommandTextContext? textContext)

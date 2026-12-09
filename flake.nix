@@ -1,5 +1,5 @@
 {
-  description = "Runic Command Line development environment";
+  description = "Runic Artifex Command Line development environment";
 
   inputs.nixpkgs.url = "github:NixOS/nixpkgs/nixpkgs-unstable";
 
