@@ -123,7 +123,7 @@ job passed, or a macOS job was skipped because the pull request changes none of 
 paths; it is the check to require before merging. CI also lints workflows
 with actionlint and requires remote actions pinned to a full commit SHA followed by
 a `# vX.Y.Z` comment; update both together from the tag's commit. A first-party
-reusable workflow (rax-sdk's train gate) is pinned to a full commit SHA with a
+reusable workflow (sdk's train gate) is pinned to a full commit SHA with a
 comment that names that commit. Report
 vulnerabilities as described in [SECURITY.md](SECURITY.md).
 

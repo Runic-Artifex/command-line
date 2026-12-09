@@ -5,7 +5,7 @@
 ; header: ## Release 0.8.0. The earlier preview releases map X.Y.Z-preview.N to the fourth component X.Y.Z.N:
 ; Release 0.6.0.1 is 0.6.0-preview.1 and 0.7.0.2 is 0.7.0-preview.2. Headers sort in release order, since
 ; 0.8.0 sorts after every 0.7.0.N.
-; Releases up to 0.6.0-preview.1 were built in the rax-sdk repository; each rule is listed under the
+; Releases up to 0.6.0-preview.1 were built in the sdk repository; each rule is listed under the
 ; first published RunicArtifex.CommandLine package whose generator contained it.
 
 ## Release 0.2.0.1

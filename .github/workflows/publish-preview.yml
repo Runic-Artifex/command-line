@@ -199,4 +199,4 @@ jobs:
           SBOM: ${{ needs.candidate.outputs.sbom }}
         run: python3 eng/release/release.py release "$VERSION" artifacts/packages "artifacts/release/$SBOM"
       - name: Note the documentation catalog step
-        run: echo "Published $VERSION. Update the docs catalog in rax-site (see eng/release/README.md)." >> "$GITHUB_STEP_SUMMARY"
+        run: echo "Published $VERSION. Update the docs catalog in site (see eng/release/README.md)." >> "$GITHUB_STEP_SUMMARY"

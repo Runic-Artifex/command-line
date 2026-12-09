@@ -110,7 +110,7 @@ Linux runs every managed suite, the examples, the NativeAOT legs and the package
 (`sdk-band-consumer`) on every change. The macOS jobs (`managed-macos`, `native-aot-macos`) and the Windows jobs
 (`managed-windows`, the win-x64 and win-arm64 legs of `native-aot-windows`, `sdk-band-consumer-windows`) only add what
 can behave differently on that platform, so they run only where a change can make a difference there.
-macOS runners are the scarcest (at most 5 macOS jobs at once across rax-sdk, Translations and Command Line).
+macOS runners are the scarcest (at most 5 macOS jobs at once across sdk, Translations and Command Line).
 
 - **Pull requests and ordinary pushes to `main`:** each platform's jobs run when the change touches a path in its list,
   [`eng/ci/macos-paths.txt`](eng/ci/macos-paths.txt) or [`eng/ci/windows-paths.txt`](eng/ci/windows-paths.txt). Each
@@ -145,7 +145,7 @@ that platform's list.
 **Full runs.** A run that runs the macOS and the Windows jobs runs every job, since they are the only jobs a run skips.
 Outside pull requests such a run uploads the `ci-full-run` artifact. Publish preview (`eng/release/release.py find-ci`)
 takes a release's packages only from a green full run on `main` of the dispatched commit: its push run when it is a
-version or release commit, or a nightly or dispatched run of it. The rax-sdk train (gate and train feed, rax-sdk
+version or release commit, or a nightly or dispatched run of it. The sdk train (gate and train feed, sdk
 `eng/train/README.md`, "Run selection by commit") takes only a green full run at or after its pinned commit. Neither
 dispatches CI itself. When a commit has only an ordinary push run, both fail and name the command that starts a full
 run: `gh workflow run ci.yml -R Runic-Artifex/command-line --ref main` (while `main` is still at that commit). The

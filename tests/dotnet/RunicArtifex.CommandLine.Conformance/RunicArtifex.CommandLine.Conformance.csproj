@@ -1,5 +1,5 @@
 <Project Sdk="Microsoft.NET.Sdk">
-  <!-- The conformance adapter of RunicArtifex.CommandLine (rax-sdk eng/conformance/PROTOCOL.md, rax.conformance-adapter/1):
+  <!-- The conformance adapter of RunicArtifex.CommandLine (sdk eng/conformance/PROTOCOL.md, rax.conformance-adapter/1):
        `bun eng/conformance/cli.ts dotnet-commandline` builds and starts it. It is a plain program, not a test
        application, and is never packed or shipped (R7 T1-17). It uses only the shipped library's public API. -->
   <Import Project="../../../eng/build/command-line.props" />

@@ -15,7 +15,7 @@
           # binaries while nixpkgs is older) and fails evaluation otherwise.
           dotnet = (import ./nix/toolchain { inherit pkgs; }).dotnet-sdk;
           # Bun from the official release archive, for the conformance driver (eng/conformance); the same pin and
-          # hashes as rax-sdk and runic-translations-sdk, which match the release's SHASUMS256.txt.
+          # hashes as sdk and Translations, which match the release's SHASUMS256.txt.
           bunArchive =
             if system == "x86_64-linux" then
               {

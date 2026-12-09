@@ -26,9 +26,9 @@ This repository covers the `RunicArtifex.CommandLine`, `RunicArtifex.CommandLine
 `RunicArtifex.CommandLine.Spectre` and `RunicArtifex.CommandLine.Testing` NuGet packages.
 Report issues in the Runic SDK, Runic Translations or the website to their own
 repositories:
-[rax-sdk](https://github.com/Runic-Artifex/sdk/security),
-[runic-translations-sdk](https://github.com/Runic-Artifex/translations/security) and
-[rax-site](https://github.com/Runic-Artifex/site/security).
+[sdk](https://github.com/Runic-Artifex/sdk/security),
+[translations](https://github.com/Runic-Artifex/translations/security) and
+[site](https://github.com/Runic-Artifex/site/security).
 
 ## Security-relevant behaviour
 
