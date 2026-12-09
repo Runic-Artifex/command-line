@@ -24,17 +24,17 @@
           "Microsoft.Testing.Platform": "[2.5.3, 3.0.0)"
         }
       },
-      "Runic.Translations": {
+      "RunicArtifex.Translations": {
         "type": "Direct",
-        "requested": "[0.14.0, )",
-        "resolved": "0.14.0",
-        "contentHash": "LFp21MvrAj7BUY8tSqZ195m2bs3T+YtOj28VZN/P3bhWWT2rBGpW5eey0vsjmOunb0Wawy/EQPVGSwMicPszkA=="
+        "requested": "[0.17.0, )",
+        "resolved": "0.17.0",
+        "contentHash": "RSkyH70vljxYudwR8Lpp5fnS+MvedrLoxD/er82Nxfk/ayaM7fbsQJMnNwb6sXjKMcxbGsIPp6v6Fgyhe6oEdw=="
       },
-      "Runic.Translations.Build": {
+      "RunicArtifex.Translations.Build": {
         "type": "Direct",
-        "requested": "[0.14.0, )",
-        "resolved": "0.14.0",
-        "contentHash": "D/COeY6gEmqMqfSqmYUv2fU5CVK3eW+6KPaMFaRwrFPKhb+mxqwIPa5I1K7O6A5AsI710Xa1LLsOvLgu6LkAiw=="
+        "requested": "[0.17.0, )",
+        "resolved": "0.17.0",
+        "contentHash": "NPFDHz+mPhO5kja8cJU80p46oC54rUVauT62KxBcy/AIJ+Dyo8agjH9pWKaPPLoIxh5FGmFanGKG1pGVzURHQw=="
       },
       "TUnit.Core": {
         "type": "Direct",
@@ -96,13 +96,13 @@
       "runicartifex.commandline.processes": {
         "type": "Project",
         "dependencies": {
-          "RunicArtifex.CommandLine": "[0.15.0, )"
+          "RunicArtifex.CommandLine": "[0.17.0, )"
         }
       },
       "runicartifex.commandline.testing": {
         "type": "Project",
         "dependencies": {
-          "RunicArtifex.CommandLine": "[0.15.0, )"
+          "RunicArtifex.CommandLine": "[0.17.0, )"
         }
       }
     }

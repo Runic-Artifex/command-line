@@ -2,14 +2,14 @@ using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
 using System.Threading.Tasks;
-using Runic.Translations;
-using Runic.Translations.CommandLine.Translations;
-using Runic.Translations.Generated;
+using RunicArtifex.Translations;
+using RunicArtifex.Translations.CommandLine.Translations;
+using RunicArtifex.Translations.Generated;
 
 namespace RunicArtifex.CommandLine.TextCatalog.Tests;
 
 /// <summary>
-/// Resolves framework keys from the compiled built-in catalog the way Runic.Translations.CommandLine does: the message
+/// Resolves framework keys from the compiled built-in catalog the way RunicArtifex.Translations.CommandLine does: the message
 /// named in text-keys.json, its inputs bound to the key's arguments by name. It has no application catalog and no
 /// fallback chain, so the tests see exactly the catalog's text.
 /// </summary>

@@ -10,8 +10,8 @@ using System.Threading.Tasks;
 using RunicArtifex.CommandLine.Generated;
 using RunicArtifex.CommandLine.Processes;
 using RunicArtifex.CommandLine.Testing;
-using Runic.Translations;
-using Runic.Translations.CommandLine.Translations;
+using RunicArtifex.Translations;
+using RunicArtifex.Translations.CommandLine.Translations;
 using TUnit.Core;
 
 namespace RunicArtifex.CommandLine.TextCatalog.Tests;
@@ -50,8 +50,8 @@ internal sealed partial class TextCatalogTests
         Assert.Equal("RunicArtifex.CommandLine", file.Root.GetProperty("package").GetString(), "package");
         Assert.Equal(typeof(CommandTextKeys).Assembly.GetName().Version!.ToString(3),
             file.Root.GetProperty("version").GetString()!.Split('-', '+')[0], "version");
-        Assert.Equal("runic.json", file.Root.GetProperty("catalogProject").GetString(), "catalogProject");
-        using (JsonDocument project = JsonDocument.Parse(File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "catalog", "runic.json"))))
+        Assert.Equal("rax.json", file.Root.GetProperty("catalogProject").GetString(), "catalogProject");
+        using (JsonDocument project = JsonDocument.Parse(File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "catalog", "rax.json"))))
             Assert.Equal(project.RootElement.GetProperty("catalog").GetString(), file.Root.GetProperty("catalog").GetString(), "catalog");
 
         Assert.Equal(string.Join("\n", CommandTextKeys.All.Select(static key => key.Key + "(" + string.Join(",", key.Arguments) + ")")),
@@ -74,10 +74,10 @@ internal sealed partial class TextCatalogTests
         {
             IReadOnlyDictionary<string, SourceMessage> messages = CatalogSource.Load(locale);
             foreach ((string name, TextKeyEntry entry) in expected)
-                if (!messages.ContainsKey(name)) problems.Add($"{locale}.rmf2 has no message {name} for the key {entry.Key}.");
+                if (!messages.ContainsKey(name)) problems.Add($"{locale}.ramf2 has no message {name} for the key {entry.Key}.");
             foreach (SourceMessage message in messages.Values)
                 if (!expected.ContainsKey(message.Name))
-                    problems.Add($"{locale}.rmf2:{message.Line} has the message {message.Name}, which no key of CommandTextKeys.All names" +
+                    problems.Add($"{locale}.ramf2:{message.Line} has the message {message.Name}, which no key of CommandTextKeys.All names" +
                         " (a removed or renamed key, or a key without a catalog message).");
         }
 
@@ -101,18 +101,18 @@ internal sealed partial class TextCatalogTests
                 if (!keys.TryGetValue(message.Name, out TextKeyEntry? entry)) continue;
                 string arguments = entry.Arguments.Count == 0 ? "none" : string.Join(", ", entry.Arguments);
                 foreach (string input in message.Inputs.Where(input => !entry.Arguments.Contains(input)))
-                    problems.Add($"{locale}.rmf2:{message.Line} {message.Name} declares {{${input}}}, but {entry.Key} has the arguments: {arguments}.");
+                    problems.Add($"{locale}.ramf2:{message.Line} {message.Name} declares {{${input}}}, but {entry.Key} has the arguments: {arguments}.");
                 foreach (string variable in message.Variables.Where(variable => !message.Inputs.Contains(variable)))
-                    problems.Add($"{locale}.rmf2:{message.Line} {message.Name} uses {{${variable}}} without '.input {{${variable} :string}}'.");
+                    problems.Add($"{locale}.ramf2:{message.Line} {message.Name} uses {{${variable}}} without '.input {{${variable} :string}}'.");
                 if (message.Inputs.Distinct(StringComparer.Ordinal).Count() != message.Inputs.Count)
-                    problems.Add($"{locale}.rmf2:{message.Line} {message.Name} declares an input twice.");
+                    problems.Add($"{locale}.ramf2:{message.Line} {message.Name} declares an input twice.");
             }
 
         // A translation shows the same values as the English text.
         foreach (SourceMessage english in sources["en"].Values)
             if (sources["de"].TryGetValue(english.Name, out SourceMessage? german) &&
                 !english.Variables.Order(StringComparer.Ordinal).SequenceEqual(german.Variables.Order(StringComparer.Ordinal)))
-                problems.Add($"de.rmf2:{german.Line} {german.Name} uses {{{string.Join(", ", german.Variables)}}}; en.rmf2 uses {{{string.Join(", ", english.Variables)}}}.");
+                problems.Add($"de.ramf2:{german.Line} {german.Name} uses {{{string.Join(", ", german.Variables)}}}; en.ramf2 uses {{{string.Join(", ", english.Variables)}}}.");
 
         foreach (CompiledTranslationDefinition definition in CommandLineTextCatalogData.CreateDefinition().Definitions.ToArray())
         {
@@ -138,16 +138,16 @@ internal sealed partial class TextCatalogTests
         foreach (SourceMessage message in german.Values)
         {
             string key = keys.TryGetValue(message.Name, out TextKeyEntry? entry) ? entry.Key : message.Name;
-            if (message.Text.Trim().Length == 0) problems.Add($"de.rmf2:{message.Line} {message.Name} is empty.");
+            if (message.Text.Trim().Length == 0) problems.Add($"de.ramf2:{message.Line} {message.Name} is empty.");
             if (english.TryGetValue(message.Name, out SourceMessage? source) && source.Text == message.Text && !SameInGerman.Contains(key))
-                problems.Add($"de.rmf2:{message.Line} {message.Name} is the English text.");
+                problems.Add($"de.ramf2:{message.Line} {message.Name} is the English text.");
             // Terminal text uses ASCII quotes, which every console shows and copies.
             if (message.Text.IndexOfAny(['„', '“', '”', '‚', '‘', '’', '«', '»']) >= 0)
-                problems.Add($"de.rmf2:{message.Line} {message.Name} uses typographic quotes; use ' or \".");
+                problems.Add($"de.ramf2:{message.Line} {message.Name} uses typographic quotes; use ' or \".");
             // The command line says Verzeichnis; Ordner is the GUI term.
-            if (message.Text.Contains("Ordner", StringComparison.Ordinal)) problems.Add($"de.rmf2:{message.Line} {message.Name} says Ordner; use Verzeichnis.");
+            if (message.Text.Contains("Ordner", StringComparison.Ordinal)) problems.Add($"de.ramf2:{message.Line} {message.Name} says Ordner; use Verzeichnis.");
             // Formal address: Sie, never du.
-            if (Informal().IsMatch(message.Text)) problems.Add($"de.rmf2:{message.Line} {message.Name} uses the informal du; use Sie.");
+            if (Informal().IsMatch(message.Text)) problems.Add($"de.ramf2:{message.Line} {message.Name} uses the informal du; use Sie.");
         }
 
         Assert.Empty(problems, "German catalog text");
@@ -174,9 +174,9 @@ internal sealed partial class TextCatalogTests
             if (!ReferenceEquals(key, CommandTextKeys.Find(key.Key))) problems.Add(key.Key + " is not the CommandTextKeys.All entry.");
             if (key.Arguments.Count != 0) problems.Add(key.Key + " has arguments; fault keys have none.");
             string code = key.Key["faults.".Length..];
-            if (!english.TryGetValue(MessageName(key.Key), out SourceMessage? message)) problems.Add("en.rmf2 has no message for " + key.Key + ".");
+            if (!english.TryGetValue(MessageName(key.Key), out SourceMessage? message)) problems.Add("en.ramf2 has no message for " + key.Key + ".");
             else if (message.Text != ProcessFaultMessages.ByCode[code])
-                problems.Add($"en.rmf2:{message.Line} {message.Name} is '{message.Text}'; the fault message is '{ProcessFaultMessages.ByCode[code]}'.");
+                problems.Add($"en.ramf2:{message.Line} {message.Name} is '{message.Text}'; the fault message is '{ProcessFaultMessages.ByCode[code]}'.");
         }
 
         Assert.Empty(problems, "Process fault keys");
@@ -197,7 +197,7 @@ internal sealed partial class TextCatalogTests
             if (framework.Error != catalog.Error) problems.Add($"{name}: standard error\n{catalog.Error}\nthe framework writes\n{framework.Error}");
         }
 
-        Assert.Empty(problems, "en.rmf2 differs from the English that RunicArtifex.CommandLine writes");
+        Assert.Empty(problems, "en.ramf2 differs from the English that RunicArtifex.CommandLine writes");
     }
 
     [Test, DisplayName("catalog/german-output-has-no-english-framework-text")]
