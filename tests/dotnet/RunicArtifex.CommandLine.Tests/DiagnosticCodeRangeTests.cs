@@ -89,7 +89,7 @@ internal sealed partial class DiagnosticCodeRangeTests
     [Test, DisplayName("diagnostics/library-never-emits-application-range")]
     public ValueTask LibraryNeverEmitsApplicationRange()
     {
-        string[] application = ShippedCodes().Where(static code => code.StartsWith("RCLI8", StringComparison.Ordinal)).ToArray();
+        string[] application = ShippedCodes().Where(static code => code.StartsWith("RAXCLI8", StringComparison.Ordinal)).ToArray();
         AssertEx.True(application.Length == 0, "Library code uses the application range: " + string.Join(", ", application));
         return ValueTask.CompletedTask;
     }
@@ -125,7 +125,7 @@ internal sealed partial class DiagnosticCodeRangeTests
         {
             AssertEx.Equal(prefix + descriptor.Id.ToLowerInvariant(), descriptor.HelpLinkUri);
             AssertEx.True(document.Contains("\n### " + descriptor.Id + "\n", StringComparison.Ordinal), descriptor.Id + " has no documented section.");
-            AssertEx.True(!descriptor.Id.StartsWith("RCLI8", StringComparison.Ordinal), descriptor.Id + " is in the application range.");
+            AssertEx.True(!descriptor.Id.StartsWith("RAXCLI8", StringComparison.Ordinal), descriptor.Id + " is in the application range.");
         }
         return ValueTask.CompletedTask;
     }

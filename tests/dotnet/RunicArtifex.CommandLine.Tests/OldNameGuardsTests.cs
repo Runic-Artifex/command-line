@@ -33,7 +33,7 @@ internal sealed class OldNameGuardsTests
         string targets = Path.Combine(RepositoryRoot(), "packages", "dotnet", "RunicArtifex.CommandLine", "buildTransitive", "RunicArtifex.CommandLine.targets");
         (int exitCode, string output) = Build(directory.Project($"""<Import Project="{targets}" />"""));
         AssertEx.Equal(0, exitCode, output);
-        AssertEx.True(!output.Contains("RCLI7", StringComparison.Ordinal), output);
+        AssertEx.True(!output.Contains("RAXCLI7", StringComparison.Ordinal), output);
         return ValueTask.CompletedTask;
     }
 
