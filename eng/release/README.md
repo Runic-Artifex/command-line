@@ -147,11 +147,9 @@ In a pull request in this repository:
    four-component headers (`0.7.0-preview.2` is `## Release 0.7.0.2`; see the note
    at the top of that file); they sort before `0.8.0`.
 3. Set `RaxCommandLinePackageValidationBaselineVersion` in `eng/Versions.props`
-   to the published version (after 0.16.0, the first release of the renamed IDs,
-   also remove `RaxCommandLinePackageValidationBaselineMissing`) and delete any
-   `CompatibilitySuppressions.xml` files, which describe breaks from the old
-   baseline. From 1.0 the baseline is only ever a stable version (see
-   [Release candidates and 1.0.0](#release-candidates-and-100)).
+   to the published version and delete any `CompatibilitySuppressions.xml` files,
+   which describe breaks from the old baseline. From 1.0 the baseline is only ever a
+   stable version (see [Release candidates and 1.0.0](#release-candidates-and-100)).
 
 ### Release candidates and 1.0.0
 

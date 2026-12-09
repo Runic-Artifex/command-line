@@ -8,4 +8,3 @@
 
 Rule ID | Category | Severity | Notes
 --------|----------|----------|-------
-RAXCLI9047 | RunicArtifex.CommandLine | Error | Choices on a flag
