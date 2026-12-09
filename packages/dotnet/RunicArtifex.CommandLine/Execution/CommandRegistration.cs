@@ -113,7 +113,8 @@ internal sealed class CommandRegistration<TOptions, THandler, TResult> : Command
                     context.CorrelationId));
 
                 cancellationToken.ThrowIfCancellationRequested();
-                CommandOutcome<TOptions> binding = CommandInputValidation.Validate<TOptions>(request.Invocation)
+                CommandOutcome<TOptions> binding = RenamedEnvironment.Failure<TOptions>(request)
+                    ?? CommandInputValidation.Validate<TOptions>(request.Invocation)
                     ?? await _binder.BindAsync(request.Invocation, cancellationToken).ConfigureAwait(false);
                 if (binding is null)
                 {

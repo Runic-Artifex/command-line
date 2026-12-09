@@ -613,9 +613,9 @@ holds the old-name guards of the Runic Artifex rename (D079.11), `RAXCLI7001` to
 with the new name, through 1.0.x. Their list is
 `RunicArtifex.CommandLine.RenamedNames.targets`, generated from
 `eng/rename/old-names.json`. 0.15 listed no name; 0.16 lists the four package IDs
-of Runic Command Line 0.15 (`RAXCLI7001`), and no build property, item or
-environment variable, since none was public. Since 0.16 it also checks the
-compiler's version (`RAXCLI7004`).
+of Command Line 0.15 (`RAXCLI7001`); 0.17 also lists the three environment
+variables that 0.16 renamed (`RAXCLI7003`). No build property or item was public.
+Since 0.16 it also checks the compiler's version (`RAXCLI7004`).
 
 ### RAXCLI7001
 
@@ -635,9 +635,20 @@ it as the message says.
 
 ### RAXCLI7003
 
-An environment variable that the build reads was renamed, and the old name is
-set. The old name no longer applies; set the variable by its new name and
-remove the old one from the environment.
+An environment variable of Command Line was renamed, and the old name is set
+while the new one is not. The old name no longer applies; set the variable by
+its new name and remove the old one from the environment. Since 0.17 the list
+holds the three variables that 0.16 renamed: `RUNIC_COMMANDLINE_OUTPUT`, <!-- rax-rename: keep -->
+`RUNIC_COMMANDLINE_NO_INPUT` and `RUNIC_COMMANDLINE_DEBUG` (now <!-- rax-rename: keep -->
+`RAX_COMMANDLINE_OUTPUT`, `RAX_COMMANDLINE_NO_INPUT` and `RAX_COMMANDLINE_DEBUG`).
+They are reported for one minor (D079.25).
+
+The build reports it as an error. `CommandApp` reports it too, at run time: a
+command fails with the fault `RAXCLI7003` and exit code 2 before its options are
+bound, in human or JSON output; help, version and completion still work. The
+message names the variables, never their values. A variable set beside its new
+name is not reported, so a launcher that serves releases of both names can set
+both.
 
 ### RAXCLI7004
 
