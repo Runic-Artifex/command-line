@@ -44,37 +44,40 @@ The workflow does not test or pack again. Its `candidate` job (`contents: read`,
   reason other than not found. A release or draft of this exact commit is kept.
 
 The `train` job then runs the release train's compatibility gate, row T
-(rax-sdk `eng/train/README.md`, D060/D061): it calls rax-sdk's reusable
-`train-compat.yml`, pinned to a rax-sdk commit (`gate-ref` names the same SHA),
+(sdk `eng/train/README.md`, D060/D061): it calls sdk's reusable
+`train-compat.yml`, pinned to an sdk commit (`gate-ref` names the same SHA),
 with `contents: read` and `actions: read`. Its inputs are `cli: run:<the CI run
 the candidate job found>`, `translations: run@<the train's Translations commit>`
 and `sdk: run@<the gate SHA>`: exactly these Command Line candidates with the
-newest successful `main` run of runic-translations-sdk at or after that commit,
-and of rax-sdk at or after the gate's commit (rax-sdk `eng/train/README.md`,
+newest successful `main` run of Translations at or after that commit,
+and of sdk at or after the gate's commit (sdk `eng/train/README.md`,
 "Run selection by commit"; the gate refuses a bare `run` for row T). The release
 pull request of a train sets both commits: the Translations `main` commit that
-pairs with this release, and a rax-sdk `main` commit with the gate the release
-needs (before rax-sdk's train candidate merges, the commit it will descend
-from). It restores, builds and runs real consumers
+pairs with this release, and an sdk `main` commit with the gate the release
+needs (before sdk's train candidate merges, the commit it will descend
+from). Between trains the pin is sdk's latest release commit (0.25.0) and the
+Translations commit is Translations' latest release commit (0.17.0). It restores, builds and runs real consumers
 of the three package sets with warnings as errors, including German text through
-`Runic.Translations.CommandLine` with NativeAOT, key coverage against the packed
+`RunicArtifex.Translations.CommandLine` with NativeAOT, key coverage against the packed
 `text-keys.json`, the templates, the tool pins and every cross-repository version
-range. The reusable workflow is first-party and has no tag at that commit, so its
-`uses:` line ends in a comment that names the commit instead of `# vX.Y.Z`; CI's
+range. The reusable workflow is first-party and pinned to an sdk commit rather than a
+version of its own, so its `uses:` line ends in a comment that names the commit instead of `# vX.Y.Z`; CI's
 pin check allows that for `Runic-Artifex/*/.github/workflows/*` only. If GitHub
 refuses the job's token for the other repositories' artifacts, the gate exits 3,
-and the optional `RUNIC_TRAIN_TOKEN` secret (read-only `actions: read`) is passed <!-- rax-rename: keep -->
-through: the gate at the pin declares that name, which becomes `RAX_TRAIN_TOKEN`
-with the first renamed pin. Move the pin to a newer rax-sdk commit when the gate
-changes.
+and the optional `RAX_TRAIN_TOKEN` secret (read-only `actions: read`) is passed
+through, under the name the gate declares. Move the pin to a newer sdk commit
+when the gate changes.
 
 The **train-gate** input (default on) runs this gate. Clear it only for the
 rename releases (0.16.0 and its patches, D079.12): they are ordinary releases
-against published packages, not a train, and the gate at the pin predates the
-RunicArtifex IDs, so it cannot take their candidates
+against published packages, not a train
 (`gh workflow run publish-preview.yml -R Runic-Artifex/command-line --ref main
 -f version=<version> -f train-gate=false`). The `publish` job then runs without
-it; a gate that ran and failed, or was cancelled, still blocks it.
+it; a gate that ran and failed, or was cancelled, still blocks it. Outside a
+train, `run@` selects the newest green `main` runs at or after the pinned
+commits, and those already carry Translations' and sdk's next versions. The gate
+that 0.16.0 skipped also predated the RunicArtifex IDs; the gate at sdk 0.25.0
+takes them (its scenarios S1 and S2 pass for the 0.16.0 candidates).
 
 A dry run ends after `candidate` and `train`, without OIDC, an attestation, a
 NuGet push, a tag or a release. Otherwise the `publish` job, which needs both, the only one in the `preview` environment
