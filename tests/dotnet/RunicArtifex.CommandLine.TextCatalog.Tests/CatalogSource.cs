@@ -9,7 +9,7 @@ namespace RunicArtifex.CommandLine.TextCatalog.Tests;
 internal sealed record SourceMessage(string Name, int Line, IReadOnlyList<string> Inputs, IReadOnlyList<string> Variables, string Text);
 
 /// <summary>
-/// Reads one locale's source file of the rax-command-line catalog, which uses a small RMF2 subset: nested groups,
+/// Reads one locale's source file of the rax-command-line catalog, which uses a small RAMF2 subset: nested groups,
 /// one-line messages, and messages with <c>.input</c> declarations and a quoted pattern. The compiler checks the syntax
 /// at build time; this reader gives the tests each locale's own inputs and text, which the compiled catalog merges.
 /// </summary>
@@ -17,7 +17,7 @@ internal static partial class CatalogSource
 {
     public static IReadOnlyDictionary<string, SourceMessage> Load(string locale)
     {
-        string file = Path.Combine(AppContext.BaseDirectory, "catalog", locale + ".rmf2");
+        string file = Path.Combine(AppContext.BaseDirectory, "catalog", locale + ".ramf2");
         string[] lines = File.ReadAllLines(file);
         var messages = new Dictionary<string, SourceMessage>(StringComparer.Ordinal);
         var groups = new List<string>();
@@ -28,7 +28,7 @@ internal static partial class CatalogSource
             if (line.Length == 0 || line.StartsWith('#')) continue;
             if (line == "}")
             {
-                if (groups.Count == 0) throw new FormatException($"{locale}.rmf2:{number}: unexpected '}}'.");
+                if (groups.Count == 0) throw new FormatException($"{locale}.ramf2:{number}: unexpected '}}'.");
                 groups.RemoveAt(groups.Count - 1);
                 continue;
             }
@@ -40,7 +40,7 @@ internal static partial class CatalogSource
             }
 
             Match message = Message().Match(line);
-            if (!message.Success) throw new FormatException($"{locale}.rmf2:{number}: '{line}' is outside the subset this catalog uses.");
+            if (!message.Success) throw new FormatException($"{locale}.ramf2:{number}: '{line}' is outside the subset this catalog uses.");
             string name = string.Join('.', [.. groups, message.Groups[1].Value]);
             var inputs = new List<string>();
             string text = message.Groups[2].Value;
@@ -49,7 +49,7 @@ internal static partial class CatalogSource
                 while (++index < lines.Length && Input().Match(lines[index].Trim()) is { Success: true } input) inputs.Add(input.Groups[1].Value);
                 string pattern = index < lines.Length ? lines[index].Trim() : "";
                 if (!pattern.StartsWith("{{", StringComparison.Ordinal) || !pattern.EndsWith("}}", StringComparison.Ordinal))
-                    throw new FormatException($"{locale}.rmf2:{number}: {name} needs a {{{{...}}}} pattern after its .input lines.");
+                    throw new FormatException($"{locale}.ramf2:{number}: {name} needs a {{{{...}}}} pattern after its .input lines.");
                 text = pattern[2..^2];
             }
 
@@ -57,10 +57,10 @@ internal static partial class CatalogSource
             foreach (Match variable in Variable().Matches(text))
                 if (!variables.Contains(variable.Groups[1].Value)) variables.Add(variable.Groups[1].Value);
             if (!messages.TryAdd(name, new SourceMessage(name, number, inputs, variables, text)))
-                throw new FormatException($"{locale}.rmf2:{number}: {name} is defined twice.");
+                throw new FormatException($"{locale}.ramf2:{number}: {name} is defined twice.");
         }
 
-        if (groups.Count > 0) throw new FormatException($"{locale}.rmf2: group '{groups[^1]}' is not closed.");
+        if (groups.Count > 0) throw new FormatException($"{locale}.ramf2: group '{groups[^1]}' is not closed.");
         return messages;
     }
 

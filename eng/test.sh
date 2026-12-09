@@ -16,14 +16,12 @@ dotnet build "$solution" -c Release --no-restore -p:RaxCommandLineBuildMode=Veri
 # TUnit test applications on Microsoft.Testing.Platform. Each writes a TRX report and Cobertura coverage to
 # artifacts/test-results/<suite>, which CI uploads; see CONTRIBUTING.md. A failing suite does not stop the
 # others, so one run reports every failure.
-# The TextCatalog suite is out of the solution and this list until it moves to Translations 0.17 (rename plan §6.4,
-# step C2): it compiles the framework-text catalog, which 0.16 ships in the renamed format, with the released
-# Runic.Translations.Build, which compiles a project's own catalog only in the former one.
 failed_suites=""
 for project in \
   tests/dotnet/RunicArtifex.CommandLine.Contracts.Tests/RunicArtifex.CommandLine.Contracts.Tests.csproj \
   tests/dotnet/RunicArtifex.CommandLine.Hosting.Tests/RunicArtifex.CommandLine.Hosting.Tests.csproj \
   tests/dotnet/RunicArtifex.CommandLine.Processes.Tests/RunicArtifex.CommandLine.Processes.Tests.csproj \
+  tests/dotnet/RunicArtifex.CommandLine.TextCatalog.Tests/RunicArtifex.CommandLine.TextCatalog.Tests.csproj \
   tests/dotnet/RunicArtifex.CommandLine.Tests/RunicArtifex.CommandLine.Tests.csproj; do
   suite="$(basename "$project" .csproj)"
   results="$root/artifacts/test-results/$suite"
