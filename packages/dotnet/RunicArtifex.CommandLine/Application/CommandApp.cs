@@ -158,6 +158,7 @@ public sealed class CommandApp
                         Continuation = continuation,
                         ShutdownProtection = signals?.Protection,
                         QuietStandardError = JsonOutput.QuietStandardError,
+                        RenamedEnvironmentMessage = settings.GetEnvironmentVariable is { } read ? RenamedEnvironment.Message(read) : null,
                     },
                     debug is null ? sink : new CommandDebugOutput.FlushingSink(sink, debug), cancellation.Token).ConfigureAwait(false);
                 // Only a successful invocation that nobody asked to stop hands its continuation back.

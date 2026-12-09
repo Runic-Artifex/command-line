@@ -1,8 +1,8 @@
 <Project>
-  <!-- Keep in sync with rax-sdk eng/build/release-links.targets. -->
+  <!-- Keep in sync with sdk's eng/build/release-links.targets. -->
   <!-- Links that leave a package point at the release tag, v$(PackageVersion),
        never at the main branch: the packed README, diagnostic help links and
-       experimental API links. rax-sdk keeps the same file and documents it in
+       experimental API links. sdk keeps the same file and documents it in
        its eng/build/README.md. -->
   <PropertyGroup>
     <RaxReleaseTag Condition="'$(RaxReleaseTag)' == ''">v$(PackageVersion)</RaxReleaseTag>
@@ -55,7 +55,7 @@ internal static class RaxReleaseLinks
   <!-- RaxPackDiagnosticsHelpLinks=true packs buildTransitive/$(PackageId).props,
        which gives package consumers RaxDiagnosticsHelpLinkBase at this release,
        for the HelpLink of the Error and Warning tasks in the package's targets:
-       HelpLink="$(RaxDiagnosticsHelpLinkBase)runicbridge014". Repository
+       HelpLink="$(RaxDiagnosticsHelpLinkBase)raxbridge014". Repository
        builds get the property from this file. -->
   <Target Name="RaxPackDiagnosticsHelpLinks" BeforeTargets="_GetPackageFiles" Condition="'$(RaxPackDiagnosticsHelpLinks)' == 'true'">
     <PropertyGroup>

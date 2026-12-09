@@ -114,7 +114,7 @@ The result is `Normalized: STONE AND GOLD`, `Word count: 3` and `Health: ready`.
 ## 7. Localized presentation
 
 [`localized`](localized/README.md) adds optional English/German text resolution
-through Runic Translations. The core Command Line package stays dependency-free;
+through Runic Artifex Translations. The core Command Line package stays dependency-free;
 the example selects culture through `RCLI_EXAMPLE_CULTURE` while keeping command
 tokens and JSON protocol identifiers stable. Command Line and Translations use
 their own package versions.
@@ -143,7 +143,7 @@ The comparison baseline is SDK commit `81c1f8b5`, before the CLI follow-up.
 
 | Surface | Before | Current setup |
 | --- | --- | --- |
-| `runic doctor` | Main wired parser, scope factory, executor and presentation, alongside duplicated help. | `CommandApp` and generated metadata own ordinary invocation/help; domain operations remain in the tool. |
+| `rax doctor` | Main wired parser, scope factory, executor and presentation, alongside duplicated help. | `CommandApp` and generated metadata own ordinary invocation/help; domain operations remain in the tool. |
 | Translations | Main handled help/version/parse/execute branches and a custom system console. | `CommandApp` and Spectre own common mechanics; the existing domain sink and transport spelling stay explicit. |
 | Asset packer | Manual startup/execution glue; JSON selection could still produce human text. | Shared runner, typed catalog and a sink that dispatches JSON through the protocol formatter. |
 

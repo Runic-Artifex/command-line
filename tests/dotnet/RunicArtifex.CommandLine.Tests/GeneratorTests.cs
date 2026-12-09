@@ -495,7 +495,7 @@ internal sealed class GeneratorTests
         AssertEx.True(warnings.All(static diagnostic => diagnostic.Severity == DiagnosticSeverity.Warning));
         AssertEx.Equal(
             "Command 'plain' returns 'Report' through JSON context 'PlainContext', which does not use camelCase: payload properties would be serialized PascalCase, "
-            + "while Runic payloads are camelCase; add [JsonSourceGenerationOptions(PropertyNamingPolicy = JsonKnownNamingPolicy.CamelCase)] to the context",
+            + "while Runic Artifex payloads are camelCase; add [JsonSourceGenerationOptions(PropertyNamingPolicy = JsonKnownNamingPolicy.CamelCase)] to the context",
             warnings[0].GetMessage(System.Globalization.CultureInfo.InvariantCulture));
         AssertEx.True(warnings[1].GetMessage(System.Globalization.CultureInfo.InvariantCulture).StartsWith("Command 'snake' returns", StringComparison.Ordinal));
         // The warning points at the [CommandResult] attribute, where a #pragma can suppress it, and the commands are still generated.

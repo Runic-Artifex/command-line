@@ -242,7 +242,7 @@ internal sealed unsafe class UnixGroupProcess : ChildProcess
         var thread = new Thread(static state => ((UnixGroupProcess)state!).WaitForExit(), 128 * 1024)
         {
             IsBackground = true,
-            Name = "Runic process exit",
+            Name = "Runic Artifex process exit",
         };
         thread.Start(this);
     }

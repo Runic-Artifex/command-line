@@ -1,9 +1,9 @@
 # Conformance driver
 
 The language-neutral conformance driver runs a corpus against any implementation through a small adapter process in the
-implementation's language. Its core is rax-sdk's
+implementation's language. Its core is sdk's
 [`eng/conformance/core`](https://github.com/Runic-Artifex/sdk/tree/main/eng/conformance/core), vendored here
-unchanged (R7 G11, T1-15); the adapter protocol is rax-sdk's
+unchanged (R7 G11, T1-15); the adapter protocol is sdk's
 [`eng/conformance/PROTOCOL.md`](https://github.com/Runic-Artifex/sdk/blob/main/eng/conformance/PROTOCOL.md).
 This repository has one corpus module, Command Line ([below](#command-line)).
 
@@ -12,23 +12,23 @@ bun eng/conformance/cli.ts dotnet-commandline   # build the .NET adapter, run ev
 bun eng/conformance/cli.ts list | cases [--write] | lint
 ```
 
-The development shell (`flake.nix`) provides Bun 1.4.4, the version rax-sdk pins.
+The development shell (`flake.nix`) provides Bun 1.4.4, the version sdk pins.
 
 | Path | Content |
 | --- | --- |
 | [`cli.ts`](cli.ts) | the command's entry point, which registers this repository's corpus modules |
 | [`implementations.json`](implementations.json) | each implementation: its corpus, roles, adapter build and command, and status file |
 | [`commandline/`](commandline) | the Command Line module (`commandline/1`) |
-| [`core/`](core) | rax-sdk's driver core, vendored: never edit it here |
-| [`core.vendor.json`](core.vendor.json) | the stamp: the rax-sdk commit and the SHA-256 of each vendored file |
-| [`vendor.mjs`](vendor.mjs) | the freshness check and the update (the same script is in runic-translations-sdk) |
+| [`core/`](core) | sdk's driver core, vendored: never edit it here |
+| [`core.vendor.json`](core.vendor.json) | the stamp: the sdk commit and the SHA-256 of each vendored file |
+| [`vendor.mjs`](vendor.mjs) | the freshness check and the update (the same script is in Translations) |
 
 ## The vendored core
 
-`core/` is a copy of rax-sdk's `eng/conformance/core` at the commit in `core.vendor.json`. A change to the core goes
-to rax-sdk first; this repository then updates its copy.
+`core/` is a copy of sdk's `eng/conformance/core` at the commit in `core.vendor.json`. A change to the core goes
+to sdk first; this repository then updates its copy.
 
-**Update it** from a rax-sdk commit or branch, from the repository root:
+**Update it** from an sdk commit or branch, from the repository root:
 
 ```sh
 bun eng/conformance/vendor.mjs update <commit>   # or main; replaces core/ and rewrites the stamp
@@ -37,16 +37,16 @@ bun test eng/conformance/vendor.test.mjs
 bun eng/conformance/cli.ts                       # and each implementation, once there are some
 ```
 
-Pin a commit on rax-sdk's `main`. A stacked change may pin a rax-sdk pull request's head commit until it merges, then
-moves to the merge commit. `update` and `upstream` fetch rax-sdk over the network, or read a local clone that has the
+Pin a commit on sdk's `main`. A stacked change may pin an sdk pull request's head commit until it merges, then
+moves to the merge commit. `update` and `upstream` fetch sdk over the network, or read a local clone that has the
 commit with `--sdk <dir>`.
 
 **Checks:**
 
 - `vendor.mjs check` (offline): each file of `core/` has the stamp's hash, and the stamp lists exactly the files of
-  `core/`. Line endings do not count. A local edit fails with a hint to update from rax-sdk instead.
+  `core/`. Line endings do not count. A local edit fails with a hint to update from sdk instead.
   `vendor.test.mjs` runs it in the `workflows` job of every CI run, and shows that a one-byte edit fails.
-- `vendor.mjs upstream [<ref>]` (network): the stamp and the copy match rax-sdk at the pinned commit, or at `<ref>`
+- `vendor.mjs upstream [<ref>]` (network): the stamp and the copy match sdk at the pinned commit, or at `<ref>`
   (`upstream main` shows whether the pin is behind). This catches a stamp edited by hand. CI runs it only when
   `core/` or `core.vendor.json` changes, as the Cargo.lock checks run only when the lock changes (R1 section 7), so an
   ordinary pull request does not depend on reaching GitHub.

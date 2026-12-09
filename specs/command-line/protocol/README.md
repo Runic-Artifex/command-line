@@ -58,7 +58,7 @@ Success has `success: true`, `exitCode: 0`, a supported non-null
 informational success code instead of 0, such as Windows Installer's 3010
 ("success, restart required"); the envelope then reports that code with
 `success: true` (see [`examples/informational-success.json`](examples/informational-success.json)).
-Readers before Runic Command Line 0.12 reject such an envelope. Failure has
+Readers before Runic Artifex Command Line 0.12 reject such an envelope. Failure has
 `success: false`, a nonzero `exitCode`, `payloadType: null`, `payload: null`,
 and a fault. A failure MUST NOT report 0, and SHOULD NOT report another
 multiple of 256, which Linux and macOS truncate to zero in the process status.
@@ -235,7 +235,7 @@ A diagnostic contains every key below in this output order:
   those; `binding` does not change with the value name, the dialect or the
   culture, so a client that needs to know which input was wrong reads
   `binding`. A diagnostic that names no declared binding, or more than one,
-  omits it. Since Runic Command Line 0.13.0; earlier version-1 readers ignore
+  omits it. Since Command Line 0.13.0; earlier version-1 readers ignore
   it. See [`examples/missing-argument.json`](examples/missing-argument.json).
 - `helpUri` is optional and follows `arguments` and `binding`; see [Help links](#help-links).
 
@@ -313,7 +313,7 @@ empty or every character has the `White_Space` property.
    `retryable` false and no help link. The steps below do not apply.
 2. A well-formed code is kept, whether it is a library `RAXCLI` code, an
    application-range `RAXCLI8xxx` code, or an application's own prefix such as
-   `RAS1001`. The message is sanitized. If the original message has technical
+   `RAXAS1001`. The message is sanitized. If the original message has technical
    content, or the sanitized message is only whitespace, the message becomes
    the fault redaction note (see
    [`examples/redacted-fault.json`](examples/redacted-fault.json)).
@@ -341,7 +341,7 @@ notes are presentation text: the fault note `The command failed; details were
 redacted.`, the diagnostic content note `The diagnostic content was redacted.`
 and the diagnostic message note `The diagnostic message was redacted.` are their
 English defaults, and a writer MAY present them in the user's language like
-other messages (Runic Command Line resolves them through the `redaction.*` text
+other messages (Command Line resolves them through the `redaction.*` text
 keys). The writer cases expect the English defaults.
 
 Sanitization never changes `exitCode`, which comes from the command's exit
@@ -495,7 +495,7 @@ not supported.
 ## Examples, writer cases and escaping profiles
 
 The codes `RAXCLI2001`, `RAXCLI3000` and `RAXCLI3001` in the examples and corpora are
-illustrative. Runic Command Line does not emit them, and an implementation
+illustrative. Command Line does not emit them, and an implementation
 should not define them as library codes.
 
 The examples are value-normative. A writer conforms when, for every case in
@@ -507,7 +507,7 @@ arrays with equal elements in the same order, or objects with the same member
 names and equal values in any member order.
 
 Byte identity with the examples is required only of a writer that claims an
-escaping profile. The protocol names one, `dotnet`: what Runic Command Line's
+escaping profile. The protocol names one, `dotnet`: what Command Line's
 .NET writer produces. A `dotnet` writer writes:
 
 - compact JSON with no whitespace between tokens; the envelope, fault and
@@ -562,7 +562,7 @@ version assigns is written raw by a runtime with that version. The examples
 contain no such code point, so their bytes do not change with the runtime, and a
 writer that implements the profile with another Unicode version still matches
 every example byte for byte. Another writer may escape differently and still
-conform. Runic Command Line's ASCII escaping option writes the `dotnet` profile
+conform. Command Line's ASCII escaping option writes the `dotnet` profile
 with every remaining non-ASCII scalar escaped as well; it is value-equal to the
 profile.
 

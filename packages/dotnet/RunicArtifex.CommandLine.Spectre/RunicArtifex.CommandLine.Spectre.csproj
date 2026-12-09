@@ -4,7 +4,7 @@
     <TargetFramework>$(RaxCommandLineDefaultTargetFramework)</TargetFramework>
     <RaxCommandLineShippingProject>true</RaxCommandLineShippingProject>
     <PackageId>RunicArtifex.CommandLine.Spectre</PackageId>
-    <Description>Spectre.Console presentation for Runic Command Line applications.</Description>
+    <Description>Spectre.Console presentation for Runic Artifex Command Line applications.</Description>
     <PackageReadmeFile>README.md</PackageReadmeFile>
     <IsPackable>true</IsPackable>
   </PropertyGroup>

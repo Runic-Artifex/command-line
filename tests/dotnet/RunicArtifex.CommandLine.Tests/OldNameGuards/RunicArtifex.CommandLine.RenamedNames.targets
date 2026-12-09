@@ -4,7 +4,7 @@
        Old-name guards (D079.11), shipped through 1.0.x and removed in 2.0:
        RAXCLI7001: an old package ID is in the package graph (a PackageReference, or a package that NuGet resolved);
        RAXCLI7002: the project sets an old public MSBuild property or item;
-       RAXCLI7003: an old environment variable is set.
+       RAXCLI7003: an old environment variable is set, and its new name is not.
        Each name is reported once. A root package imports this file once, also when two of the family's packages ship it. -->
   <PropertyGroup>
     <_RaxCommandLineRenamedNamesImported>true</_RaxCommandLineRenamedNamesImported>
@@ -22,10 +22,10 @@
     <_RaxCommandLineRenamedName Include="RunicExampleKept" NewName="RaxExampleKept" Kind="property" Condition="'$(RunicExampleKept)' != '' and '$(RaxExampleKept)' == ''" />
     <_RaxCommandLineRenamedName Include="RunicExampleUnset" NewName="RaxExampleUnset" Kind="property" Condition="'$(RunicExampleUnset)' != ''" />
   </ItemGroup>
-  <!-- Old environment variables. -->
+  <!-- Old environment variables, reported while the new name is unset. -->
   <ItemGroup>
-    <_RaxCommandLineRenamedEnvironmentVariable Include="RUNIC_EXAMPLE_SET" NewName="RAX_EXAMPLE_SET" Condition="'$([System.Environment]::GetEnvironmentVariable(`RUNIC_EXAMPLE_SET`))' != ''" />
-    <_RaxCommandLineRenamedEnvironmentVariable Include="RUNIC_EXAMPLE_UNSET" NewName="RAX_EXAMPLE_UNSET" Condition="'$([System.Environment]::GetEnvironmentVariable(`RUNIC_EXAMPLE_UNSET`))' != ''" />
+    <_RaxCommandLineRenamedEnvironmentVariable Include="RUNIC_EXAMPLE_SET" NewName="RAX_EXAMPLE_SET" Condition="'$([System.Environment]::GetEnvironmentVariable(`RUNIC_EXAMPLE_SET`))' != '' and '$([System.Environment]::GetEnvironmentVariable(`RAX_EXAMPLE_SET`))' == ''" />
+    <_RaxCommandLineRenamedEnvironmentVariable Include="RUNIC_EXAMPLE_UNSET" NewName="RAX_EXAMPLE_UNSET" Condition="'$([System.Environment]::GetEnvironmentVariable(`RUNIC_EXAMPLE_UNSET`))' != '' and '$([System.Environment]::GetEnvironmentVariable(`RAX_EXAMPLE_UNSET`))' == ''" />
   </ItemGroup>
 
   <!-- ErrorAndContinue reports every old name, not only the first. -->
@@ -33,7 +33,7 @@
           Condition="('@(_RaxCommandLineRenamedName)' != '' or '@(_RaxCommandLineRenamedEnvironmentVariable)' != '') and '$(DesignTimeBuild)' != 'true' and '$(_TargetAssemblyProjectName)' == '' and !$(MSBuildProjectName.EndsWith('_wpftmp'))">
     <Error Code="RAXCLI7002" File="$(MSBuildProjectFullPath)" HelpLink="$(RaxDiagnosticsHelpLinkBase)raxcli7002" ContinueOnError="ErrorAndContinue"
            Condition="'@(_RaxCommandLineRenamedName)' != ''"
-           Text="The Runic Command Line build %(_RaxCommandLineRenamedName.Kind) %(_RaxCommandLineRenamedName.Identity) is renamed to %(_RaxCommandLineRenamedName.NewName). The old name no longer applies; rename it in $(MSBuildProjectFile), its imports or the command line." />
+           Text="The Runic Artifex Command Line build %(_RaxCommandLineRenamedName.Kind) %(_RaxCommandLineRenamedName.Identity) is renamed to %(_RaxCommandLineRenamedName.NewName). The old name no longer applies; rename it in $(MSBuildProjectFile), its imports or the command line." />
     <Error Code="RAXCLI7003" File="$(MSBuildProjectFullPath)" HelpLink="$(RaxDiagnosticsHelpLinkBase)raxcli7003" ContinueOnError="ErrorAndContinue"
            Condition="'@(_RaxCommandLineRenamedEnvironmentVariable)' != ''"
            Text="The environment variable %(_RaxCommandLineRenamedEnvironmentVariable.Identity) is renamed to %(_RaxCommandLineRenamedEnvironmentVariable.NewName). The old name no longer applies; set %(_RaxCommandLineRenamedEnvironmentVariable.NewName) instead and remove %(_RaxCommandLineRenamedEnvironmentVariable.Identity) from the environment." />

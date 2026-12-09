@@ -3,7 +3,7 @@
   "decision": "D079.11: build errors for old package IDs in the graph and for renamed MSBuild names and environment variables, through 1.0.x, removed in 2.0",
   "family": {
     "token": "RaxCommandLine",
-    "buildName": "Runic Command Line",
+    "buildName": "Runic Artifex Command Line",
     "helpLinkBase": "$(RaxDiagnosticsHelpLinkBase)",
     "diagnostics": {
       "packages": "RAXCLI7001",
@@ -16,7 +16,12 @@
     "input": "eng/rename/old-names.json",
     "outputs": [
       "packages/dotnet/RunicArtifex.CommandLine/buildTransitive/RunicArtifex.CommandLine.RenamedNames.targets"
-    ]
+    ],
+    "environmentSource": {
+      "path": "packages/dotnet/RunicArtifex.CommandLine/Application/RenamedEnvironmentVariables.g.cs",
+      "namespace": "RunicArtifex.CommandLine",
+      "class": "RenamedEnvironmentVariables"
+    }
   },
   "packages": [
     {
@@ -37,5 +42,18 @@
     }
   ],
   "msbuild": [],
-  "environment": []
+  "environment": [
+    {
+      "old": "RUNIC_COMMANDLINE_OUTPUT",
+      "new": "RAX_COMMANDLINE_OUTPUT"
+    },
+    {
+      "old": "RUNIC_COMMANDLINE_NO_INPUT",
+      "new": "RAX_COMMANDLINE_NO_INPUT"
+    },
+    {
+      "old": "RUNIC_COMMANDLINE_DEBUG",
+      "new": "RAX_COMMANDLINE_DEBUG"
+    }
+  ]
 }

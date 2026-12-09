@@ -4,7 +4,7 @@ name: CI
 # and for a version or release commit on main (eng/ci/full-run-paths.txt); on a pull request or another push to main,
 # each platform's jobs run only when it changes a path that can behave differently there (eng/ci/macos-paths.txt,
 # eng/ci/windows-paths.txt). A run that runs both runs every job and uploads the ci-full-run artifact; Publish preview
-# and the rax-sdk train take a commit's packages only from such a full green run on main (CONTRIBUTING.md, "CI
+# and the sdk train take a commit's packages only from such a full green run on main (CONTRIBUTING.md, "CI
 # triggers and platform jobs").
 on:
   push:
@@ -57,7 +57,7 @@ jobs:
             event=push-range
           fi
           bash eng/ci/platform-changes.sh --event "$event" HEAD^1 HEAD
-      # Publish preview and the rax-sdk train take a commit's packages only from a full green run on main and find it
+      # Publish preview and the sdk train take a commit's packages only from a full green run on main and find it
       # by this artifact (CONTRIBUTING.md, "CI triggers and platform jobs").
       - name: Mark the full run
         if: steps.paths.outputs.full == 'true' && github.event_name != 'pull_request'
@@ -96,7 +96,7 @@ jobs:
           echo "$ACTIONLINT_SHA256  $archive" | sha256sum --check --strict
           tar -xzf "$archive" -C "$RUNNER_TEMP" actionlint
           "$RUNNER_TEMP/actionlint" -color
-      # A first-party reusable workflow (the rax-sdk train gate) is pinned to a full commit SHA that may have no
+      # A first-party reusable workflow (sdk's train gate) is pinned to a full commit SHA that may have no
       # tag; its comment names that commit instead of a version.
       - name: Require pinned remote actions
         run: |
@@ -114,15 +114,15 @@ jobs:
         with:
           bun-version: 1.4.4
       # The vendored conformance driver core (eng/conformance/README.md). Offline, on every run: the copy matches its
-      # stamp. The comparison with rax-sdk at the pinned commit needs the network, so it runs only when the copy or the
-      # stamp changes, as the Cargo.lock checks run only on lock changes (rax-sdk R1 section 7).
+      # stamp. The comparison with sdk at the pinned commit needs the network, so it runs only when the copy or the
+      # stamp changes, as the Cargo.lock checks run only on lock changes (sdk R1 section 7).
       - name: Test the vendored conformance driver core
         run: bun test eng/conformance/vendor.test.mjs
       # The old-name guards (eng/rename/README.md): the generated guard files match their inputs. The managed suites run
       # them in MSBuild (OldNameGuardsTests).
       - name: Test the old-name guards' generated files
         run: bun test eng/rename/old-names.test.mjs
-      - name: Compare the vendored conformance driver core with rax-sdk
+      - name: Compare the vendored conformance driver core with sdk
         run: |
           if git diff --quiet HEAD^1 HEAD -- eng/conformance/core eng/conformance/core.vendor.json; then
             echo "The vendored core and its stamp are unchanged; the offline check covers them."

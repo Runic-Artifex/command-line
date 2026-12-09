@@ -1,6 +1,6 @@
-# Runic Command Line
+# Runic Artifex Command Line
 
-Runic Command Line is a NativeAOT-friendly .NET command application framework.
+Runic Artifex Command Line is a NativeAOT-friendly .NET command application framework.
 It supplies a parser-neutral catalog, typed execution, generated bindings, and
 predictable human or JSON output without depending on a UI framework.
 
@@ -123,17 +123,17 @@ job passed, or a macOS job was skipped because the pull request changes none of 
 paths; it is the check to require before merging. CI also lints workflows
 with actionlint and requires remote actions pinned to a full commit SHA followed by
 a `# vX.Y.Z` comment; update both together from the tag's commit. A first-party
-reusable workflow (rax-sdk's train gate) is pinned to a full commit SHA with a
+reusable workflow (sdk's train gate) is pinned to a full commit SHA with a
 comment that names that commit. Report
 vulnerabilities as described in [SECURITY.md](SECURITY.md).
 
 ## Releases
 
 The four NuGet package identities release together, independently from the
-Runic SDK. See [the release guide](eng/release/README.md). The latest published
+Runic Artifex SDK. See [the release guide](eng/release/README.md). The latest published
 release is `0.16.0`, the Runic Artifex rename: the first release under the
 `RunicArtifex.CommandLine*` package IDs, with no other API change. It is an
-ordinary release, not part of a train; Runic Translations 0.17.0 and Runic SDK
+ordinary release, not part of a train; Runic Artifex Translations 0.17.0 and SDK
 0.25.0 follow it. See its [upgrade notes](eng/release/notes/0.16.0.md); 0.15.0
 was the last release under the former `Runic.CommandLine*` IDs. <!-- rax-rename: keep -->
 The next release is `0.17.0` (its [upgrade notes](eng/release/notes/0.17.0.md)).

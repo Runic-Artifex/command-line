@@ -65,7 +65,7 @@ File.WriteAllBytes(output, buffer.ToArray());
 return 0;
 
 // The catalog message name: each hyphen is removed and the letter after it capitalized
-// (help.show-help is help.showHelp), as Runic.Translations.CommandLine looks messages up.
+// (help.show-help is help.showHelp), as RunicArtifex.Translations.CommandLine looks messages up.
 static string MessageName(string key)
 {
     var name = new StringBuilder(key.Length);

@@ -95,6 +95,9 @@ public sealed class CommandExecutionRequest
     // Set by CommandApp and the hosting adapter from CommandJsonOutputOptions.QuietStandardError.
     internal bool QuietStandardError { get; init; }
 
+    // Set by CommandApp when a variable of a former name is set (RAXCLI7003); see RenamedEnvironment.
+    internal string? RenamedEnvironmentMessage { get; init; }
+
     internal ICommandConsole HandlerConsole => Invocation.OutputClassification.Mode == CommandOutputMode.Json
         ? new MachineHandlerConsole(QuietStandardError ? new StandardErrorDiscardingConsole(Console) : Console) : Console;
 

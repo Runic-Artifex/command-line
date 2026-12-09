@@ -922,7 +922,7 @@ internal sealed class ProcessRunnerTests
         Directory.CreateDirectory(directory);
         string script = Path.Combine(directory, "echo-args.cmd");
         string marker = Path.Combine(directory, "injected.txt");
-        await File.WriteAllTextAsync(script, "@echo off\r\necho RUNIC-BATCH-RAN\r\necho [%*]\r\n", Encoding.ASCII).ConfigureAwait(false);
+        await File.WriteAllTextAsync(script, "@echo off\r\necho RAX-BATCH-RAN\r\necho [%*]\r\n", Encoding.ASCII).ConfigureAwait(false);
         try
         {
             var observer = new RecordingObserver();
@@ -957,7 +957,7 @@ internal sealed class ProcessRunnerTests
                 .ConfigureAwait(false);
             AssertExited(ran, 0);
             string output = ran.StandardOutput.Text;
-            TestAssert.True(output.Contains("RUNIC-BATCH-RAN", StringComparison.Ordinal), output);
+            TestAssert.True(output.Contains("RAX-BATCH-RAN", StringComparison.Ordinal), output);
             TestAssert.True(output.Contains("left pad", StringComparison.Ordinal), output);
             TestAssert.True(output.Contains("two  spaces", StringComparison.Ordinal), output);
             TestAssert.True(output.Contains("@scope/name@1.0.0", StringComparison.Ordinal), output);

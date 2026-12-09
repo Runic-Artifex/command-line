@@ -4,8 +4,8 @@ using System.Text;
 namespace RunicArtifex.CommandLine.Tests;
 
 // The old-name guards of the Runic Artifex rename (D079.11). buildTransitive/RunicArtifex.CommandLine.targets imports
-// RunicArtifex.CommandLine.RenamedNames.targets, which eng/rename/old-names.mjs generates from eng/rename/old-names.json; 0.15
-// ships its lists empty. OldNameGuards/ holds the same file generated from a test-only list (eng/rename/old-names.test.mjs
+// RunicArtifex.CommandLine.RenamedNames.targets, which eng/rename/old-names.mjs generates from eng/rename/old-names.json (0.16
+// lists the four former package IDs, 0.17 also the three former variables). OldNameGuards/ holds the same file generated from a test-only list (eng/rename/old-names.test.mjs
 // checks that both files are current), so these cases need no JavaScript runtime.
 internal sealed class OldNameGuardsTests
 {
@@ -48,13 +48,26 @@ internal sealed class OldNameGuardsTests
         AssertEx.Equal(5, errors.Length, output);
         foreach (string expected in new[]
         {
-            "error RAXCLI7002: The Runic Command Line build property RunicExampleProperty is renamed to RaxExampleProperty. The old name no longer applies; rename it in App.proj, its imports or the command line.",
-            "error RAXCLI7002: The Runic Command Line build item RunicExampleItem is renamed to RaxExampleItem.",
+            "error RAXCLI7002: The Runic Artifex Command Line build property RunicExampleProperty is renamed to RaxExampleProperty. The old name no longer applies; rename it in App.proj, its imports or the command line.",
+            "error RAXCLI7002: The Runic Artifex Command Line build item RunicExampleItem is renamed to RaxExampleItem.",
             "error RAXCLI7003: The environment variable RUNIC_EXAMPLE_SET is renamed to RAX_EXAMPLE_SET. The old name no longer applies; set RAX_EXAMPLE_SET instead",
             "error RAXCLI7001: App references the package Runic.Example.Direct, directly or through another package. It is renamed to RunicArtifex.Example.Direct, and packages of the old and the new names do not work together. Run rax migrate",
             "error RAXCLI7001: App references the package Runic.Example.Transitive, directly or through another package. It is renamed to RunicArtifex.Example.Transitive,",
         })
             AssertEx.Equal(1, errors.Count(line => line.Contains(expected, StringComparison.Ordinal)), expected + "\n" + output);
+        return ValueTask.CompletedTask;
+    }
+
+    [Test, DisplayName("old-name-guards/a-variable-set-beside-its-new-name-is-quiet")]
+    public ValueTask VariableBesideItsNewNameIsQuiet()
+    {
+        // A launcher that serves releases of both names sets both; the new one applies.
+        using var directory = new FixtureDirectory();
+        (int exitCode, string output) = Build(directory.Project(directory.TestOnlyImports()),
+            new Dictionary<string, string> { ["RAX_EXAMPLE_SET"] = "1" }, []);
+        AssertEx.True(exitCode != 0, output);
+        AssertEx.True(!output.Contains("RAXCLI7003", StringComparison.Ordinal), output);
+        AssertEx.True(output.Contains("RAXCLI7002", StringComparison.Ordinal), output);
         return ValueTask.CompletedTask;
     }
 
@@ -79,7 +92,10 @@ internal sealed class OldNameGuardsTests
         return root;
     }
 
-    private static (int ExitCode, string Output) Build(string project, params string[] arguments)
+    private static (int ExitCode, string Output) Build(string project, params string[] arguments) =>
+        Build(project, new Dictionary<string, string>(), arguments);
+
+    private static (int ExitCode, string Output) Build(string project, IReadOnlyDictionary<string, string> environment, string[] arguments)
     {
         var start = new ProcessStartInfo("dotnet")
         {
@@ -94,6 +110,7 @@ internal sealed class OldNameGuardsTests
         start.Environment["DOTNET_CLI_TELEMETRY_OPTOUT"] = "1";
         start.Environment["DOTNET_NOLOGO"] = "1";
         start.Environment["RUNIC_EXAMPLE_SET"] = "1";
+        foreach ((string name, string value) in environment) start.Environment[name] = value;
         using Process process = Process.Start(start) ?? throw new InvalidOperationException("Could not start dotnet.");
         Task<string> output = process.StandardOutput.ReadToEndAsync();
         Task<string> error = process.StandardError.ReadToEndAsync();

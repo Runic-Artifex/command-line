@@ -148,7 +148,7 @@ internal sealed class LocalizationTests
             new("RAXCLI8003", "index-empty", "\u0007", CommandDiagnosticPhase.Execution, CommandDiagnosticSeverity.Warning),
         ];
         CommandResponse<TestResult> response = CommandResponse.Failure<TestResult>("req-redacted", "pack", 10,
-            new CommandFault("RAS1001", "Could not read /home/ada/atlas.png."), diagnostics);
+            new CommandFault("RAXAS1001", "Could not read /home/ada/atlas.png."), diagnostics);
         var human = new MemoryCommandConsole();
         await CommandOutputDispatcher.DispatchAsync(CommandOutputMode.Human, human, context.Culture, response, new TestCodec(), context);
         AssertEx.Equal("Inhalt ausgeblendet.\nMeldung ausgeblendet.\nBefehl fehlgeschlagen, Einzelheiten ausgeblendet.\n", human.StandardError);

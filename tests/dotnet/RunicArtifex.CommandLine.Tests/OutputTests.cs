@@ -309,7 +309,7 @@ internal sealed class OutputTests
     [Test, DisplayName("output/unsafe-fault-message-keeps-well-formed-code")]
     public ValueTask UnsafeMessageKeepsWellFormedCode()
     {
-        foreach (string code in new[] { "RAXCLI3001", "RAXCLI8042", "RAS1001", "ACME.IO_FAILURE-2" })
+        foreach (string code in new[] { "RAXCLI3001", "RAXCLI8042", "RAXAS1001", "ACME.IO_FAILURE-2" })
         {
             var fault = new CommandFault(
                 code,
@@ -347,8 +347,8 @@ internal sealed class OutputTests
         foreach (string message in new[] { "System.IO.IOException: denied", @"C:\Users\ada\atlas.png", @"\\server\share", "/tmp/rax/x" })
         {
             CommandFault sanitized = CommandResponse.Failure<TestResult>(
-                "req-keep", "pack", 10, new CommandFault("RAS1001", message)).Fault!;
-            AssertEx.Equal("RAS1001", sanitized.Code);
+                "req-keep", "pack", 10, new CommandFault("RAXAS1001", message)).Fault!;
+            AssertEx.Equal("RAXAS1001", sanitized.Code);
             AssertEx.Equal("The command failed; details were redacted.", sanitized.Message);
         }
 
@@ -358,7 +358,7 @@ internal sealed class OutputTests
     [Test, DisplayName("output/invalid-fault-code-collapses-to-raxcli5000")]
     public ValueTask InvalidCodeCollapsesToSoftwareFailure()
     {
-        foreach (string code in new[] { "ras1001", "1001", "RAS 1001", "RAS/1001", "RAS\u001b1001", new string('A', 65) })
+        foreach (string code in new[] { "raxas1001", "1001", "RAS 1001", "RAS/1001", "RAS\u001b1001", new string('A', 65) })
         {
             var fault = new CommandFault(
                 code,
@@ -392,7 +392,7 @@ internal sealed class OutputTests
                 "req-human-unsafe",
                 "pack",
                 10,
-                new CommandFault("RAS1001", "Could not read /home/ada/atlas.png.")),
+                new CommandFault("RAXAS1001", "Could not read /home/ada/atlas.png.")),
             new TestCodec());
         AssertEx.Equal(string.Empty, console.StandardOutput);
         AssertEx.Equal("The command failed; details were redacted.\n", console.StandardError);
@@ -402,7 +402,7 @@ internal sealed class OutputTests
     public ValueTask UnsafeDetailKeysAreDropped()
     {
         var fault = new CommandFault(
-            "RAS1001",
+            "RAXAS1001",
             "The asset could not be packed.",
             new Dictionary<string, string>
             {
@@ -422,7 +422,7 @@ internal sealed class OutputTests
 
         CommandResponse<TestResult> roundTrip = CommandJsonEnvelopeReader.Read(
             frame, TestCodec.Identity, TestJsonContext.Default.TestResult);
-        AssertEx.Equal("RAS1001", roundTrip.Fault!.Code);
+        AssertEx.Equal("RAXAS1001", roundTrip.Fault!.Code);
         AssertEx.Equal("The asset could not be packed.", roundTrip.Fault.Message);
         AssertEx.Equal(1, roundTrip.Fault.Details.Count);
         AssertEx.Equal("missing-file", roundTrip.Fault.Details["reason"]);
@@ -435,7 +435,7 @@ internal sealed class OutputTests
     public ValueTask FormatCharactersAreNeutralized()
     {
         const string Hostile = "report\u202Etxt.exe\u2066x\u2069\u200By\u202Az\u2060\uFEFF\u202D\u2068\U000E0041end";
-        var fault = new CommandFault("RAS1001", Hostile, new Dictionary<string, string> { ["file"] = Hostile, ["k\u202Eey"] = "v" });
+        var fault = new CommandFault("RAXAS1001", Hostile, new Dictionary<string, string> { ["file"] = Hostile, ["k\u202Eey"] = "v" });
         var diagnostic = new CommandDiagnostic(
             "RAXCLI2001", "invalid-value", Hostile, CommandDiagnosticPhase.Binding, CommandDiagnosticSeverity.Error, 2,
             [Hostile]);
@@ -458,7 +458,7 @@ internal sealed class OutputTests
         // text and emoji sequences need: ZWNJ, ZWJ, LRM, RLM and ALM.
         const string Legitimate = "Ungültig – 日本語 ✓ שלום\u200F (x) می\u200Cخواهم क्\u200D 👨\u200D👩 \u200Eabc\u061C";
         AssertEx.Equal(Legitimate, CommandResponse.Failure<TestResult>(
-            "req-text", "pack", 10, new CommandFault("RAS1001", Legitimate)).Fault!.Message);
+            "req-text", "pack", 10, new CommandFault("RAXAS1001", Legitimate)).Fault!.Message);
         return ValueTask.CompletedTask;
     }
 
@@ -595,8 +595,8 @@ internal sealed class OutputTests
     public ValueTask ControlOnlyMessageIsRedacted()
     {
         CommandFault sanitized = CommandResponse.Failure<TestResult>(
-            "req-control", "pack", 10, new CommandFault("RAS1001", "\u001b\u0007\u0000")).Fault!;
-        AssertEx.Equal("RAS1001", sanitized.Code);
+            "req-control", "pack", 10, new CommandFault("RAXAS1001", "\u001b\u0007\u0000")).Fault!;
+        AssertEx.Equal("RAXAS1001", sanitized.Code);
         AssertEx.Equal("The command failed; details were redacted.", sanitized.Message);
         return ValueTask.CompletedTask;
     }

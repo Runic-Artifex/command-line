@@ -8,7 +8,7 @@ namespace RunicArtifex.CommandLine.Processes;
 /// A command that returns a process fault shows its message, which an <see cref="ICommandTextResolver"/> translates
 /// through these keys like the other fault keys: with no arguments, by code. The keys are also part of
 /// <see cref="CommandTextKeys.All"/>, and their English and German text ships in the <c>rax-command-line</c> catalog of
-/// <c>RunicArtifex.CommandLine</c>, so the <c>Runic.Translations.CommandLine</c> adapter translates them without referencing this
+/// <c>RunicArtifex.CommandLine</c>, so the <c>RunicArtifex.Translations.CommandLine</c> adapter translates them without referencing this
 /// package. Open: a later minor release may add keys together with new codes.
 /// </remarks>
 public static class ProcessTextKeys

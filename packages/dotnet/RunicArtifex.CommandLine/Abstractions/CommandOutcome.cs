@@ -88,7 +88,7 @@ public sealed class CommandOutcome<T>
     /// Linux and macOS report only the low 8 bits of an exit code, so 3010 reads as 194 there; a tool that runs on them
     /// uses codes from 1 to 255. A success with a nonzero code is an informational success for callers that document
     /// it, such as Windows Installer's 3010 ("restart required") or 1641 ("restart started"); other callers read any
-    /// nonzero code as failure. Readers of the <c>rax.commandline/1</c> envelope before Runic Command Line 0.12
+    /// nonzero code as failure. Readers of the <c>rax.commandline/1</c> envelope before Runic Artifex Command Line 0.12
     /// reject a successful envelope with a nonzero <c>exitCode</c>. Document the codes in help with
     /// <see cref="CommandHelp.ExitCodes"/> or <see cref="CommandExitCodeAttribute"/>.
     /// </para>

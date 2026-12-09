@@ -372,7 +372,7 @@ rules for ambiguous tokens.
   and source-generated JSON metadata. An `int` result is payload data, never an
   implicit exit code. Use `CommandOutcome<T>` and an exit policy for domain exits.
 - Declare the result's JSON context with camelCase property names, the
-  convention of the `rax.commandline/1` envelope and of Runic payloads.
+  convention of the `rax.commandline/1` envelope and of Runic Artifex payloads.
   System.Text.Json otherwise keeps the C# names (`{"Status":…}`), and the
   generator warns with `RAXCLI9044`:
 
@@ -511,7 +511,7 @@ that is safe to embed and cannot reorder text in a viewer.
 
 `completion bash|zsh|fish|powershell` generates context-aware completion scripts
 from the catalog. Set `CompletionExecutableName` when the help-facing name contains
-spaces (for example, `dotnet runic`). Candidates follow the current command path,
+spaces (for example, `dotnet rax`). Candidates follow the current command path,
 its visible options and the choices or path hints for the current value; the
 scripts do not perform service lookups. See
 [discovery, validation and custom results](#discovery-validation-and-custom-results)
@@ -788,7 +788,7 @@ if (store.IsLocked(id))
 }
 ```
 
-These are the codes every Runic tool reports: 1 for failures and 2 for usage, as
+These are the codes every Runic Artifex tool reports: 1 for failures and 2 for usage, as
 the dotnet CLI does, and 130 for an interrupted command, as a shell does. The
 categories stay distinct in `CommandExitCategory`, the JSON fault and observers.
 A handler selects a failure category with `CommandOutcome.Failure<T>(category,
@@ -833,7 +833,7 @@ A success may select an informational code that its callers document, such as
 Windows Installer's 3010 ("success, restart required") or 1641 ("restart started")
 for a tool that deployment systems such as Intune or Configuration Manager run:
 `CommandOutcome.Success(result).WithExitCode(3010)`. Its envelope reports
-`success: true` with that `exitCode`; readers before Runic Command Line 0.12 reject
+`success: true` with that `exitCode`; readers before Runic Artifex Command Line 0.12 reject
 such an envelope, and callers that do not know the code read it as a failure.
 
 Help lists the documented codes under "Exit codes" (text key `help.exit-codes`);
@@ -842,10 +842,10 @@ registered without the generator set `CommandHelp.ExitCodes`, for example
 `new CommandHelp("Link a policy object.") { ExitCodes = [new CommandExitCodeHelp(2, "The policy object does not exist.")] }`.
 
 Set `HelpUri` on a `CommandFault` or `CommandDiagnostic` to link its code to
-your documentation, for example `new CommandFault("RAS1001", "The archive could
-not be read.") { HelpUri = new Uri("https://docs.example.com/errors#ras1001") }`.
+your documentation, for example `new CommandFault("RAXAS1001", "The archive could
+not be read.") { HelpUri = new Uri("https://docs.example.com/errors#raxas1001") }`.
 JSON output adds a `helpUri` member and human output writes
-`Help for RAS1001: <link>` after the line. The link must be an absolute `https`
+`Help for RAXAS1001: <link>` after the line. The link must be an absolute `https`
 address; unlike messages and details, it is not redacted, so never build it
 from user input.
 
@@ -1014,7 +1014,7 @@ options and positional arguments, including aliases and directory-only hints.
 The generated scripts request files through catalog path hints; shells may apply
 their own default filesystem fallback. The generated scripts require no Python
 runtime. Install scripts explicitly in your shell's
-completion setup (Zsh requires `compinit`); Runic never modifies shell profiles.
+completion setup (Zsh requires `compinit`); Command Line never modifies shell profiles.
 
 `CommandCompletion.Query(catalog, words)` provides the same context query for
 integrations. Exclude the executable from `words`; the final word is the current
@@ -1067,11 +1067,11 @@ Translations change presentation text, including JSON messages, while command
 spellings, canonical paths, diagnostic codes/keys and protocol/payload identities
 remain unchanged. The existing sanitizers still apply to resolved text.
 
-### German framework text with Runic Translations
+### German framework text with Runic Artifex Translations
 
 The [`RunicArtifex.Translations.CommandLine`](https://www.nuget.org/packages/RunicArtifex.Translations.CommandLine)
-package (from Runic Translations 0.17.0, for RunicArtifex.CommandLine 0.16.0; see
-the version table below) translates every framework key with Runic Translations, with English
+package (from Runic Artifex Translations 0.17.0, for RunicArtifex.CommandLine 0.16.0; see
+the version table below) translates every framework key with Translations, with English
 and German text and no key mapping. The catalog covers all framework text of
 the Command Line packages: help and its headings (also as
 `RunicArtifex.CommandLine.Spectre` styles them), usage errors and their hint lines,
@@ -1083,7 +1083,7 @@ in this package as data: `translations/` holds `rax.json`, `en.ramf2`,
 `de.ramf2` and `text-keys.json`, which lists each key with its argument names.
 The adapter compiles the catalog from the RunicArtifex.CommandLine package it depends
 on; see the [built-in catalog](https://github.com/Runic-Artifex/command-line/blob/main/docs/guides/command-line/text-keys.md#built-in-catalog).
-This package does not reference Runic Translations, and nothing under
+This package does not reference Translations, and nothing under
 `translations/` reaches your project.
 
 Register the framework catalog in the translation context of your own catalog,
@@ -1110,7 +1110,7 @@ overlays, so a build-time override of `rax-command-line` is ignored there.
 
 **Versions.** Each RunicArtifex.CommandLine minor release has one
 RunicArtifex.Translations.CommandLine release line that covers all its keys and
-patches. The adapter carries the Runic Translations version, depends on
+patches. The adapter carries the Translations version, depends on
 RunicArtifex.CommandLine up to the next minor, and is released right after the
 Command Line release. Use the pair from this table; a
 mismatched pair fails restore with `NU1608` or shows English for newer keys.
@@ -1128,7 +1128,7 @@ Command Line package and do not work with RunicArtifex.CommandLine (`RAXCLI7001`
 | 0.10.x, 0.11.x | none; 0.9.1 does not accept them (`NU1608`) |
 | 0.9.x | 0.9.1 (`[0.9.1, 0.10.0)`); 0.8.0 (`[0.9.0, 0.10.0)`) |
 
-## Commands inside a Runic application
+## Commands inside a Runic Artifex application
 
 Use `CommandLineHostingAdapter` when the application already owns startup,
 services, cancellation and the choice between CLI and UI. It uses the same
@@ -1397,7 +1397,7 @@ success is the only semantic outcome that maps to exit code zero.
 
 ## Documentation and support
 
-Read the [Runic Command Line documentation](https://docs.runic-artifex.eu/products/runic-command-line/),
+Read the [Command Line documentation](https://docs.runic-artifex.eu/products/runic-command-line/),
 see [examples](https://github.com/Runic-Artifex/command-line/tree/main/tests/dotnet/RunicArtifex.CommandLine.Tests),
 look up an [`RAXCLI` diagnostic code](https://github.com/Runic-Artifex/command-line/blob/main/docs/guides/command-line/diagnostics.md)
 (generator errors and catalog validation messages link to their section),

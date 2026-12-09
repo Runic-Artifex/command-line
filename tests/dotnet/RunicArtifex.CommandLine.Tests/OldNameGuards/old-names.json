@@ -3,7 +3,7 @@
   "decision": "A test-only list for tests/dotnet/RunicArtifex.CommandLine.Tests/OldNameGuardsTests.cs: names no package uses. eng/rename/old-names.test.mjs checks that the guard file beside it is current.",
   "family": {
     "token": "RaxCommandLine",
-    "buildName": "Runic Command Line",
+    "buildName": "Runic Artifex Command Line",
     "helpLinkBase": "$(RaxDiagnosticsHelpLinkBase)",
     "diagnostics": {
       "packages": "RAXCLI7001",

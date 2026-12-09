@@ -25,7 +25,7 @@ Every outcome has a semantic category, and the process exit code comes from it. 
 | Host failure | 3 | An unexpected exception or infrastructure failure (`RAXCLI5000`). |
 | Cancelled | 130 | The invocation was cancelled (`RAXCLI4000`): a [termination signal](#termination-signals), the embedding host's token, or the user cancelled a prompt. |
 
-Exit code 2 means the command line itself is wrong, so it fails the same way whatever state the command works on; exit code 1 means a well-formed command failed on that state. The defaults are the ones every Runic tool reports: 1 for failures and 2 for usage, as the `dotnet` CLI does, and 130 for an interrupted command, as a shell reports one (128 plus SIGINT).
+Exit code 2 means the command line itself is wrong, so it fails the same way whatever state the command works on; exit code 1 means a well-formed command failed on that state. The defaults are the ones every Runic Artifex tool reports: 1 for failures and 2 for usage, as the `dotnet` CLI does, and 130 for an interrupted command, as a shell reports one (128 plus SIGINT).
 
 If writing help, version, a completion script or a usage error throws, the invocation is a host failure (3 by default). If it is cancelled, the invocation is cancelled.
 
@@ -81,7 +81,7 @@ The standalone runner handles three signals by default: SIGINT (Ctrl+C), SIGQUIT
 
   The forced-exit codes are the same values, 130, 131 and 143. Windows may end the process as soon as the shutdown handler returns, so cleanup after SIGTERM is not guaranteed to finish there. These mappings and the timing of Windows termination are implementation-defined.
 - **Elsewhere.** Where the runtime cannot register a signal handler, the runner registers none and the runtime's default applies (implementation-defined).
-- **A failed registration.** When registering the handler for one of the three signals fails, for any reason the runtime reports (.NET: `PlatformNotSupportedException`, an `IOException`, `UnauthorizedAccessException` or `Win32Exception` from `PosixSignalRegistration.Create`), that signal keeps the runtime's default handling. The runner still handles the other two, and the invocation runs. A failed registration is never an invocation error. Runic Command Line applies the same rule to the handlers that a prompt on a terminal registers to show the cursor again.
+- **A failed registration.** When registering the handler for one of the three signals fails, for any reason the runtime reports (.NET: `PlatformNotSupportedException`, an `IOException`, `UnauthorizedAccessException` or `Win32Exception` from `PosixSignalRegistration.Create`), that signal keeps the runtime's default handling. The runner still handles the other two, and the invocation runs. A failed registration is never an invocation error. Runic Artifex Command Line applies the same rule to the handlers that a prompt on a terminal registers to show the cursor again.
 
 ### Embedding host
 

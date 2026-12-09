@@ -1,6 +1,6 @@
-# Runic Command Line diagnostics
+# Runic Artifex Command Line diagnostics
 
-This page describes every diagnostic code that the Runic Command Line packages
+This page describes every diagnostic code that the Runic Artifex Command Line packages
 and the source generator embedded in `RunicArtifex.CommandLine` report. Each code has
 a section whose anchor is the lowercase code, such as `#raxcli9001`. Generator
 help links and catalog validation messages open that section at the release
@@ -47,14 +47,14 @@ codes and can link a fault or diagnostic to that documentation with
 
 A diagnostic code in a `rax.commandline/1` response is always `RAXCLI` and four
 digits, so an application reports its own diagnostics in that range; a fault
-code may use any prefix. The Runic tools share the range in blocks of one
+code may use any prefix. The Runic Artifex tools share the range in blocks of one
 hundred:
 
 | Codes | Application |
 |---|---|
-| `RAXCLI8100`–`RAXCLI8199` | `dotnet runic` (Runic SDK) |
-| `RAXCLI8200`–`RAXCLI8299` | `runic-translations` (Runic Translations) |
-| `RAXCLI8300`–`RAXCLI8399` | `rax-create` (Runic SDK) |
+| `RAXCLI8100`–`RAXCLI8199` | `dotnet rax` (Runic Artifex SDK) |
+| `RAXCLI8200`–`RAXCLI8299` | `rax-translations` (Runic Artifex Translations) |
+| `RAXCLI8300`–`RAXCLI8399` | `rax-create` (SDK) |
 
 The rest of the range, `RAXCLI8000`–`RAXCLI8099` and `RAXCLI8400`–`RAXCLI8999`, is free
 for any application. An application never uses codes outside `RAXCLI8000`–`RAXCLI8999`:
@@ -68,9 +68,9 @@ link to the documentation of the code:
 ```csharp
 return CommandOutcome.Failure<Report>(
     CommandExitCategory.CommandFailure,
-    new CommandFault("RAS1001", "The archive could not be read.")
+    new CommandFault("RAXAS1001", "The archive could not be read.")
     {
-        HelpUri = new Uri("https://docs.example.com/errors#ras1001"),
+        HelpUri = new Uri("https://docs.example.com/errors#raxas1001"),
     });
 ```
 
@@ -79,7 +79,7 @@ output writes a line after it:
 
 ```text
 The archive could not be read.
-Help for RAS1001: https://docs.example.com/errors#ras1001
+Help for RAXAS1001: https://docs.example.com/errors#raxas1001
 ```
 
 Messages, details and arguments are still redacted when they contain URLs,
@@ -607,15 +607,15 @@ or pass an output handler to process the output as it arrives.
 ## Build targets
 
 `RunicArtifex.CommandLine` ships `buildTransitive/RunicArtifex.CommandLine.targets`, which every
-project that references a Runic Command Line package imports. Since 0.15 it
+project that references a Command Line package imports. Since 0.15 it
 holds the old-name guards of the Runic Artifex rename (D079.11), `RAXCLI7001` to
 `RAXCLI7003`: build errors for names that the rename replaced, each reported once
 with the new name, through 1.0.x. Their list is
 `RunicArtifex.CommandLine.RenamedNames.targets`, generated from
 `eng/rename/old-names.json`. 0.15 listed no name; 0.16 lists the four package IDs
-of Runic Command Line 0.15 (`RAXCLI7001`), and no build property, item or
-environment variable, since none was public. Since 0.16 it also checks the
-compiler's version (`RAXCLI7004`).
+of Command Line 0.15 (`RAXCLI7001`); 0.17 also lists the three environment
+variables that 0.16 renamed (`RAXCLI7003`). No build property or item was public.
+Since 0.16 it also checks the compiler's version (`RAXCLI7004`).
 
 ### RAXCLI7001
 
@@ -635,9 +635,20 @@ it as the message says.
 
 ### RAXCLI7003
 
-An environment variable that the build reads was renamed, and the old name is
-set. The old name no longer applies; set the variable by its new name and
-remove the old one from the environment.
+An environment variable of Command Line was renamed, and the old name is set
+while the new one is not. The old name no longer applies; set the variable by
+its new name and remove the old one from the environment. Since 0.17 the list
+holds the three variables that 0.16 renamed: `RUNIC_COMMANDLINE_OUTPUT`, <!-- rax-rename: keep -->
+`RUNIC_COMMANDLINE_NO_INPUT` and `RUNIC_COMMANDLINE_DEBUG` (now <!-- rax-rename: keep -->
+`RAX_COMMANDLINE_OUTPUT`, `RAX_COMMANDLINE_NO_INPUT` and `RAX_COMMANDLINE_DEBUG`).
+They are reported for one minor (D079.25).
+
+The build reports it as an error. `CommandApp` reports it too, at run time: a
+command fails with the fault `RAXCLI7003` and exit code 2 before its options are
+bound, in human or JSON output; help, version and completion still work. The
+message names the variables, never their values. A variable set beside its new
+name is not reported, so a launcher that serves releases of both names can set
+both.
 
 ### RAXCLI7004
 
@@ -648,7 +659,7 @@ with `CS9057`, and `RunicArtifex.CommandLine.Generated` (`GeneratedCommandCatalo
 would be missing, so since 0.16 the build stops with this error instead. The
 message names the compiler's version (`CompilerApiVersion`, for example
 `roslyn4.14`). Only a C# project that receives the generator is checked: one
-that references `RunicArtifex.CommandLine` directly, not only through another Runic
+that references `RunicArtifex.CommandLine` directly, not only through another Runic Artifex
 Command Line package.
 
 **Fix:** build with the compiler of a .NET 10 SDK: `dotnet build`, or Visual
@@ -698,9 +709,9 @@ type and the reason it cannot be bound:
 - The generator cannot resolve the type. Source generators all run against the
   code you wrote and do not see each other's output, so a type that another
   generator emits is unknown to the command generator even though the rest of
-  the build compiles against it. A Runic Translations text class such as
+  the build compiles against it. A Translations text class such as
   `HelloText` is such a type. Inject a type declared in source or a referenced
-  assembly instead; for Runic Translations, inject `ITranslationManager` and
+  assembly instead; for Translations, inject `ITranslationManager` and
   create the text class in the command:
 
   ```csharp
@@ -895,7 +906,7 @@ group to help.
 Command result JSON context does not use camelCase. The context named in
 `[CommandResult(payloadType, typeof(MyJsonContext))]` keeps the C# property
 names, so the payload is written as `{"Output":…}`. The `rax.commandline/1`
-envelope and Runic payloads use camelCase names, which a JSON consumer expects
+envelope and Runic Artifex payloads use camelCase names, which a JSON consumer expects
 throughout one response. Declare the policy on the context:
 
 ```csharp
