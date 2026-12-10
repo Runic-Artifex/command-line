@@ -38,7 +38,8 @@ The workflow does not test or pack again. Its `candidate` job (`contents: read`,
   uploaded as the `release-candidate-<run id>` artifact, and their `sha256sum`
   lines are passed to `publish` as the job output `release-sha256`.
 - `publish-nuget.py --dry-run` reports which packages are missing on NuGet.org and
-  fails if a published version has different contents.
+  fails if a published version has different contents or the NuGet trusted-publishing
+  key could not push a missing package ([New NuGet package IDs](#new-nuget-package-ids)).
 - `release-check` fails if the tag (looked up exactly, annotated tags followed) or
   an existing GitHub release points at another commit, or a lookup fails for any
   reason other than not found. A release or draft of this exact commit is kept.
@@ -87,7 +88,8 @@ files against `release-sha256` and the packages against the candidate inventory,
 requested version and CI run (`release.py verify`). Before anything is published
 it attests those verified bytes: `actions/attest-build-provenance` covers the four
 packages and the SBOM, and `actions/attest` attaches the SBOM to the packages. It
-then publishes only missing packages and creates the GitHub release at the
+repeats the registry lookups and the NuGet push check before the first push, then
+publishes only missing packages and creates the GitHub release at the
 dispatched commit from those exact packages and the SBOM (`release.py release`). It
 is a GitHub prerelease for `0.y.z` and every prerelease version (`1.0.0-rc.N`); a
 stable version from `1.0.0` is a full release (`github_prerelease`). A
@@ -97,11 +99,52 @@ release is never modified, since immutable releases reject new assets: if it lac
 an asset (for example a release created before the SBOM existed), the step keeps it
 unchanged and reports the missing files as a workflow warning instead of failing,
 so the rest of the publication can finish. The attestations still cover those files.
-`eng/release/test_release.py` and `test_sbom.py` pin this contract and run in CI.
+`eng/release/test_release.py`, `test_nuget_policy.py` and `test_sbom.py` pin this
+contract and run in CI.
 
 Publications run one at a time. Every workflow that publishes waits in the one
 `publish-preview` concurrency group, whatever the version, and never cancels a
 publication in progress; `test_release.py` checks it.
+
+## New NuGet package IDs
+
+NuGet packages are pushed with the short-lived key that `NuGet/login` gets from the
+nuget.org trusted-publishing policy `Runic-Artifex-CommandLine` of the `runic-artifex`
+account, for `Runic-Artifex/command-line`, `publish-preview.yml` and the `preview`
+environment. The key can push only IDs that match one of the policy's package globs,
+a new ID only if the policy may push new packages, and an existing ID only if
+`runic-artifex` owns it. Otherwise nuget.org answers 403 during `dotnet nuget push`,
+after earlier packages of the release may already be published.
+
+[`nuget-policy.json`](nuget-policy.json) mirrors the policy: the owner, its package
+globs (`*` matches any run of characters, case-insensitively, as on nuget.org) and
+whether it may push new packages. `publish-nuget.py`, in the dry run and in the
+`publish` job before the first push, checks every package that is not published yet
+(`nuget_policy.py`): its ID must match a glob; a new ID (one nuget.org does not know)
+needs `pushNewPackages`; an existing ID must list `runic-artifex` among its owners.
+These lookups use the public service index, search and flat-container endpoints and
+need no key. A failure names each package ID and the remedy, and nothing is
+published; the check notes every new ID it lets through. `test_nuget_policy.py` also
+fails when an ID that `eng/pack.sh`, `release.py` or a packable project under
+`packages/` names matches none of the mirrored globs.
+
+Before releasing a new NuGet package ID:
+
+1. Sign in to nuget.org as an administrator of `runic-artifex`, open
+   **Trusted Publishing**, and edit the policy `Runic-Artifex-CommandLine`: allow
+   pushing new packages and make a package glob match the new ID. Since the rename's
+   step R6 (2026-12-09) the only glob is `RunicArtifex.CommandLine*`, which covers the
+   four packages; the former IDs' globs were removed then, after every former ID was
+   deprecated and unlisted.
+2. Update `nuget-policy.json` in the same pull request that adds the package, so it
+   stays an exact copy of the policy.
+3. Run **Publish preview** with **dry-run**; it reports the new ID with a notice.
+
+Keep the mirror in step whenever the policy changes, in the same pull request or
+right after the portal change: it is the only source the check has. nuget.org does
+not publish a policy, and no request tells whether a key may push a version that
+does not exist yet; pushing a throwaway package to probe the key would itself
+publish. Owning a package ID does not let another repository's policy push it.
 
 ## Verifying a release
 
@@ -248,10 +291,9 @@ macOS's Xcode command-line tools.
 For other local environments, follow Microsoft's
 [NativeAOT prerequisites](https://learn.microsoft.com/en-us/dotnet/core/deploying/native-aot/).
 
-Before the first standalone publication, register NuGet trusted publishers for
-`Runic-Artifex/command-line`, `publish-preview.yml`, and the `preview`
-environment. Existing package ownership does not transfer trusted-publisher
-registration from the SDK repository.
+NuGet publication needs the trusted-publishing policy for `Runic-Artifex/command-line`,
+`publish-preview.yml` and the `preview` environment; see
+[New NuGet package IDs](#new-nuget-package-ids).
 
 ## Versioning and support from 1.0
 
