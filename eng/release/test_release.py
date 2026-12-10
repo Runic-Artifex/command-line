@@ -267,23 +267,53 @@ class VersionRules(unittest.TestCase):
             self.assertNotIn('-', baseline, f'Package validation baseline {baseline} is a prerelease')
 
 
-class PublishDryRun(unittest.TestCase):
+class PublishNuget(unittest.TestCase):
+    # A registry that knows none of the packages: nuget.org's service index, an empty search and 404 for the rest.
+    REGISTRY = ('import io, runpy, sys, urllib.error, urllib.request\n'
+                'def urlopen(url, *args, **kwargs):\n'
+                '    if url == "https://api.nuget.org/v3/index.json":\n'
+                '        return io.BytesIO(b\'{"resources": [{"@id": "https://search.test/query", "@type": "SearchQueryService"}]}\')\n'
+                '    if url.startswith("https://search.test/query?"):\n'
+                '        return io.BytesIO(b\'{"data": []}\')\n'
+                '    raise urllib.error.HTTPError(url, 404, "Not Found", {}, io.BytesIO())\n'
+                'urllib.request.urlopen = urlopen\n')
+
+    def publish(self, directory, last_argument):
+        """publish-nuget.py on directory against REGISTRY, with a dotnet that only records that it was called."""
+        fake_bin = Path(directory) / 'bin'
+        fake_bin.mkdir(exist_ok=True)
+        (fake_bin / 'dotnet').write_text('#!/bin/sh\necho pushed >> "$0.calls"\n')
+        (fake_bin / 'dotnet').chmod(0o755)
+        script = self.REGISTRY + (
+            f'sys.argv = ["publish-nuget.py", {directory!r}, "https://api.nuget.org/v3/index.json", {last_argument!r}]\n'
+            f'runpy.run_path({str(Path(__file__).parent / "publish-nuget.py")!r}, run_name="__main__")\n')
+        result = subprocess.run([sys.executable, '-c', script], capture_output=True, text=True,
+                                env={'PATH': f'{fake_bin}:/usr/bin:/bin'})
+        return result, (fake_bin / 'dotnet.calls').exists()
+
     def test_dry_run_never_pushes(self):
         with tempfile.TemporaryDirectory() as directory:
-            fake_bin = Path(directory) / 'bin'
-            fake_bin.mkdir()
-            (fake_bin / 'dotnet').write_text('#!/bin/sh\necho pushed >> "$0.calls"\n')
-            (fake_bin / 'dotnet').chmod(0o755)
-            script = ('import runpy, sys, urllib.request\n'
-                      'urllib.request.urlopen = lambda *a, **k: (_ for _ in ()).throw(__import__("urllib.error").error.HTTPError("u", 404, "", {}, None))\n'
-                      f'sys.argv = ["publish-nuget.py", {directory!r}, "https://api.nuget.org/v3/index.json", "--dry-run"]\n'
-                      f'runpy.run_path({str(Path(__file__).parent / "publish-nuget.py")!r}, run_name="__main__")\n')
             CandidatePackages().pack(directory)
-            result = subprocess.run([sys.executable, '-c', script], capture_output=True, text=True,
-                                    env={'PATH': f'{fake_bin}:/usr/bin:/bin'})
+            result, pushed = self.publish(directory, '--dry-run')
             self.assertEqual(result.returncode, 0, result.stderr)
             self.assertEqual(result.stdout.count('Would publish'), 4)
-            self.assertFalse((fake_bin / 'dotnet.calls').exists())
+            # The dry run runs the trusted-publishing check (nuget_policy.py): the four IDs are new to this registry,
+            # and the mirrored policy covers them.
+            self.assertEqual(result.stdout.count('::notice::RunicArtifex.CommandLine'), 4)
+            self.assertFalse(pushed)
+
+    def test_a_package_the_policy_cannot_push_stops_the_release_before_the_first_push(self):
+        with tempfile.TemporaryDirectory() as directory:
+            CandidatePackages().pack(directory)
+            CandidatePackages().pack(directory, names=['Other.Package'])
+            for last_argument in ['--dry-run', 'not-a-key']:
+                with self.subTest(last_argument):
+                    result, pushed = self.publish(directory, last_argument)
+                    self.assertNotEqual(result.returncode, 0)
+                    self.assertIn("- Other.Package matches none of the policy's package globs (RunicArtifex.CommandLine*).", result.stderr)
+                    self.assertIn('nothing was published', result.stderr)
+                    self.assertNotIn('Would publish', result.stdout)
+                    self.assertFalse(pushed)
 
 
 class PublishWorkflow(unittest.TestCase):
